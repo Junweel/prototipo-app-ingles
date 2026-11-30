@@ -6,7 +6,7 @@
  S.setItem=function(n,v){return s.call(this,q(n),v)};
  S.removeItem=function(n){return r.call(this,q(n))};
  window.TESTE_NS=P;
- /* apaga só as chaves teste_* (opcionalmente mantém as configurações/chaves da Sophia deste teste) */
+ /* apaga só as chaves teste_* (opcionalmente mantém as configurações/chaves da Marie deste teste) */
  window.testeReset=function(keepCfg){[window.localStorage,window.sessionStorage].forEach(function(st){var a=[];
    for(var i=0;i<st.length;i++){var n=k.call(st,i);if(n&&n.indexOf(P)===0)a.push(n)}
    a.forEach(function(n){if(keepCfg&&n===P+'sophiaCfg')return;r.call(st,n)})})};

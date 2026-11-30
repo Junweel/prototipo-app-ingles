@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sophia animada – demo v2 (arte aprovada)</title>
+<title>Marie animada – demo v2 (arte aprovada)</title>
 <style>
 :root{--navy:#1b2547;--cream:#f4ead5;--yellow:#f2b632;--red:#c8102e}
 body{margin:0;background:var(--cream);font-family:system-ui,sans-serif;color:var(--navy);display:flex;flex-direction:column;align-items:center}
@@ -31,8 +31,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 small{opacity:.7;max-width:420px;text-align:center;margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){#all,#head,.lid,#bulb{animation:none!important}}
 </style></head><body>
-<h1>Sophia · demo v2 com a arte aprovada</h1>
-<div id="stage" class="idle" style="position:relative"><div class="ring"><svg viewBox="0 0 360 360" role="img" aria-labelledby="t"><title id="t">Sophia, tutora de inglês</title>
+<h1>Marie · demo v2 com a arte aprovada</h1>
+<div id="stage" class="idle" style="position:relative"><div class="ring"><svg viewBox="0 0 360 360" role="img" aria-labelledby="t"><title id="t">Marie, tutora de inglês</title>
 <defs><radialGradient id="sk"><stop offset="0" stop-color="#c26207"/><stop offset="1" stop-color="#bc5e06"/></radialGradient></defs>
 <g id="all"><g id="head">
  <image href="sophia.png" width="360" height="360"/>
@@ -49,10 +49,10 @@ small{opacity:.7;max-width:420px;text-align:center;margin-bottom:16px}
 </svg></div><svg id="bulbsvg" viewBox="-30 -30 60 70" style="position:absolute;right:-10px;top:-6px;width:70px;height:80px" aria-hidden="true"><g id="bulb"><circle r="20" fill="var(--yellow)" stroke="var(--navy)" stroke-width="3"/><rect x="-7" y="18" width="14" height="10" rx="2" fill="var(--navy)"/><path d="M-6 2 L0 -8 L6 2" stroke="var(--navy)" stroke-width="3" fill="none"/></g></svg></div>
 <div class="bal" id="pt" aria-live="polite">Oi! Me conta como foi a sua reunião.</div>
 <div class="bal en" id="en">How did your meeting go?</div>
-<div class="ctl" role="group" aria-label="Estados da Sophia">
+<div class="ctl" role="group" aria-label="Estados da Marie">
 <button data-s="idle">Ocioso</button><button data-s="listening">Ouvindo</button><button id="talk">Falando (visemas)</button><button data-s="thinking">Pensando / sopro</button></div>
 <p id="st" aria-live="polite">Estado: ocioso</p>
-<small>Arte original da Sophia + camadas SVG (pálpebras, sobrancelhas, bocas). Timings de visema de exemplo no formato Azure VisemeReceived. Sem áudio, sem serviço pago.</small>
+<small>Arte original da Marie + camadas SVG (pálpebras, sobrancelhas, bocas). Timings de visema de exemplo no formato Azure VisemeReceived. Sem áudio, sem serviço pago.</small>
 <script>
 // bocas no estilo dela (lábio vermelho, contorno de recorte) centradas em (206,184)
 const S={ // [lábios, interior, dentes]
