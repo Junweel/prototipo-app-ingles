@@ -3,20 +3,20 @@ let state='idle';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const $=s=>document.querySelector(s), st=$('#sophiaStatus'), cap=$('#sophiaCap');
 const CHARS={
- sophia:{nome:'Sophia',svg:'sophia.svg',skin:'#C46203',head:['hair_back','head','earring','headset','mouth_variants'],pivot:'181 190',body:['torso','body_arm_L','body_arm_R'],
+ sophia:{nome:'Marie',svg:'sophia.svg',skin:'#C46203',head:['hair_back','head','earring','headset','mouth_variants'],pivot:'181 190',body:['torso','body_arm_L','body_arm_R'],
    lidColor:'#03091A',poseNaoOuvi:[['cupped-ear','R']],lamp:'body_hint_lamp',gestures:{tchau:'gestos/tchau',comemorando:'gestos/comemorando'},manus:'gestos/sophia_fala_manus',
    azVoice:'en-US-JennyNeural',voiceRe:/female|samantha|zira|jenny|aria|google us english/i,
-   texto:"Hey! I'm Sophia. So, how was your weekend? Anything fun?",
+   texto:"Hey! I'm Marie. So, how was your weekend? Anything fun?",
    conv:["I go to the beach in the weekend.","Oh nice, the beach! Quick tip: you went to the beach on the weekend. Wanna try it again?","Awesome, that was great! See you soon!"]},
- erick:{nome:'Erick',svg:'erick.svg',skin:'#C06006',head:['hair_back','hair_front','head','mouth_variants'],pivot:'181 215',body:['torso','body_arm_L','body_arm_R'],
+ erick:{nome:'Alan',svg:'erick.svg',skin:'#C06006',head:['hair_back','hair_front','head','mouth_variants'],pivot:'181 215',body:['torso','body_arm_L','body_arm_R'],
    lidColor:'#3B1D0B',poseNaoOuvi:[],lamp:null,gestures:{tchau:'gestos/erick_tchau'},manus:'gestos/erick_fala_manus',
    azVoice:'en-US-AndrewNeural',voiceRe:/\b(male|david|guy|andrew|daniel|alex|fred|christopher|eric|mark)\b/i,
-   texto:"Hey, what's up? I'm Erick. Tell me, what did you do today?",
+   texto:"Hey, what's up? I'm Alan. Tell me, what did you do today?",
    conv:["Yesterday I watch a movie very good.","Cool! Oh, just say: I watched a really good movie. What was it?","Nice one! Catch you later!"]},
- lili:{nome:'Lili',svg:'lili.svg',skin:'#D98020',head:['head','mouth_variants'],pivot:'180 200',body:['torso'],
+ lili:{nome:'Kath',svg:'lili.svg',skin:'#D98020',head:['head','mouth_variants'],pivot:'180 200',body:['torso'],
    lidColor:'#1E1209',poseNaoOuvi:[],lamp:null,gestures:{tchau:'gestos/lili_tchau'},manus:'gestos/lili_fala_manus',
    azVoice:'en-US-NancyNeural',voiceRe:/female|samantha|zira|nancy|aria|karen|google us english/i,
-   texto:"Hi there! I'm Lili. So, what's new with you?",
+   texto:"Hi there! I'm Kath. So, what's new with you?",
    conv:["I am cooking since two hours.","Mmm, sounds yummy! Just say: I've been cooking for two hours. What are you making?","Love it! Talk to you soon!"]}
 };
 const CK=(new URLSearchParams(location.search).get('c')||'sophia').toLowerCase(); const CFG=CHARS[CK]||CHARS.sophia;
@@ -168,4 +168,4 @@ $('#azKey').value=AZ.key; $('#azReg').value=AZ.reg; $('#azVoice').value=AZ.voice
 $('#azSave').onclick=()=>{localStorage.setItem('sophiaAzKey',$('#azKey').value.trim());localStorage.setItem('sophiaAzReg',$('#azReg').value.trim());localStorage.setItem('sophiaAzVoice_'+CK,$('#azVoice').value.trim()||CFG.azVoice);info();};
 $('#azClear').onclick=()=>{['sophiaAzKey','sophiaAzReg'].forEach(k=>localStorage.removeItem(k));$('#azKey').value='';$('#azReg').value='';info();};
 setState('idle'); window.sophiaReady=true;
-})().catch(e=>{console.error('Sophia init falhou',e);document.querySelector('#sophiaStatus').textContent='erro: '+e.message;});
+})().catch(e=>{console.error('Marie init falhou',e);document.querySelector('#sophiaStatus').textContent='erro: '+e.message;});

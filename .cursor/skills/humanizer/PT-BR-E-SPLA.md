@@ -26,6 +26,6 @@ usamos como referência, com cuidado:
    do aluno (ex.: "C2 não é falar como nativo"; "a Paulista é o horizonte, não uma promessa").
 3. Inglês falado para A2–B1: o nível manda. Palavra comum vale mais que expressão rara.
    Contrações sim; "um/uh/like" como muleta não (confunde o aluno e a voz).
-4. Travessões em notas de pronúncia ("cúdja" — /ˈkʊdʒə/) e assinaturas ("— Teacher Lili") ficam.
-5. O bloco "SOUND HUMAN" nos prompts da Sophia (`sophia-ao-vivo/index.html`, SYS e SYS_CONV)
+4. Travessões em notas de pronúncia ("cúdja" — /ˈkʊdʒə/) e assinaturas ("— Teacher Kath") ficam.
+5. O bloco "SOUND HUMAN" nos prompts da Marie (`sophia-ao-vivo/index.html`, SYS e SYS_CONV)
    é a versão falada destas regras. Custo: ~300 tokens de entrada por turno, nenhuma chamada extra.

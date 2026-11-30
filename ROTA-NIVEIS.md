@@ -28,8 +28,8 @@ Os níveis do CEFR (Quadro Europeu Comum de Referência) viram avenidas que **so
 - **Avenida Paulista · MASP (C2):** aberta em 1891, símbolo da cidade; o MASP de Lina Bo Bardi (1968) e o vão livre são o ponto de encontro de São Paulo.
 
 ## Como o nível é medido (e o que não é nível)
-- Entrevista de nivelamento com a Sophia (fala e escuta, por habilidade).
-- Autoavaliação 1–4 de cada “consigo” no fechamento com a Teacher Lili.
+- Entrevista de nivelamento com a Marie (fala e escuta, por habilidade).
+- Autoavaliação 1–4 de cada “consigo” no fechamento com a Teacher Kath.
 - Checkpoint semanal (revisão D+7, mini-chamada, erros recorrentes).
 - Missão final da unidade com rubrica; para subir de subnível são 3 evidências.
 - **Capital é esforço, não nível.** Conta prática e soma para o time; não muda a avenida.
