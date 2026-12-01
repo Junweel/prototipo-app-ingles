@@ -23,9 +23,9 @@
   }))).catch(()=>{})
  }
  function mount(){
-  widget(document.querySelector('#chat .chat'),'hotel-chat','Sophia e aluno: quarto errado');
+  widget(document.querySelector('#chat .chat'),'hotel-chat','Marie e aluno: quarto errado');
   widget(document.getElementById('m-talk'),'mark-roleplay','Mark e aluno: atraso na entrega');
-  widget(document.querySelector('#d-transcript .scroll'),'daily-transcript-example','Sophia e aluno: status do projeto');
+  widget(document.querySelector('#d-transcript .scroll'),'daily-transcript-example','Marie e aluno: status do projeto');
   const player=document.querySelector('#input .player');if(player&&!player.dataset.recordedReady){player.dataset.recordedReady='1';const a=document.createElement('audio');a.preload='none';player.appendChild(a);ready().then(m=>{const d=m.dialogues.room512;a.src=url(d.file);const pp=player.querySelector('.pp'),buttons=player.querySelectorAll('.o-ctl button');pp.setAttribute('aria-label','Ouvir ou pausar conversa');pp.innerHTML='▶';pp.onclick=()=>a.paused?a.play().catch(e=>status(e.message)):a.pause();if(buttons[0])buttons[0].onclick=()=>a.currentTime=Math.max(0,a.currentTime-15);if(buttons[2])buttons[2].onclick=()=>a.currentTime=Math.min(a.duration||d.duration,a.currentTime+15);a.ontimeupdate=()=>{const spans=player.querySelectorAll('.row.between.small span'),time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');if(spans[0])spans[0].textContent=time(a.currentTime);if(spans[1])spans[1].textContent=time(d.duration);const bar=player.querySelector('.o-mbar i');if(bar)bar.style.width=(a.currentTime/d.duration*100)+'%'};a.onplay=()=>{stop();pp.innerHTML='Ⅱ'};a.onpause=()=>pp.innerHTML='▶';a.onended=a.onpause;a.ontimeupdate();const label=player.querySelector('.o-mrow .small');if(label)label.textContent='2 vozes neurais gravadas · inglês americano';}).catch(e=>status(e.message))}
   const roleplay=document.querySelector('[data-recorded-widget="mark-roleplay"]');if(roleplay)roleplay.hidden=location.hash!=='#m-talk~texto';
   decorate();const tk=document.getElementById('tk');if(tk&&!tk.dataset.recordedObserved){tk.dataset.recordedObserved='1';new MutationObserver(()=>decorate()).observe(tk,{childList:true})}

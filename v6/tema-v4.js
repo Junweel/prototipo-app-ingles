@@ -189,7 +189,7 @@ function paintTrail(){
  host.innerHTML='<div class="v4-top"><div class="v4-avwrap"><button type="button" class="v4-av" style="--p:'+g.p+'%" data-v4-av aria-haspopup="menu" aria-expanded="false" aria-label="Abrir Perfil e Progresso de '+esc(p.name)+'">'+face+'</button><div class="v4-avmenu" role="menu" hidden><button type="button" data-go="profile">Perfil</button><button type="button" data-go="progress">Progresso</button></div></div><span class="v4-lvl">'+lvl+'</span><span class="v4-stat"><span class="v4-ring" style="--p:'+g.p+'%" aria-hidden="true"></span> Meta do dia '+g.done+'/'+g.total+' <span aria-hidden="true">🔥 '+streak()+'</span> <span aria-hidden="true">◆ '+bonus()+'</span></span></div><div class="v4-quick"><button type="button" data-go="community"><b>Comunidade</b><small>Ranking semanal</small></button><button type="button" data-go="home"><b>Hoje</b><small>Painel do dia</small></button></div><div class="v4-hd"><div class="ov">PROJETO '+esc(u.n)+' <i></i> '+esc(u.theme.toUpperCase())+'</div><h2>'+esc(u.title)+'</h2></div><div class="v4-prog"><span>'+g.done+' de '+g.total+' etapas</span><div class="b"><i style="width:'+g.p+'%"></i></div><span>Bônus no fim</span></div><div class="v4-map" style="min-height:'+(y+28)+'px"><div class="v4-rail done" style="top:'+((tops[0]||0)+28)+'px;height:'+lineH+'px"></div>'+nodes+'</div>';
  const fala=document.createElement('button');fala.type='button';fala.className='v4-fala';fala.dataset.go='fala-relampago';
  const fb=document.createElement('b');fb.textContent='Fala relâmpago';
- const fs=document.createElement('small');fs.textContent='2 min, 1,5 min e 1 min · 2 a 3 vezes por semana · com a Sophia';
+ const fs=document.createElement('small');fs.textContent='2 min, 1,5 min e 1 min · 2 a 3 vezes por semana · com a Marie';
  fala.append(fb,fs);host.appendChild(fala);
 }
 function hubLinks(){
@@ -353,7 +353,7 @@ function mountFeed(){
   const duo=document.createElement('div');duo.className='v4-duo';
   const tag=document.createElement('span');tag.textContent='em breve';
   const b=document.createElement('b');b.textContent='Desafio em dupla';
-  const s=document.createElement('small');s.textContent='Cada pessoa fala a sua parte com a Sophia. A missão fecha quando as duas concluem.';
+  const s=document.createElement('small');s.textContent='Cada pessoa fala a sua parte com a Marie. A missão fecha quando as duas concluem.';
   duo.append(tag,b,s);box.appendChild(duo);
  }
  const cap=document.querySelector('#profile .capcard');
@@ -760,14 +760,14 @@ function paintLista(){
  if(fala&&!fala.dataset.ready){
   fala.dataset.ready='1';
   const h=document.createElement('h2');h.className='h2';h.textContent='O mesmo tema, três voltas.';
-  const p=document.createElement('p');p.textContent='Fale ao vivo com a Sophia sobre o tema da sessão: 2 minutos, depois 1,5 e depois 1. Duas ou três vezes por semana. O app guarda só o texto do resultado, nunca o áudio.';
+  const p=document.createElement('p');p.textContent='Fale ao vivo com a Marie sobre o tema da sessão: 2 minutos, depois 1,5 e depois 1. Duas ou três vezes por semana. O app guarda só o texto do resultado, nunca o áudio.';
   const rounds=document.createElement('div');rounds.className='v4-rounds';
   [['2 min','Primeira volta, com folga.'],['1,5 min','A mesma ideia, mais curta.'],['1 min','A volta final.']].forEach(([t,s])=>{
    const b=document.createElement('button');b.type='button';b.className='v4-round';b.dataset.round=t;
    const strong=document.createElement('b');strong.textContent=t;const sm=document.createElement('small');sm.textContent=s;
    b.append(strong,sm);rounds.appendChild(b);
   });
-  const live=document.createElement('button');live.type='button';live.className='btn primary';live.dataset.go='sophia~sessao';live.textContent='Falar com a Sophia';
+  const live=document.createElement('button');live.type='button';live.className='btn primary';live.dataset.go='sophia~sessao';live.textContent='Falar com a Marie';
   const share=document.createElement('button');share.type='button';share.className='v4-share';share.id='fala-share';share.textContent='Compartilhar o resultado na Squad';
   fala.append(h,p,rounds,live,share);
  }
@@ -775,7 +775,7 @@ function paintLista(){
  if(ent&&!ent.dataset.ready){
   ent.dataset.ready='1';
   const h=document.createElement('h2');h.className='h2';h.textContent='2 minutos de fala, ao vivo.';
-  const p=document.createElement('p');p.textContent='Piloto. Uma entrevista curta com a Sophia no teste de nível. Sem áudio guardado: fica a transcrição, se você quiser.';
+  const p=document.createElement('p');p.textContent='Piloto. Uma entrevista curta com a Marie no teste de nível. Sem áudio guardado: fica a transcrição, se você quiser.';
   const go=document.createElement('button');go.type='button';go.className='btn primary';go.dataset.go='sophia~sessao';go.textContent='Começar a entrevista';
   ent.append(h,p,go);
  }
@@ -808,7 +808,7 @@ function placePromises(){
  }
  const placement=document.querySelector('#placement .scroll');
  if(placement&&!placement.querySelector('[data-go="piloto-entrevista"]')){
-  const b=document.createElement('button');b.type='button';b.className='v4-pilotlink';b.dataset.go='piloto-entrevista';b.textContent='Entrevista de fala, 2 min com a Sophia · piloto';
+  const b=document.createElement('button');b.type='button';b.className='v4-pilotlink';b.dataset.go='piloto-entrevista';b.textContent='Entrevista de fala, 2 min com a Marie · piloto';
   placement.appendChild(b);
  }
  const trilha=document.querySelector('#trilha .scroll');

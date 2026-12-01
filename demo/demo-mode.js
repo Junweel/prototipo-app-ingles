@@ -8,8 +8,8 @@ const STEPS=[
  {id:'home',t:'Início',d:'O plano do dia: o que fazer agora, em uma tela.'},
  {id:'trilha',t:'Trilha',d:'O caminho do aluno, do zero ao C1, por etapas.'},
  {id:'d-trail',t:'Exercício exemplo',d:'Um exercício real. Dá para pular sem responder.',ex:true},
- {id:'ep~ep1',t:'Podcast do Erick',d:'Inglês do trabalho em áudio curto. Toque no play.'},
- {id:'demo-sophia',t:'Conversa com a Sophia',d:'Diga Hello e ouça a voz dela.'},
+ {id:'ep~ep1',t:'Podcast do Alan',d:'Inglês do trabalho em áudio curto. Toque no play.'},
+ {id:'demo-sophia',t:'Conversa com a Marie',d:'Diga Hello e ouça a voz dela.'},
  {id:'cartao-paulista',t:'Crachá SPLA',d:'A identidade do aluno: nível, empresa e conquistas.'},
  {id:'bonus',go:'d-close',t:'Bônus SPLA',d:'A celebração ao fechar uma prática.'},
  {id:'progress',t:'Seu progresso',d:'O que o aluno já consegue fazer, medido.'},
@@ -21,20 +21,20 @@ let cur=1;
 const routeId=()=>location.hash.slice(1)||'';
 function stepIndexFor(h){const base=h.split('~')[0];if(base.indexOf('quiz')===0)return STEPS.findIndex(s=>s.id==='quiz');let i=STEPS.findIndex(s=>s.id===h||(s.go||s.id)===h);if(i<0)i=STEPS.findIndex(s=>(s.go||s.id).split('~')[0]===base);return i}
 
-/* ---------- Tela demo da Sophia ---------- */
+/* ---------- Tela demo da Marie ---------- */
 const NOVID=location.search.includes('novideo');
 function vid(name){return `<video muted playsinline preload="auto" ${name==='idle'?'loop autoplay':'loop'} data-v="${name}" poster="../sophia-ao-vivo/anim/poster.webp"${name==='idle'?'':' style="opacity:0"'}><source src="../sophia-ao-vivo/anim/${name}.webm" type="video/webm"><source src="../sophia-ao-vivo/anim/${name}.mp4" type="video/mp4"></video>`}
 const sec=document.createElement('section');
-sec.className='screen dark';sec.id='demo-sophia';sec.setAttribute('aria-label','Conversa com a Sophia (demonstração)');
-sec.innerHTML=`<div class="dsh"><button class="ib" data-go="home" aria-label="Voltar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div style="flex:1"><b>Conversa com a Sophia</b><div class="tiny">demonstração · fala pré-gravada com a voz dela</div></div></div>
-<div class="dsbody"><div class="dsv" style="background-image:url('../sophia-ao-vivo/anim/poster.webp')">${NOVID?'':vid('idle')+vid('speak1')}<span class="dsst"><i></i><span class="dslab">Sophia · online</span></span></div>
+sec.className='screen dark';sec.id='demo-sophia';sec.setAttribute('aria-label','Conversa com a Marie (demonstração)');
+sec.innerHTML=`<div class="dsh"><button class="ib" data-go="home" aria-label="Voltar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div style="flex:1"><b>Conversa com a Marie</b><div class="tiny">demonstração · fala pré-gravada com a voz dela</div></div></div>
+<div class="dsbody"><div class="dsv" style="background-image:url('../sophia-ao-vivo/anim/poster.webp')">${NOVID?'':vid('idle')+vid('speak1')}<span class="dsst"><i></i><span class="dslab">Marie · online</span></span></div>
 <div class="dsmsgs" aria-live="polite"></div>
 <div class="dsact"><button type="button" class="dshello">👋 Dizer “Hello”</button></div>
 <p class="dsnote">No app completo a conversa é ao vivo, por voz. Aqui a resposta é gravada para a demonstração funcionar sem internet lenta nem chave de API.</p></div>`;
 const host=document.getElementById('home').parentElement;host.insertBefore(sec,document.getElementById('toast')||null);
 const reply=new Audio(new URL('audio/sophia-hello.mp3',A).href);reply.preload='auto';
 const msgs=$('.dsmsgs',sec),act=$('.dsact',sec),box=$('.dsv',sec),lab=$('.dslab',sec);
-function setTalking(on){box.classList.toggle('speaking',on);lab.textContent=on?'Sophia está falando…':'Sophia · online';
+function setTalking(on){box.classList.toggle('speaking',on);lab.textContent=on?'Marie está falando…':'Marie · online';
  const idle=$('video[data-v=idle]',sec),sp=$('video[data-v=speak1]',sec);if(!idle||!sp)return;
  if(on){sp.currentTime=0;sp.play().catch(()=>{});sp.style.opacity=1;idle.style.opacity=0}else{sp.style.opacity=0;idle.style.opacity=1;idle.play().catch(()=>{});setTimeout(()=>sp.pause(),300)}}
 function sayReply(){try{window.SplaDialogueAudio&&window.SplaDialogueAudio.stop()}catch(_){}
@@ -43,8 +43,8 @@ function sayReply(){try{window.SplaDialogueAudio&&window.SplaDialogueAudio.stop(
 reply.onended=()=>setTalking(false);reply.onerror=()=>setTalking(false);
 function resetSophia(){reply.pause();setTalking(false);msgs.innerHTML='';act.innerHTML='<button type="button" class="dshello">👋 Dizer “Hello”</button>'}
 sec.addEventListener('click',e=>{
- if(e.target.closest('.dshello')){msgs.innerHTML='<div class="dsm me">Hello, Sophia!</div>';act.innerHTML='';
-  setTimeout(()=>{msgs.insertAdjacentHTML('beforeend','<div class="dsm so">Hi there! I’m Sophia, nice to meet you!<small>Oi! Eu sou a Sophia, prazer em te conhecer!</small></div>');
+ if(e.target.closest('.dshello')){msgs.innerHTML='<div class="dsm me">Hello, Marie!</div>';act.innerHTML='';
+  setTimeout(()=>{msgs.insertAdjacentHTML('beforeend','<div class="dsm so">Hi there! I’m Marie, nice to meet you!<small>Oi! Eu sou a Marie, prazer em te conhecer!</small></div>');
    act.innerHTML='<button type="button" class="dsagain">🔊 Ouvir de novo</button><button type="button" class="dsreset">↺ Recomeçar</button>';sayReply()},450);}
  else if(e.target.closest('.dsagain'))sayReply();
  else if(e.target.closest('.dsreset'))resetSophia();

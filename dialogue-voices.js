@@ -10,9 +10,9 @@
  function all(){try{return [...new Map(root.speechSynthesis.getVoices().filter(v=>/^en(?:-|_)/i.test(v.lang)).map(v=>[key(v),v])).values()]}catch(_){return []}}
  function character(ep,sp='E'){
   if(sp==='G'&&ep&&ep.guest)return {id:'guest-'+ep.guest.name.toLowerCase(),name:ep.guest.name,g:ep.guest.g,preferred:ep.guest.v};
-  if(sp==='S'||/^sophia$/i.test(sp))return {id:'sophia',name:'Sophia',g:'f',preferred:'Jenny'};
-  if(sp==='L'||/^lili$/i.test(sp))return {id:'lili',name:'Lili',g:'f',preferred:'Aria'};
-  return {id:'erick',name:'Erick',g:'m',preferred:'Andrew'};
+  if(sp==='S'||/^sophia$/i.test(sp))return {id:'sophia',name:'Marie',g:'f',preferred:'Jenny'};
+  if(sp==='L'||/^lili$/i.test(sp))return {id:'lili',name:'Kath',g:'f',preferred:'Aria'};
+  return {id:'erick',name:'Alan',g:'m',preferred:'Andrew'};
  }
  function saved(){try{return JSON.parse(root.localStorage.getItem('dialogue_voices_v1')||'{}')}catch(_){return {}}}
  function choose(c,vs,avoid){
@@ -44,7 +44,7 @@
  function apply(u,ep,sp){const v=select(ep,sp);if(v.voice)u.voice=v.voice;u.lang=v.lang;u.pitch=v.pitch;return u}
  function azure(ep,sp){const c=character(ep,sp);if(sp==='G'&&ep&&ep.guest)return [ep.guest.v,c.g==='m'?'en-US-GuyNeural':'en-US-JennyNeural'];if(c.g==='f')return [c.id==='lili'?'en-US-AriaNeural':'en-US-JennyNeural','en-US-EmmaNeural'];return ['en-US-AndrewMultilingualNeural','en-US-AndrewNeural','en-US-GuyNeural']}
  function html(ep,mode){
-  if(mode==='audio')return '<p class="dv-status o-sm o-mut">Vozes neurais por personagem · Erick'+(ep.guest?' + '+escape(ep.guest.name):'')+'</p>';
+  if(mode==='audio')return '<p class="dv-status o-sm o-mut">Vozes neurais por personagem · Alan'+(ep.guest?' + '+escape(ep.guest.name):'')+'</p>';
   if(!root.speechSynthesis?.speak||typeof root.SpeechSynthesisUtterance!=='function')return '<p class="dv-status o-sm o-mut">Este navegador não oferece síntese de voz. Use um navegador com áudio compatível ou o TTS Azure já configurado. O texto e os exercícios continuam disponíveis.</p>';
   const speakers=ep.guest?['E','G']:['E'],p=pair(ep),limited=speakers.some(sp=>!select(ep,sp).identified)||(ep.guest&&p.same);
   return '<details class="dv-settings" style="margin:12px 0"><summary style="font-size:13px;cursor:pointer">Vozes do diálogo · neste aparelho</summary><p class="dv-status o-sm o-mut">'+(limited?'O aparelho não oferece todas as vozes identificáveis adequadas. Usamos contraste de tom quando necessário; isso não substitui uma voz masculina/feminina. Você pode escolher uma voz abaixo ou instalar vozes em inglês no sistema.':'Vozes distintas por personagem, com preferência por inglês americano.')+'</p>'+speakers.map(sp=>'<label style="display:block;margin:10px 0;font-size:13px">'+escape(character(ep,sp).name)+' <select data-dv-speaker="'+sp+'" aria-label="Voz de '+escape(character(ep,sp).name)+'" style="width:100%;min-height:44px;margin-top:5px"><option value="">Automática</option>'+p.vs.map(v=>'<option value="'+escape(key(v))+'"'+(saved()[character(ep,sp).id]===key(v)?' selected':'')+'>'+escape(v.name+' · '+v.lang)+'</option>').join('')+'</select><button type="button" class="o-btn" style="margin-top:5px" data-dv-preview="'+sp+'">Ouvir '+escape(character(ep,sp).name)+'</button></label>').join('')+'</details>';

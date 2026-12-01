@@ -31,7 +31,7 @@ body.spla-demo-trail #spla-demo-bar{bottom:calc(96px + env(safe-area-inset-botto
 #spla-demo-sheet .dm-close{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;background:#0B1119;color:#FBF8F1;font-weight:700;font-size:13px}
 /* exercício: ver resposta */
 .dm-reveal{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:8px 14px;border-radius:999px;border:1.5px dashed #0B1119;font-weight:700;font-size:13px}
-/* tela demo da Sophia */
+/* tela demo da Marie */
 #demo-sophia{background:#0B1119;color:#FBF8F1}
 #demo-sophia .dsh{display:flex;align-items:center;gap:10px;padding:14px 14px 8px;padding-top:max(14px,env(safe-area-inset-top))}
 #demo-sophia .dsh .ib{color:#FBF8F1}
