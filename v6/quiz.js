@@ -11,12 +11,12 @@ const Q=[
  {id:'trava',title:'O que mais te trava na hora de falar?',sophia:'O que mais te trava na hora de falar? Marque o que for verdade. Não tem resposta errada.',voz:'q-trava',type:'multi',options:['Travo na hora de falar','Entendo, mas não consigo responder','Não acho as palavras com rapidez','Tenho vergonha do sotaque','Tenho medo de errar na frente dos outros','Me falta tempo para praticar','Outra razão']},
  {id:'situacoes',title:'Em quais situações a tensão aparece?',sophia:'Em quais situações a tensão aparece? Assim a primeira semana treina o que você realmente vai viver.',voz:'q-situacoes',type:'multi',hint:'Se quase não trava, escolha as situações em que você quer mais segurança.',options:['Reunião ou call','Apresentação para um grupo','Entrevista','Conversar com nativos','Ligação ou telefone','Conversa informal (small talk)','Pedir a palavra ou interromper com educação','Também trava na escrita']},
  {id:'tempo',title:'Quanto tempo por dia, de verdade?',sophia:'Quanto tempo por dia, de verdade? Constância conta mais do que maratona.',voz:'q-tempo',type:'tabs',options:['10 minutos','15 minutos','25 minutos','30 minutos']},
- {id:'momentos',title:'Quando é mais fácil encaixar a sessão?',sophia:'Quando é mais fácil encaixar a sessão? Pode marcar mais de um. A Teacher Lili só lembra se faltar a meta do dia, sem chantagem de sequência.',voz:'q-momentos',type:'multi',options:['De manhã, antes do expediente','No deslocamento','No horário de almoço','No fim da tarde','À noite, em casa','Quando der, sem horário fixo']},
+ {id:'momentos',title:'Quando é mais fácil encaixar a sessão?',sophia:'Quando é mais fácil encaixar a sessão? Pode marcar mais de um. A Kath só lembra se faltar a meta do dia, sem chantagem de sequência.',voz:'q-momentos',type:'multi',options:['De manhã, antes do expediente','No deslocamento','No horário de almoço','No fim da tarde','À noite, em casa','Quando der, sem horário fixo']},
  {id:'interesses',title:'O que você gostaria de ouvir e ler?',sophia:'O que você gostaria de ouvir e ler no seu nível? Isso deixa o input mais gostoso de sustentar.',voz:'q-interesses',type:'multi',options:['Situações reais do meu trabalho','Viagem e cotidiano','São Paulo e cultura da cidade','Tecnologia','Atualidades','Cinema e séries','Música','Esporte']},
  {id:'experiencia',title:'O que você já tentou?',sophia:'O que você já tentou? Ajuda a não repetir o que já cansou e a aproveitar o que já existe.',voz:'q-experiencia',type:'single',options:['Nunca estudei de verdade','Escola ou cursinho, há bastante tempo','Apps por conta própria','Aulas particulares ou curso recente','Já uso inglês no trabalho, mas ainda travo','Já fiz intercâmbio ou morei fora']},
  {id:'confianca',title:'E hoje, como você se sente falando inglês?',sophia:'E hoje, como você se sente falando inglês?',voz:'q-confianca',type:'scale',left:'Travo muito',right:'Super à vontade',options:['1','2','3','4','5']}
 ];
-const face='<img src="assets/sophia.webp" width="52" height="52" alt="Sophia, personagem ilustrada e fictícia" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 18%;background:#F3EBDD;box-shadow:0 0 0 2px #F5C518">';
+const face='<img src="assets/sophia.webp" width="52" height="52" alt="Marie, personagem ilustrada e fictícia" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 18%;background:#F3EBDD;box-shadow:0 0 0 2px #F5C518">';
 let qi=0;
 let answers={};
 let nome='';
@@ -48,17 +48,17 @@ function plan(){
  const conf=Number(answers.confianca||'3'),area=answers.area||'sua área',tempo=answers.tempo||'25 minutos',exp=answers.experiencia||'';
  const focos=[],principios=[];
  const low=conf<=3||trava.some(t=>['Travo na hora de falar','Tenho medo de errar na frente dos outros','Tenho vergonha do sotaque'].includes(t));
- if(low){focos.push('Confiança na fala: prática segura. Errar faz parte, e a Sophia corrige só os alvos do dia, com a pista antes da resposta.');principios.push(['Ansiedade em língua estrangeira','Horwitz, Horwitz e Cope, 1986','porque a trava na fala é o que você pediu para cuidar.'])}
+ if(low){focos.push('Confiança na fala: prática segura. Errar faz parte, e a Marie corrige só os alvos do dia, com a pista antes da resposta.');principios.push(['Ansiedade em língua estrangeira','Horwitz, Horwitz e Cope, 1986','porque a trava na fala é o que você pediu para cuidar.'])}
  if(trava.includes('Não acho as palavras com rapidez')){focos.push('Frases úteis para '+(obj[0]||'o seu objetivo')+' em '+area+', com revisão nos cartões da SPLA.');principios.push(['Repetição espaçada','Cepeda et al., 2006','para as frases voltarem no tempo certo, nos cartões da SPLA.'])}
  if(trava.includes('Entendo, mas não consigo responder'))focos.push('Mais produção oral do que só escuta: respostas curtas, que dá para recuperar na hora.');
  if(trava.includes('Tenho vergonha do sotaque'))focos.push('Respeito ao seu sotaque nesta semana. A triagem de sons (ship/sheep e outros) entra no teste de nível.');
- if(trava.includes('Me falta tempo para praticar')||tempo==='10 minutos')focos.push(tempo==='10 minutos'?'É um começo honesto. O hábito diário importa mais do que alongar a sessão. A Teacher Lili só lembra se faltar a meta, com 1 folga na semana.':'Ritmo protegido no horário que você escolheu. A Teacher Lili só lembra se faltar a meta, com 1 folga na semana.');
+ if(trava.includes('Me falta tempo para praticar')||tempo==='10 minutos')focos.push(tempo==='10 minutos'?'É um começo honesto. O hábito diário importa mais do que alongar a sessão. A Kath só lembra se faltar a meta, com 1 folga na semana.':'Ritmo protegido no horário que você escolheu. A Kath só lembra se faltar a meta, com 1 folga na semana.');
  if(sit.length)focos.push('Situações desta semana: '+sit.slice(0,3).join(', ')+'.');
  if(int.length){focos.push('Temas para ouvir e ler: '+int.slice(0,3).join(', ')+'.');if(!principios.some(x=>x[0].indexOf('Input')===0))principios.push(['Input compreensível','Krashen, 1982','com temas que você escolheu, no seu nível.'])}
  if((exp.indexOf('Apps')===0||exp.indexOf('Escola')===0)&&trava.length)focos.push('O foco da semana é falar, em vez de repetir o mesmo tipo de lição.');
  if(exp.indexOf('Já uso')===0||exp.indexOf('Já fiz intercâmbio')===0)focos.push('Cenários mais próximos do que você já vive, com correção fina. Ainda é provisório até o teste.');
  if(!principios.length){principios.push(['Input compreensível','Krashen, 1982','para sustentar contato com o idioma no seu nível.']);principios.push(['Repetição espaçada','Cepeda et al., 2006','para o que importa voltar no tempo certo.'])}
- if(!focos.length)focos.push('Uma sessão curta por dia, com o Erick, a Sophia e a Teacher Lili, no tempo que você marcou.');
+ if(!focos.length)focos.push('Uma sessão curta por dia, com o Alan, a Marie e a Kath, no tempo que você marcou.');
  return {obj,area,tempo,mom,focos,principios,conf,nivel:answers.nivel,canDo:canDo({obj,area,conf})};
 }
 function initial(name){const t=(name||'S').trim();return (t[0]||'S').toUpperCase()}
@@ -91,7 +91,7 @@ const toast=document.getElementById('toast');
 phone.insertBefore(shell('quiz','dark',`
  <div style="position:relative;padding:18px 18px 0;flex:none"><span class="logo on-dark" style="gap:.7em" role="img" aria-label="São Paulo Languages Academy"><svg class="mk" style="width:2.05em;height:2.05em;fill:#FBF8F1" aria-hidden="true"><use href="#mk8"/></svg><span class="wm" aria-hidden="true"><b>São Paulo</b><span>Languages Academy</span></span></span></div>
  <div class="scroll">
-  <div class="say" style="margin-top:8px"><div class="char">${face}</div><div class="bub"><div class="who">Sophia</div>Oi! Eu sou a Sophia. Vamos cuidar da sua confiança para falar inglês no trabalho?<button type="button" class="qhear" data-voz="q-intro">Ouvir a Sophia</button></div></div>
+  <div class="say" style="margin-top:8px"><div class="char">${face}</div><div class="bub"><div class="who">Marie</div>Oi! Eu sou a Marie. Vamos cuidar da sua confiança para falar inglês no trabalho?<button type="button" class="qhear" data-voz="q-intro">Ouvir a Marie</button></div></div>
   <h1 class="h1">Um plano da primeira semana, feito a partir do que te trava na hora de falar.</h1>
   <p class="lead">São 10 perguntas, uns 3 minutos. Depois você faz o teste de nível, que mede o ponto de partida de verdade. Sem promessa milagrosa: o resultado vem da prática constante.</p>
   <div class="note" style="margin-top:18px"><span>O método da SPLA se apoia em 48 pesquisadores e em mais de 80 métodos, com bibliografia de 300+ autores e 150+ publicações com DOI. A banca científica está em formação.</span></div>
@@ -166,7 +166,7 @@ function renderQ(){
  if(q.type==='scale')opts=`<div class="qconf" role="group" aria-label="De 1 a 5">${q.options.map(o=>`<button type="button" class="${sel[0]===o?'on':''}" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="row between tiny muted" style="margin-top:6px;font-weight:600"><span>${esc(q.left)}</span><span>${esc(q.right)}</span></div>`;
  else if(q.type==='tabs')opts=`<div class="qtabs">${q.options.map(o=>`<button type="button" class="${sel[0]===o?'on':''}" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
  else opts=`<div class="qchips">${q.options.map(o=>`<button type="button" class="qchip ${sel.includes(o)?'on':''}" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
- box.innerHTML=`<div class="say y"><div class="char">${face}</div><div class="bub"><div class="who">Sophia</div>${esc(q.sophia)}<button type="button" class="qhear" data-voz="${q.voz}">Ouvir a Sophia</button></div></div><h2 class="qtitle">${esc(q.title)}</h2>${q.hint?`<p class="qhint">${esc(q.hint)}</p>`:''}${opts}${q.id==='nivel'?'<div class="note"><span>Não perguntamos seu "estilo de aprendizagem" (visual/auditivo): a ciência não sustenta isso. Personalizamos pelo seu <b>nível medido</b> no teste, pelo objetivo, pelo tempo e pela confiança.</span></div>':''}`;
+ box.innerHTML=`<div class="say y"><div class="char">${face}</div><div class="bub"><div class="who">Marie</div>${esc(q.sophia)}<button type="button" class="qhear" data-voz="${q.voz}">Ouvir a Marie</button></div></div><h2 class="qtitle">${esc(q.title)}</h2>${q.hint?`<p class="qhint">${esc(q.hint)}</p>`:''}${opts}${q.id==='nivel'?'<div class="note"><span>Não perguntamos seu "estilo de aprendizagem" (visual/auditivo): a ciência não sustenta isso. Personalizamos pelo seu <b>nível medido</b> no teste, pelo objetivo, pelo tempo e pela confiança.</span></div>':''}`;
  box.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>{
   const label=b.getAttribute('data-opt');
   if(q.type==='multi'){const cur=selected(q.id);answers[q.id]=cur.includes(label)?cur.filter(x=>x!==label):cur.concat(label)}
@@ -180,7 +180,7 @@ function renderResult(){
  const who=nome||'Seu nome';
  const el=document.getElementById('quiz-plano-scroll');
  if(!el)return;
- el.innerHTML=`<div class="say y"><div class="char">${face}</div><div class="bub"><div class="who">Sophia</div>Pronto. Seu plano da primeira semana está feito. Ele é provisório até o teste de nível.<button type="button" class="qhear" data-voz="q-plano">Ouvir a Sophia</button></div></div>
+ el.innerHTML=`<div class="say y"><div class="char">${face}</div><div class="bub"><div class="who">Marie</div>Pronto. Seu plano da primeira semana está feito. Ele é provisório até o teste de nível.<button type="button" class="qhear" data-voz="q-plano">Ouvir a Marie</button></div></div>
   <h1 class="h2" style="margin-top:0">Seu plano personalizado</h1>
   ${badge(p,who)}
   <div class="card"><dl class="kv" style="display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14.5px"><dt>Objetivo</dt><dd><b>${esc((p.obj.slice(0,2).join(' · ')||'Seu objetivo')+' · '+p.area)}</b></dd><dt>Ritmo</dt><dd><b>${esc(p.tempo)} por dia, de preferência ${esc(mom)}.</b></dd><dt>Ponto de partida</dt><dd><b>Provisório (${esc(p.nivel||'sua descrição')}). O nível medido vem no teste de ~4 min.</b></dd></dl></div>
