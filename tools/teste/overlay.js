@@ -76,7 +76,7 @@ function home(){const h=new Date().getHours();set('saud',(h<12?'Bom dia':h<18?'B
   wk.setAttribute('aria-label','Esta semana: '+n+' de 5 dias com prática')}
  const s=streak(),c=capToday(),d=dueN(),nc=cards().length;
  set('fogo','🔥 '+pl(s,'dia','dias')+' · +'+c+' Capital hoje');
- set('rev','Erick · '+(nc?pl(d,'revisão','revisões'):'3 frases iniciais'));
+ set('rev','Alan · '+(nc?pl(d,'revisão','revisões'):'3 frases iniciais'));
  set('lilistreak',s?pl(s,'dia','dias')+' com prática.':(diasEstudo()?'Recomeçando hoje.':'Primeiro dia: bem-vinda(o)!'));
  set('duetxt',nc?(d?pl(d,'card vence','cards vencem')+' hoje':'Nenhum card vence hoje'):'3 frases iniciais no aquecimento');
  set('etsem',String(etapasSemana()));set('ncando',String(nCando()));set('ncards',String(nc));
@@ -119,7 +119,7 @@ if(prof){const c=document.createElement('div');c.className='card t-reset';c.inne
  <div class="small muted" style="margin:6px 0 12px">Seus dados (nome, sessões, cards, Capital, ofensiva) ficam só neste navegador, separados do protótipo principal.</div>
  <button class="btn" id="tReset" type="button">Recomeçar do zero</button>`;prof.appendChild(c)}
 document.addEventListener('click',e=>{if(!e.target.closest('#tReset'))return;
- if(!confirm('Recomeçar do zero?\n\nIsso apaga tudo desta versão de teste neste navegador: nome, respostas do início, sessões, cards, Capital, ofensiva e conversas.\nAs configurações/chaves da Sophia desta versão de teste são mantidas.\nO protótipo principal não é afetado.'))return;
+ if(!confirm('Recomeçar do zero?\n\nIsso apaga tudo desta versão de teste neste navegador: nome, respostas do início, sessões, cards, Capital, ofensiva e conversas.\nAs configurações/chaves da Marie desta versão de teste são mantidas.\nO protótipo principal não é afetado.'))return;
  window.testeReset(true);location.hash='welcome';location.reload()});
 
 /* ---- etiqueta discreta ---- */
