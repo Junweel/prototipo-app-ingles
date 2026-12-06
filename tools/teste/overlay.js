@@ -75,13 +75,13 @@ function home(){const h=new Date().getHours();set('saud',(h<12?'Bom dia':h<18?'B
   wk.innerHTML=ks.map((k,i)=>{const s=studied(ST().days[k]);if(s)n++;return `<span class="${[s?'d':'',k===tk?'t':''].join(' ').trim()}"><i></i>${L[i]}</span>`}).join('');
   wk.setAttribute('aria-label','Esta semana: '+n+' de 5 dias com prática')}
  const s=streak(),c=capToday(),d=dueN(),nc=cards().length;
- set('fogo','🔥 '+pl(s,'dia','dias')+' · +'+c+' Capital hoje');
+ set('fogo','🔥 '+pl(s,'dia','dias')+' · +'+c+' Bônus SPLA hoje');
  set('rev','Alan · '+(nc?pl(d,'revisão','revisões'):'3 frases iniciais'));
  set('lilistreak',s?pl(s,'dia','dias')+' com prática.':(diasEstudo()?'Recomeçando hoje.':'Primeiro dia: bem-vinda(o)!'));
  set('duetxt',nc?(d?pl(d,'card vence','cards vencem')+' hoje':'Nenhum card vence hoje'):'3 frases iniciais no aquecimento');
  set('etsem',String(etapasSemana()));set('ncando',String(nCando()));set('ncards',String(nc));
- const w=capWeek();set('capwk',w+' Capital');set('capwk2','esta semana · hoje +'+c);
- const hm=document.querySelector('#home .homematch');if(hm)hm.setAttribute('aria-label','Liga da semana (exemplo fictício). Sua contribuição: '+w+' Capital');
+ const w=capWeek();set('capwk',w+' Bônus SPLA');set('capwk2','esta semana · hoje +'+c);
+ const hm=document.querySelector('#home .homematch');if(hm)hm.setAttribute('aria-label','Liga da semana (exemplo fictício). Sua contribuição: '+w+' Bônus SPLA');
  const fd=fullDays();set('n3s',fd.length?'Concluída em '+fmtD(fd[fd.length-1])+' · dá para repetir':'Hoje · sessão guiada em 4 etapas')}
 function profile(){const p=P||{};set('perfsub',[p.area||'área não informada',p.tempo?p.tempo+' por dia':'',p.conf?'confiança '+p.conf+'/5':''].filter(Boolean).join(' · '));
  set('captot',String(capTotal()));set('capline','Esta semana: '+capWeek()+' · hoje: +'+capToday());set('ncando2',nCando()+' ›')}
@@ -90,8 +90,8 @@ function practice(){const L=cards(),n=Date.now(),d=dueN(),rv=L.filter(c=>(c.step
  const last=L[L.length-1];set('chunks',last?'"'+last.target+'" · salvo nos seus cards':'nada salvo ainda')}
 function leagues(){const w=capWeek(),c=capToday(),fd=fullDays().filter(k=>weekKeys().includes(k)).length;
  set('capwkn',String(w));set('contribtxt',`${pl(fd,'sessão completa','sessões completas')} nesta semana · ${pl(etapasSemana(),'etapa','etapas')} feitas. A média da equipe sobe com cada sessão sua.`);
- set('teto','Teto diário: 200 Capital · hoje: '+c+' de 200');const b=document.querySelector('[data-t="tetobar"]');if(b)b.style.width=Math.min(100,Math.round(c/2))+'%'}
-function closing(){const s=streak();set('streakd',pl(s,'dia','dias'));set('dclosecap','+'+capToday()+' Capital para a SAP')}
+ set('teto','Teto diário: 200 Bônus SPLA · hoje: '+c+' de 200');const b=document.querySelector('[data-t="tetobar"]');if(b)b.style.width=Math.min(100,Math.round(c/2))+'%'}
+function closing(){const s=streak();set('streakd',pl(s,'dia','dias'));set('dclosecap','+'+capToday()+' Bônus SPLA para a SAP')}
 function plan(){set('obj',objTxt());set('ritmo',tempoTxt())}
 function cycle(){set('fogo2','🔥 '+pl(streak(),'dia','dias'))}
 function progress(){const sc=document.querySelector('#progress .scroll');if(!sc)return;
@@ -102,7 +102,7 @@ function progress(){const sc=document.querySelector('#progress .scroll');if(!sc)
   const box=document.createElement('div');box.id='tProg';head.after(box)}
  const L=cards(),fd=fullDays(),s=streak();
  $('tProg').innerHTML=`<div class="card t-real"><div class="row between"><b>Seu progresso neste teste</b><span class="tag y">real · só neste navegador</span></div>
-  <div class="stat3" style="margin-top:10px"><div><b>${diasEstudo()}</b>${diasEstudo()===1?'dia':'dias'} com prática</div><div><b>${s}</b>de ofensiva</div><div><b>${capTotal()}</b>Capital no total</div></div>
+  <div class="stat3" style="margin-top:10px"><div><b>${diasEstudo()}</b>${diasEstudo()===1?'dia':'dias'} com prática</div><div><b>${s}</b>de ofensiva</div><div><b>${capTotal()}</b>Bônus SPLA no total</div></div>
   <div class="stat3"><div><b>${fd.length}</b>sessões completas</div><div><b>${etapasSemana()}</b>etapas nesta semana</div><div><b>${L.length}</b>cards salvos</div></div>
   <div class="small muted" style="margin-top:8px">${fd.length?'Can-do “dar um status update curto numa reunião semanal”: concluído em '+fmtD(fd[0])+'.':'Nenhuma sessão completa ainda. Comece em Hoje › Começar sessão de hoje.'} Os números abaixo do botão são um exemplo fictício de como esta tela evolui com o tempo.</div></div>`}
 function render(id){P=getP();common();
@@ -116,10 +116,10 @@ window.onShowMerge=function(id,arg){if(prev)try{prev(id,arg)}catch(e){console.er
 /* ---- Perfil: versão + Recomeçar do zero ---- */
 const prof=document.querySelector('#profile .scroll');
 if(prof){const c=document.createElement('div');c.className='card t-reset';c.innerHTML=`<div class="row between"><b>Versão de teste</b><span class="tag">${esc(TV)}</span></div>
- <div class="small muted" style="margin:6px 0 12px">Seus dados (nome, sessões, cards, Capital, ofensiva) ficam só neste navegador, separados do protótipo principal.</div>
+ <div class="small muted" style="margin:6px 0 12px">Seus dados (nome, sessões, cards, Bônus SPLA, ofensiva) ficam só neste navegador, separados do protótipo principal.</div>
  <button class="btn" id="tReset" type="button">Recomeçar do zero</button>`;prof.appendChild(c)}
 document.addEventListener('click',e=>{if(!e.target.closest('#tReset'))return;
- if(!confirm('Recomeçar do zero?\n\nIsso apaga tudo desta versão de teste neste navegador: nome, respostas do início, sessões, cards, Capital, ofensiva e conversas.\nAs configurações/chaves da Marie desta versão de teste são mantidas.\nO protótipo principal não é afetado.'))return;
+ if(!confirm('Recomeçar do zero?\n\nIsso apaga tudo desta versão de teste neste navegador: nome, respostas do início, sessões, cards, Bônus SPLA, ofensiva e conversas.\nAs configurações/chaves da Marie desta versão de teste são mantidas.\nO protótipo principal não é afetado.'))return;
  window.testeReset(true);location.hash='welcome';location.reload()});
 
 /* ---- etiqueta discreta ---- */

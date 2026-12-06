@@ -2035,7 +2035,7 @@ function nextPractice(){const P=S.prac;if(!P||CV.abort)return;P.i++;P.step='A';P
 function richTurns(me){ // falas "com conteúdo": 3+ palavras e 8+ letras; repetir a mesma frase não conta de novo
  const seen=new Set();let n=0;me.forEach(t=>{const x=(t.heard||t.text||'').toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
   if(x.split(' ').filter(Boolean).length>=3&&x.replace(/[^a-z]/g,'').length>=8&&!seen.has(x)){seen.add(x);n++}});return n}
-function praticaMark(){ // chamadas fora da trilha (Praticar, missões): o app registra para o Capital extra e o bônus de missão
+function praticaMark(){ // chamadas fora da trilha (Praticar, missões): o app registra para o Bônus SPLA extra e o bônus de missão
  try{if(FROM!=='pratica'||!CV.sessionAt)return;if(typeof EAR!=='undefined'&&EAR&&EAR.on)return;const me=CV.turns.filter(t=>t.who==='me'&&!t.practice);
   const mk=(QS.get('mk')||'').toLowerCase(),old=JSON.parse(localStorage.getItem('sophiaPraticaCall')||'null'),same=old&&old.sid===CV.sessionAt;
   localStorage.setItem('sophiaPraticaCall',JSON.stringify({sid:CV.sessionAt,at:Date.now(),tema:TEMA||null,mk:/^[a-z0-9-]{1,40}$/.test(mk)?mk:'',

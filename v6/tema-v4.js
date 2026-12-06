@@ -322,7 +322,7 @@ function mountFeed(){
  const nb=document.createElement('b');nb.textContent=nome().split(/\s+/)[0];
  const ns=document.createElement('small');ns.textContent=me.cargo+' · '+me.depto+' · 128 seguidores';
  who.append(nb,ns);you.appendChild(who);
- const rh=document.createElement('p');rh.className='v4-rh';rh.textContent='Posts levam texto, métrica e conquista. Sem áudio guardado. Curtir não dá Capital e não muda o ranking. Conteúdo entre empresas: moderado pelo RH da empresa. Pessoas e números são fictícios.';
+ const rh=document.createElement('p');rh.className='v4-rh';rh.textContent='Posts levam texto, métrica e conquista. Sem áudio guardado. Curtir não dá Bônus SPLA e não muda o ranking. Conteúdo entre empresas: moderado pelo RH da empresa. Pessoas e números são fictícios.';
  const posts=[...squadPosts().map(p=>({mine:true,name:nome().split(/\s+/)[0],meta:me.cargo+' · '+me.depto+' · agora',body:String(p.t||''),mark:'(você · exemplo)'})),
   {name:'Marina',meta:'Nexa · Finanças · B1',body:'Te desafio, TI: responda em 2 frases por que o relatório atrasou. Exercício compartilhado.',mark:'(exemplo)',av:'M'},
   {name:'Rafael',meta:'Órbitas · TI · A2 · 8 dias',body:'Sequência de 8 dias. Nível A2 no crachá.',mark:'(exemplo)',av:'R',gold:true}];
