@@ -433,3 +433,53 @@ body.m-desk #dnav button.on{color:#FFC24A}
 #v4-social .capcard .tag{background:rgba(243,235,221,.16)!important;color:#F3EBDD!important}
 .cpi-secondary,.cpi-action-note,.cpi-action-note a,.cpi-action-note span{color:#E7EDF6 !important}
 @media (prefers-reduced-motion:reduce){.v4-like.on svg{animation:none}}
+
+/* G7 (handoff #073): o tema v4 deixa --ink e --cream com a mesma cor (#F3EBDD).
+   Toda superfície que usava var(--ink) ou var(--cream) como FUNDO ficava creme,
+   e o texto creme por cima sumia (contraste 1:1). Aqui cada superfície volta a ter
+   fundo azul do tema (texto creme) ou, quando o fundo é claro/amarelo, texto escuro. */
+:root{--v4-surface:#162448;--v4-surface-2:#1C2C52;--v4-soft:rgba(243,235,221,.1);--v4-on-light:#0B1119}
+
+/* Menu lateral do desktop (Trilha, Revisão, Squad, Conversa, Podcast, Perfil, Sobre) */
+body.m-desk .dside{background:#0E1730;border-right:1px solid rgba(255,255,255,.08)}
+body.m-desk #dnav button{color:#F3EBDD}
+body.m-desk #dnav button:hover{background:rgba(243,235,221,.08)}
+body.m-desk #dnav button:focus-visible{outline:2px solid #FFC24A;outline-offset:2px}
+body.m-desk #dnav button.on{background:rgba(255,194,74,.14);color:#FFC24A;box-shadow:inset 3px 0 0 #FFC24A}
+body.m-desk .dside .pvfoot p{background:#0E1730;color:#C5CDDC}
+
+/* Blocos de destaque que usavam --ink como fundo (Bônus SPLA, fim de temporada, etc.) */
+.match,.capcard{background-color:var(--v4-surface)}
+.tabs2 button.on,.spla-gar-t,.v6tl em.e,.o-eq span.res,.o-tag.k,.o-self button.on,.v6key,.o-art .lbl{background:var(--v4-surface-2);color:#F3EBDD;border-color:rgba(255,194,74,.45)}
+.cnt{background:var(--v4-surface-2)}
+
+/* Superfícies que usavam --cream como fundo claro: viram um tom suave sobre o azul */
+.vs div,.lvl .num,.stepfb .n,.v6phon span,.v6note,.modn,.o-eq span,.v6tl em,.qhear{background:var(--v4-soft);color:#F3EBDD}
+.vs div+div{background:rgba(255,194,74,.14)}
+.v6tl em.s{background:rgba(255,194,74,.18)}
+.v6tl em.l{background:rgba(232,17,45,.22)}
+.v6phon span.ok{background:rgba(120,190,130,.25)}
+.modn{border-left-color:#FFC24A}
+
+/* Fundo amarelo ou claro: texto escuro */
+.lvl.on .num,.av.y,.newb,.o-stp i.on,.o-tag.y,.tm.me .tmark{background:#FFC24A;color:var(--v4-on-light)}
+.tmark{color:var(--v4-on-light)}
+.o-tag{color:var(--v4-on-light)}
+.o-tiles button,.o-build button,.o-self button{color:var(--v4-on-light)}
+.o-self button small{color:#4D5967}
+.bp-capital b,.bp-badgebody strong,.tl-id b,.o-lili b,.o-lili p{color:var(--v4-on-light)}
+#pa-setup h1{color:var(--v4-on-light)}
+.stepfb .n[style*="yellow"]{color:var(--v4-on-light)}
+.av:not(.r){color:var(--v4-on-light)}
+.o-chips .o-tag.k,#ouvir .o-tag.k{background:var(--v4-surface-2)!important;color:#F3EBDD!important}
+.o-steps4 i{color:#4D5967}
+.o-steps4 i.ok{background:var(--v4-surface-2);color:#F3EBDD}
+#quiz.dark .foot{background:#0E1730}
+.tl-id .bp-career{color:#4D5967!important}
+/* Primeiro acesso: página clara com cartões azuis */
+#pa-setup .scroll>p.muted{color:#4D5967!important}
+.pa-setupcard>span,#pa-logo-status{color:#8FD9B0}
+.pa-setupcard small{color:#C5CDDC}
+#pa-study-later{color:#C5CDDC}
+/* Quadrados de ícone que usavam --cream como fundo (ícone creme sumia) */
+.cap .ck,.tool .ico,.grp .ico,.rule .ic,.timeline .b{background-color:var(--v4-surface-2);color:#FFC24A}
