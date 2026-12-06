@@ -1,29 +1,29 @@
 # Como a trilha aplica o método
 
-Base: Método v1.3 (10 princípios, P1–P10), Proposta do app v1.2 (§4) e Arquitetura curricular v0.1 (Pre-A1 → C1). As peças novas da Rotina (podcast do Erick, Pegue o trecho, chamada ao vivo, cartões reais) **entram nas vagas que o método já tinha**. Nada foi tirado.
+Base: Método v1.3 (10 princípios, P1–P10), Proposta do app v1.2 (§4) e Arquitetura curricular v0.1 (Pre-A1 → C1). As peças novas da Rotina (podcast do Alan, Pegue o trecho, chamada ao vivo, cartões reais) **entram nas vagas que o método já tinha**. Nada foi tirado.
 
 ## Sessão diária (≈ 26 min, 4 etapas, sempre nesta ordem)
 
 | Etapa · quem | Atividade | Pilar do método | Evidência registrada | Origem |
 |---|---|---|---|---|
-| 1 Aquecimento · Erick | Cartões vencidos: lembrar antes de ver (escuta → ditado; PT → EN) | P1 evocação, P2 espaçamento (1/3/7 dias), P3 intercalação | acertos de cabeça; data da próxima revisão | original (cartões reais: **novo**) |
-| 2a Trilha · Erick | Episódio da unidade: 1ª escuta sem texto → 2 perguntas de sentido → **Pegue o trecho** → ouvir com letra | P4 input ≈ 95% conhecido, P8 chunks, P9 percepção da fala encadeada | perguntas certas; % de palavras nos trechos; trechos perdidos viram cartões | vaga original “Ouça a história” (Proposta §4.1); episódio em formato podcast: **novo** |
-| 2b Trilha · Erick | Exercícios de forma e pronúncia com os alvos do dia | P7 gramática explícita curta, P6 pista antes da resposta, P9 inteligibilidade | 1ª tentativa vs. depois da pista | original |
-| 3 Bate-papo · Sophia | Tarefa com objetivo (mesmo tema e alvos); pista primeiro nos alvos, recast no resto, no máx. 3 correções ao vivo | P5 tarefas, P6 feedback | falas, minutos, erros → cartões | original; **chamada de vídeo com a Sophia (padrão): novo**; simulação em texto continua como “modo texto / sem microfone” |
-| 4 Fechamento · Teacher Lili | O que deu certo, 3 pontos para revisar, autoavaliação do can-do (1–4), Capital, o que volta amanhã | P10 medir, motivação | autoavaliação; Capital do dia | original (resumo com dados reais: **novo**) |
+| 1 Aquecimento · Alan | Cartões vencidos: lembrar antes de ver (escuta → ditado; PT → EN) | P1 evocação, P2 espaçamento (1/3/7 dias), P3 intercalação | acertos de cabeça; data da próxima revisão | original (cartões reais: **novo**) |
+| 2a Trilha · Alan | Episódio da unidade: 1ª escuta sem texto → 2 perguntas de sentido → **Pegue o trecho** → ouvir com letra | P4 input ≈ 95% conhecido, P8 chunks, P9 percepção da fala encadeada | perguntas certas; % de palavras nos trechos; trechos perdidos viram cartões | vaga original “Ouça a história” (Proposta §4.1); episódio em formato podcast: **novo** |
+| 2b Trilha · Alan | Exercícios de forma e pronúncia com os alvos do dia | P7 gramática explícita curta, P6 pista antes da resposta, P9 inteligibilidade | 1ª tentativa vs. depois da pista | original |
+| 3 Bate-papo · Marie | Tarefa com objetivo (mesmo tema e alvos); pista primeiro nos alvos, recast no resto, no máx. 3 correções ao vivo | P5 tarefas, P6 feedback | falas, minutos, erros → cartões | original; **chamada de vídeo com a Marie (padrão): novo**; simulação em texto continua como “modo texto / sem microfone” |
+| 4 Fechamento · Kath | O que deu certo, 3 pontos para revisar, autoavaliação do can-do (1–4), Capital, o que volta amanhã | P10 medir, motivação | autoavaliação; Capital do dia | original (resumo com dados reais: **novo**) |
 
 ## Semana
 
 | Atividade | Pilar | Evidência | Origem |
 |---|---|---|---|
 | Fala relâmpago 4/3/2 (2–3 dias) | fluência (Nation, 4ª vertente) | tempo e hesitação | original |
-| Checkpoint semanal · Teacher Lili (sexta, ~10 min, 3 tarefas) | P10 medir, retenção D+7 | dias com sessão, média de escuta, trechos que mais voltaram, +60 Capital | original (faixa da semana real: **novo**) |
+| Checkpoint semanal · Kath (sexta, ~10 min, 3 tarefas) | P10 medir, retenção D+7 | dias com sessão, média de escuta, trechos que mais voltaram, +60 Capital | original (faixa da semana real: **novo**) |
 | Episódios extras e treino focado do episódio | trilho extra de input (grátis, sem limite) | cartões de escuta | **novo** |
 | Missão final da unidade | 3 evidências para subir de subnível | rubrica ≥ 2/3, retenção ≥ 80% D+7, checkpoint | original |
 
 ## Capital e times (regras do Capital, sem mudança)
 
-- Sessão completa (4 etapas) **+80** · conversa com a Sophia **+20** · revisões no dia do vencimento **+20** · missão/can-do **+40** · checkpoint semanal **+60** · teto **200/dia**.
+- Sessão completa (4 etapas) **+80** · conversa com a Marie **+20** · revisões no dia do vencimento **+20** · missão/can-do **+40** · checkpoint semanal **+60** · teto **200/dia**.
 - Errar ou usar pista **nunca** tira Capital. Episódio extra não dá Capital (é input livre).
 - O Capital real deste navegador entra na Liga do time pelas mesmas regras: média por membro ativo.
 
@@ -37,8 +37,8 @@ Onde a rota conversa com o método:
 
 | Peça do método | O que alimenta na rota |
 |---|---|
-| Entrevista de nivelamento com a Sophia | parada inicial (fala e escuta medidas em separado) |
-| Autoavaliação 1–4 no Fechamento com a Teacher Lili | marca os “consigo” da próxima parada |
+| Entrevista de nivelamento com a Marie | parada inicial (fala e escuta medidas em separado) |
+| Autoavaliação 1–4 no Fechamento com a Kath | marca os “consigo” da próxima parada |
 | Checkpoint semanal (revisão D+7, mini-chamada) | evidência de que o “consigo” se mantém |
 | Missão final da unidade (rubrica) | sobe de subnível quando há 3 evidências |
 | Capital | **não** mede nível; mede esforço e constância |
@@ -47,7 +47,7 @@ No app: card no topo do Perfil, tela `#rota` (mapa + ficha de cada avenida), lin
 
 ## Como os personagens falam (Humanizer, v7.4)
 
-A Sophia fala como uma pessoa numa chamada, não como um chatbot: reage ao que o aluno disse, usa contrações e faz uma pergunta por vez. Ficam de fora elogio genérico de abertura ("Great question!"), ofertas ("Want me to...?"), travessões, listas, trios e palavras infladas. Essas regras nunca passam por cima do método: vocabulário do nível, recast em vez de correção explícita, uma pergunta por turno e nenhuma promessa de resultado. Custo zero extra: são regras no prompt, sem chamada adicional. Regras adaptadas de [blader/humanizer](https://github.com/blader/humanizer) (MIT, © 2025 Siqi Chen), a partir de [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing); notas para pt-BR em [.cursor/skills/humanizer/PT-BR-E-SPLA.md](.cursor/skills/humanizer/PT-BR-E-SPLA.md), com crédito a [mackswendhell/humanizer-pt-br](https://github.com/mackswendhell/humanizer-pt-br) (MIT).
+A Marie fala como uma pessoa numa chamada, não como um chatbot: reage ao que o aluno disse, usa contrações e faz uma pergunta por vez. Ficam de fora elogio genérico de abertura ("Great question!"), ofertas ("Want me to...?"), travessões, listas, trios e palavras infladas. Essas regras nunca passam por cima do método: vocabulário do nível, recast em vez de correção explícita, uma pergunta por turno e nenhuma promessa de resultado. Custo zero extra: são regras no prompt, sem chamada adicional. Regras adaptadas de [blader/humanizer](https://github.com/blader/humanizer) (MIT, © 2025 Siqi Chen), a partir de [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing); notas para pt-BR em [.cursor/skills/humanizer/PT-BR-E-SPLA.md](.cursor/skills/humanizer/PT-BR-E-SPLA.md), com crédito a [mackswendhell/humanizer-pt-br](https://github.com/mackswendhell/humanizer-pt-br) (MIT).
 
 
 ## Transferência linguística — aula incorporada à trilha
@@ -58,10 +58,10 @@ A aula é um ramo adicional associado à Trilha 2b (forma), não substituição 
 
 ## Referência bibliográfica por atividade
 
-As 37 telas de aprendizagem de cada variante, os sete episódios em seus modos, os treinos focados, os cartões e a conversa real com a Sophia agora têm o rodapé nativo **“De onde vem esta aula?”**, com aplicação, fontes reais e limites específicos. A nota já aprovada de Transferência Linguística permanece intacta. Não muda áudio, armazenamento, Capital ou atividades. Autores citados bibliograficamente não são membros de uma banca ou endossantes da SPLA. [Auditoria, cobertura e preservação](docs/fontes-aulas/AUDITORIA.md) · [Catálogo das fontes](docs/fontes-aulas/catalogo.json).
+As 37 telas de aprendizagem de cada variante, os sete episódios em seus modos, os treinos focados, os cartões e a conversa real com a Marie agora têm o rodapé nativo **“De onde vem esta aula?”**, com aplicação, fontes reais e limites específicos. A nota já aprovada de Transferência Linguística permanece intacta. Não muda áudio, armazenamento, Capital ou atividades. Autores citados bibliograficamente não são membros de uma banca ou endossantes da SPLA. [Auditoria, cobertura e preservação](docs/fontes-aulas/AUDITORIA.md) · [Catálogo das fontes](docs/fontes-aulas/catalogo.json).
 
 
 ## Bônus SPLA · fechamento informativo (08/11/2026)
-P/M/G/GG e acolhida com a Lili são uma camada aditiva de feedback, não um método de aquisição de línguas independente. A nota “De onde vem essa aula” da celebração cita bibliograficamente Hattie & Timperley (2007), Ryan & Deci (2000) e Schultz, Dayan & Montague (1997). Todas as 37 notas originais e os 298 MP3 permanecem intactos.
+P/M/G/GG e acolhida com a Kath são uma camada aditiva de feedback, não um método de aquisição de línguas independente. A nota “De onde vem essa aula” da celebração cita bibliograficamente Hattie & Timperley (2007), Ryan & Deci (2000) e Schultz, Dayan & Montague (1997). Todas as 37 notas originais e os 298 MP3 permanecem intactos.
 
 A contagem atual comunica **300+ autores citados / 150+ publicações com DOI**. Não é número de métodos, membros de banca ou validações SPLA. Critérios, 156 DOIs e 19 obras acrescentadas: [Referências e contagem](docs/bonus-paulista/REFERENCIAS-E-CONTAGEM.md). Nomes somente nas referências, sem participação ou endosso.
