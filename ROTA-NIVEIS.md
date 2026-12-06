@@ -32,7 +32,7 @@ Os níveis do CEFR (Quadro Europeu Comum de Referência) viram avenidas que **so
 - Autoavaliação 1–4 de cada “consigo” no fechamento com a Kath.
 - Checkpoint semanal (revisão D+7, mini-chamada, erros recorrentes).
 - Missão final da unidade com rubrica; para subir de subnível são 3 evidências.
-- **Capital é esforço, não nível.** Conta prática e soma para o time; não muda a avenida.
+- **Bônus SPLA é esforço, não nível.** Conta prática e soma para o time; não muda a avenida.
 
 ## Decisões de rota e nome (para o Joël confirmar)
 1. **Ponto de partida = Ipiranga × São João** (pedido do Joël, v7.3), no lugar da Praça Charles Miller. Citamos a canção “Sampa” só pelo título e por um verso, sem letra longa (direitos autorais).

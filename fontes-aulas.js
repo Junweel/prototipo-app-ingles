@@ -248,7 +248,7 @@ const CATALOG={
         "motivation"
       ],
       "application": "O fechamento convida você a rever o que conseguiu fazer, identificar o próximo passo e manter autonomia. A revisão e o planejamento apoiam a continuidade do estudo.",
-      "limit": "A escala de autoavaliação e o Capital são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
+      "limit": "A escala de autoavaliação e o Bônus SPLA são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
     },
     "summary": {
       "refs": [
@@ -256,7 +256,7 @@ const CATALOG={
         "motivation"
       ],
       "application": "O fechamento convida você a rever o que conseguiu fazer, identificar o próximo passo e manter autonomia. A revisão e o planejamento apoiam a continuidade do estudo.",
-      "limit": "A escala de autoavaliação e o Capital são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
+      "limit": "A escala de autoavaliação e o Bônus SPLA são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
     },
     "d-close": {
       "refs": [
@@ -264,7 +264,7 @@ const CATALOG={
         "motivation"
       ],
       "application": "O fechamento convida você a rever o que conseguiu fazer, identificar o próximo passo e manter autonomia. A revisão e o planejamento apoiam a continuidade do estudo.",
-      "limit": "A escala de autoavaliação e o Capital são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
+      "limit": "A escala de autoavaliação e o Bônus SPLA são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
     },
     "progress": {
       "refs": [

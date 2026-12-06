@@ -10,22 +10,22 @@ Base: Método v1.3 (10 princípios, P1–P10), Proposta do app v1.2 (§4) e Arqu
 | 2a Trilha · Alan | Episódio da unidade: 1ª escuta sem texto → 2 perguntas de sentido → **Pegue o trecho** → ouvir com letra | P4 input ≈ 95% conhecido, P8 chunks, P9 percepção da fala encadeada | perguntas certas; % de palavras nos trechos; trechos perdidos viram cartões | vaga original “Ouça a história” (Proposta §4.1); episódio em formato podcast: **novo** |
 | 2b Trilha · Alan | Exercícios de forma e pronúncia com os alvos do dia | P7 gramática explícita curta, P6 pista antes da resposta, P9 inteligibilidade | 1ª tentativa vs. depois da pista | original |
 | 3 Bate-papo · Marie | Tarefa com objetivo (mesmo tema e alvos); pista primeiro nos alvos, recast no resto, no máx. 3 correções ao vivo | P5 tarefas, P6 feedback | falas, minutos, erros → cartões | original; **chamada de vídeo com a Marie (padrão): novo**; simulação em texto continua como “modo texto / sem microfone” |
-| 4 Fechamento · Kath | O que deu certo, 3 pontos para revisar, autoavaliação do can-do (1–4), Capital, o que volta amanhã | P10 medir, motivação | autoavaliação; Capital do dia | original (resumo com dados reais: **novo**) |
+| 4 Fechamento · Kath | O que deu certo, 3 pontos para revisar, autoavaliação do can-do (1–4), Bônus SPLA, o que volta amanhã | P10 medir, motivação | autoavaliação; Bônus SPLA do dia | original (resumo com dados reais: **novo**) |
 
 ## Semana
 
 | Atividade | Pilar | Evidência | Origem |
 |---|---|---|---|
 | Fala relâmpago 4/3/2 (2–3 dias) | fluência (Nation, 4ª vertente) | tempo e hesitação | original |
-| Checkpoint semanal · Kath (sexta, ~10 min, 3 tarefas) | P10 medir, retenção D+7 | dias com sessão, média de escuta, trechos que mais voltaram, +60 Capital | original (faixa da semana real: **novo**) |
+| Checkpoint semanal · Kath (sexta, ~10 min, 3 tarefas) | P10 medir, retenção D+7 | dias com sessão, média de escuta, trechos que mais voltaram, +60 Bônus SPLA | original (faixa da semana real: **novo**) |
 | Episódios extras e treino focado do episódio | trilho extra de input (grátis, sem limite) | cartões de escuta | **novo** |
 | Missão final da unidade | 3 evidências para subir de subnível | rubrica ≥ 2/3, retenção ≥ 80% D+7, checkpoint | original |
 
-## Capital e times (regras do Capital, sem mudança)
+## Bônus SPLA e times (regras do Bônus SPLA, sem mudança)
 
 - Sessão completa (4 etapas) **+80** · conversa com a Marie **+20** · revisões no dia do vencimento **+20** · missão/can-do **+40** · checkpoint semanal **+60** · teto **200/dia**.
-- Errar ou usar pista **nunca** tira Capital. Episódio extra não dá Capital (é input livre).
-- O Capital real deste navegador entra na Liga do time pelas mesmas regras: média por membro ativo.
+- Errar ou usar pista **nunca** tira Bônus SPLA. Episódio extra não dá Bônus SPLA (é input livre).
+- O Bônus SPLA real deste navegador entra na Liga do time pelas mesmas regras: média por membro ativo.
 
 *Os limiares são hipóteses a calibrar no piloto. Os dados reais ficam só neste navegador (localStorage).*
 
@@ -41,7 +41,7 @@ Onde a rota conversa com o método:
 | Autoavaliação 1–4 no Fechamento com a Kath | marca os “consigo” da próxima parada |
 | Checkpoint semanal (revisão D+7, mini-chamada) | evidência de que o “consigo” se mantém |
 | Missão final da unidade (rubrica) | sobe de subnível quando há 3 evidências |
-| Capital | **não** mede nível; mede esforço e constância |
+| Bônus SPLA | **não** mede nível; mede esforço e constância |
 
 No app: card no topo do Perfil, tela `#rota` (mapa + ficha de cada avenida), link na Trilha e chip no Hoje (“A2+ · Nove de Julho”). Detalhes, can-dos, horas aproximadas e fontes: [ROTA-NIVEIS.md](ROTA-NIVEIS.md).
 
@@ -52,13 +52,13 @@ A Marie fala como uma pessoa numa chamada, não como um chatbot: reage ao que o 
 
 ## Transferência linguística — aula incorporada à trilha
 
-**Odlin, T. (1989). _Language Transfer: Cross-linguistic Influence in Language Learning_. Cambridge University Press.** https://doi.org/10.1017/CBO9781139524537 . Complementa P7/P8/P9: pontes PT–EN, cognatos e limites dos padrões -ção/-tion, -dade/-ty, -mente/-ly; falsos amigos com produção em contexto; links aos drills existentes de pronúncia. Não substitui nenhuma etapa, altera Capital ou atribui endosso do autor.
+**Odlin, T. (1989). _Language Transfer: Cross-linguistic Influence in Language Learning_. Cambridge University Press.** https://doi.org/10.1017/CBO9781139524537 . Complementa P7/P8/P9: pontes PT–EN, cognatos e limites dos padrões -ção/-tion, -dade/-ty, -mente/-ly; falsos amigos com produção em contexto; links aos drills existentes de pronúncia. Não substitui nenhuma etapa, altera Bônus SPLA ou atribui endosso do autor.
 
-A aula é um ramo adicional associado à Trilha 2b (forma), não substituição de atividade aprovada. A rota `#transferencia-linguistica` está publicada nas duas variantes, também acessível nos extras. As quatro partes são Pontes, Armadilhas, Som e Use: tentativas antes de modelos, pistas opcionais, comparação orientada (não avaliação semântica automática), links aos drills existentes e fechamento com conclusão de prática, não domínio. Estado independente por variante; sem alterar Capital, ofensiva ou sequência diária. Detalhes: [implementação e verificação](docs/transferencia-linguistica/IMPLEMENTACAO-E-VERIFICACAO.md). Fontes e limites: [pesquisa Odlin](docs/transferencia-linguistica/ODLIN-EVIDENCIAS.md).
+A aula é um ramo adicional associado à Trilha 2b (forma), não substituição de atividade aprovada. A rota `#transferencia-linguistica` está publicada nas duas variantes, também acessível nos extras. As quatro partes são Pontes, Armadilhas, Som e Use: tentativas antes de modelos, pistas opcionais, comparação orientada (não avaliação semântica automática), links aos drills existentes e fechamento com conclusão de prática, não domínio. Estado independente por variante; sem alterar Bônus SPLA, ofensiva ou sequência diária. Detalhes: [implementação e verificação](docs/transferencia-linguistica/IMPLEMENTACAO-E-VERIFICACAO.md). Fontes e limites: [pesquisa Odlin](docs/transferencia-linguistica/ODLIN-EVIDENCIAS.md).
 
 ## Referência bibliográfica por atividade
 
-As 37 telas de aprendizagem de cada variante, os sete episódios em seus modos, os treinos focados, os cartões e a conversa real com a Marie agora têm o rodapé nativo **“De onde vem esta aula?”**, com aplicação, fontes reais e limites específicos. A nota já aprovada de Transferência Linguística permanece intacta. Não muda áudio, armazenamento, Capital ou atividades. Autores citados bibliograficamente não são membros de uma banca ou endossantes da SPLA. [Auditoria, cobertura e preservação](docs/fontes-aulas/AUDITORIA.md) · [Catálogo das fontes](docs/fontes-aulas/catalogo.json).
+As 37 telas de aprendizagem de cada variante, os sete episódios em seus modos, os treinos focados, os cartões e a conversa real com a Marie agora têm o rodapé nativo **“De onde vem esta aula?”**, com aplicação, fontes reais e limites específicos. A nota já aprovada de Transferência Linguística permanece intacta. Não muda áudio, armazenamento, Bônus SPLA ou atividades. Autores citados bibliograficamente não são membros de uma banca ou endossantes da SPLA. [Auditoria, cobertura e preservação](docs/fontes-aulas/AUDITORIA.md) · [Catálogo das fontes](docs/fontes-aulas/catalogo.json).
 
 
 ## Bônus SPLA · fechamento informativo (08/11/2026)

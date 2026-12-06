@@ -497,7 +497,7 @@ button.lnk{min-height:44px!important}
 /* telas de primeiro acesso no desktop: sem a barra lateral do app */
 body.m-desk.pre .dside{display:none}
 body.m-desk.pre .phone{left:0}
-/* ===== Capital + Ligas ===== */
+/* ===== Bônus SPLA + Ligas ===== */
 .match{display:block;width:100%;text-align:left;background-color:var(--ink);color:var(--cream);border-radius:18px;padding:18px 16px 16px;margin-bottom:14px;position:relative;overflow:hidden}
 .match::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background-color:var(--yellow);background-image:var(--pv-ink-25);background-size:12px 12px}
 .match>*{position:relative}
@@ -611,7 +611,7 @@ body{background:var(--cream)}
 #welcome .trio img{filter:none}
 #welcome .wb{border-radius:2px 12px 12px 12px;background-image:var(--pv-ink-05);background-size:24px 24px}
 #welcome > div:nth-child(2) .logo{background:var(--ink);padding:6px 10px 6px 6px}
-/* telas de celebração: mosaico (Capital, Ligas, fim de temporada, resumo/checkpoint) */
+/* telas de celebração: mosaico (Bônus SPLA, Ligas, fim de temporada, resumo/checkpoint) */
 #leagues .scroll,#capital .scroll,#season-end .scroll,#summary .scroll{position:relative}
 #leagues .scroll::before,#capital .scroll::before,#season-end .scroll::before,#summary .scroll::before{content:"";display:block;height:84px;margin:-8px -18px 14px;background-color:var(--cream);background-image:var(--bg-mos);background-size:168px 168px;clip-path:polygon(0 0,100% 0,100% 62%,0 100%)}
 body.m-desk #leagues .scroll::before,body.m-desk #capital .scroll::before,body.m-desk #season-end .scroll::before,body.m-desk #summary .scroll::before{margin:-28px calc(-1*max(40px,calc((100% - 940px)/2))) 20px;height:120px}
@@ -957,7 +957,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
 #oCeleb .pv{height:10px;margin:8px -16px;background-color:var(--ink);background-image:var(--pv-yellow);background-size:10px 10px}
 #oCeleb .up{font-weight:800;color:var(--red);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
 #oCeleb h2{font-size:26px;margin:2px 0}#oCeleb .st{font-size:13.5px;color:var(--muted);margin-bottom:10px}
-/* v7.2.1 · contraste: o card "Seu Capital" foi desenhado para fundo navy, mas a regra .card{background:var(--paper)} da identidade SP vinha depois e o deixava creme (texto claro em fundo claro) */
+/* v7.2.1 · contraste: o card "Seu Bônus SPLA" foi desenhado para fundo navy, mas a regra .card{background:var(--paper)} da identidade SP vinha depois e o deixava creme (texto claro em fundo claro) */
 .card.capcard{background-color:var(--ink);background-image:var(--pv-cream-07);background-size:24px 24px;color:var(--cream);border:none;position:relative;overflow:hidden;border-bottom:4px solid var(--yellow)}
 .card.capcard .big{color:var(--cream)}
 .card.capcard .small{color:#C9D0D8}
@@ -992,7 +992,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
   <div class="grp">Primeiro acesso</div>
   <a href="#welcome">1. Boas-vindas</a><a href="#onboard">2. Onboarding</a><a href="#placement">3. Teste de nível</a><a href="#turma">3b. Conheça a turma</a><a href="#plan">4. Plano pronto</a>
   <div class="grp">Abas</div>
-  <a href="#home">5. Hoje</a><a href="#practice">14. Praticar</a><a href="#community">18. Comunidade</a><a href="#progress">16. Progresso</a><a href="#profile">17. Perfil</a><a href="#leagues">15. Ligas por equipe · Capital</a><a href="#capital">15b. Como funciona o Capital</a><a href="#season-end">15c. Fim de temporada</a><a href="#about">Sobre · marca e créditos</a>
+  <a href="#home">5. Hoje</a><a href="#practice">14. Praticar</a><a href="#community">18. Comunidade</a><a href="#progress">16. Progresso</a><a href="#profile">17. Perfil</a><a href="#leagues">15. Ligas por equipe · Bônus SPLA</a><a href="#capital">15b. Como funciona o Bônus SPLA</a><a href="#season-end">15c. Fim de temporada</a><a href="#about">Sobre · marca e créditos</a>
   <div class="grp">v6 · Ciclo Memória → Uso → Avaliação</div>
   <a href="#m-cycle">M0. Ciclo de hoje</a><a href="#m-warm">M1. Memória · revisões FSRS · Alan</a><a href="#m-pron">M1b. Pronúncia som a som · Alan</a><a href="#m-talk">M2. Conversa com objetivo · Marie (chamada)</a><a href="#m-talk~texto">M2t. Conversa · modo texto</a><a href="#m-report">M3. Relatório · Kath</a><a href="#m-loop">M4. Ciclo do erro</a><a href="#m-phrases">M5. Progresso por frase</a><a href="#m-accents">M6. Sotaques de clientes</a><a href="#m-meeting">M7. Modo reunião real</a><a href="#m-material">M8. Praticar com seu material</a><a href="#m-checkpoint">M9. Checkpoint semanal</a><a href="#m-real">M10. Seu progresso real</a>
   <div class="grp">Sessão diária</div>
@@ -1144,7 +1144,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
             <div><div class="muted small">Boa noite,</div><h2 style="font-size:26px">Joël</h2><a class="o-rchip" href="#rota">📍 A2+ · Nove de Julho</a></div>
             <div class="weekdots" aria-label="Esta semana: 3 de 5 sessões"><span class="d"><i></i>S</span><span class="d"><i></i>T</span><span class="d"><i></i>Q</span><span class="t"><i></i>Q</span><span><i></i>S</span></div>
           </div>
-          <div class="v6home" data-go="m-cycle"><span class="eyebrow">Novo · Método em ciclo</span><div style="font-weight:700;font-size:17px;margin-top:4px">Memória → Uso → Avaliação</div><div class="small muted">Alan revisa · Marie conversa · Kath avalia. O erro de hoje vira a revisão de amanhã.</div><div class="trio6"><span class="tag k">Alan · 4 revisões</span><span class="tag y">Marie · 1 conversa</span><span class="tag r">Kath · relatório</span><span class="tag">🔥 12 dias · +40 Capital hoje</span></div></div>
+          <div class="v6home" data-go="m-cycle"><span class="eyebrow">Novo · Método em ciclo</span><div style="font-weight:700;font-size:17px;margin-top:4px">Memória → Uso → Avaliação</div><div class="small muted">Alan revisa · Marie conversa · Kath avalia. O erro de hoje vira a revisão de amanhã.</div><div class="trio6"><span class="tag k">Alan · 4 revisões</span><span class="tag y">Marie · 1 conversa</span><span class="tag r">Kath · relatório</span><span class="tag">🔥 12 dias · +40 Bônus SPLA hoje</span></div></div>
           <div class="today">
             <div class="row between"><span class="eyebrow">Sessão de hoje · ≈ 26 min</span><span class="tiny" style="color:var(--muted-dk)">Trilha Trabalho · Missão 3</span></div>
             <div class="cando">"Consigo dar um status update curto numa reunião semanal"</div>
@@ -1171,11 +1171,11 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
             <span style="flex:1"><b>3 cards vencem hoje</b><span class="small muted" style="display:block">~2 min · entram no aquecimento com o Alan</span></span><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg>
           </button>
           <div class="stat3"><div><b>74</b>min nesta semana</div><div><b>5</b>can-dos</div><div><b>41/48</b>lembradas em 7 dias</div></div>
-          <button class="match homematch" data-go="leagues" aria-label="Liga da semana: SAP 412 contra TI e Cloud 398. Sua contribuição: 360 Capital">
+          <button class="match homematch" data-go="leagues" aria-label="Liga da semana: SAP 412 contra TI e Cloud 398. Sua contribuição: 360 Bônus SPLA">
             <span class="row between" style="width:100%"><span class="eyebrow" style="color:var(--yellow)">Liga · semana 2 de 4</span><span class="tiny" style="color:var(--muted-dk)">exemplo fictício</span></span>
             <span class="score2 sm"><span class="tm me"><span class="tmark">SAP</span><b>412</b></span><span class="vs2">×</span><span class="tm"><span class="tmark">TI</span><b>398</b></span></span>
             <span class="tiny" style="color:var(--muted-dk);display:block;text-align:center">SAP 2ª na Série A · média por membro ativo</span>
-            <span class="contrib"><span>Sua contribuição</span><b>360 Capital</b><span class="tiny">esta semana · hoje +120</span></span>
+            <span class="contrib"><span>Sua contribuição</span><b>360 Bônus SPLA</b><span class="tiny">esta semana · hoje +120</span></span>
           </button>
         </div>
       </div>
@@ -1357,7 +1357,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
       </div>
       <div class="card">
         <div class="row between" style="margin-bottom:4px"><b>O que você praticou</b><span class="tag">18 min</span></div>
-        <div class="capline"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg> <b>+40 Capital</b> para a SAP · missão concluída</div>
+        <div class="capline"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg> <b>+40 Bônus SPLA</b> para a SAP · missão concluída</div>
         <div class="prow"><span class="row"><span class="ck"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg></span>12 cards lembrados</span></div>
         <div class="prow"><span class="row"><span class="ck"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg></span>Revisões em dia</span></div>
         <div class="prow"><span class="row"><span class="ck"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg></span>Autocorreção depois da pista</span></div>
@@ -1403,7 +1403,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
     </div>
   </section>
 
-  <!-- 15 LIGAS POR EQUIPE (Capital) -->
+  <!-- 15 LIGAS POR EQUIPE (Bônus SPLA) -->
   <section class="screen" id="leagues" data-tab="community">
     <header class="topbar"><span class="logo" style="" role="img" aria-label="São Paulo Languages Academy"><span class="mkbox" style="width:2.4em;height:2.4em"><svg class="mk" style="width:1.62em;height:1.62em;fill:#FBF8F1" aria-hidden="true"><use href="#mk8"/></svg></span><span class="wm" aria-hidden="true"><b>São Paulo</b><span>Languages Academy</span></span></span><button class="ib" data-go="about" aria-label="Sobre o app"><svg class="i " aria-hidden="true"><use href="#i-info"/></svg></button></header>
     <div class="pv-strip"></div>
@@ -1413,7 +1413,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
       <div class="exb">Equipes, empresas e números fictícios · dados de exemplo</div>
       <div class="row between wrap" style="gap:8px;margin-bottom:12px">
         <div><div class="eyebrow muted">Temporada 3 · semana 2 de 4</div><b style="font-size:18px">Ligas por equipe</b></div>
-        <button class="btn ghost sm" style="width:auto" data-go="capital"><svg class="i sm" aria-hidden="true"><use href="#i-info"/></svg> Como funciona o Capital</button>
+        <button class="btn ghost sm" style="width:auto" data-go="capital"><svg class="i sm" aria-hidden="true"><use href="#i-info"/></svg> Como funciona o Bônus SPLA</button>
       </div>
       <div class="tabs2" id="lgtabs" role="tablist"><button class="on" data-lg="area" role="tab">Por área</button><button data-lg="emp" role="tab">Por empresa</button></div>
       <div class="cols">
@@ -1429,17 +1429,17 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
                 <div class="tm"><span class="tmark">TI</span><b>398</b><span>52 ativos</span></div>
               </div>
               <div class="mbar" aria-hidden="true"><i style="width:51%"></i></div>
-              <div class="tiny" style="color:var(--muted-dk);text-align:center;margin-top:8px">Média de Capital por membro ativo nesta semana · justo para equipes de qualquer tamanho</div>
+              <div class="tiny" style="color:var(--muted-dk);text-align:center;margin-top:8px">Média de Bônus SPLA por membro ativo nesta semana · justo para equipes de qualquer tamanho</div>
             </div>
             <div class="card mycontrib">
               <div class="row between"><b>Sua contribuição para a SAP</b><span class="tag y">só você vê</span></div>
-              <div class="row" style="gap:16px;margin-top:10px;align-items:flex-end"><div><div class="big">360</div><div class="tiny muted">Capital nesta semana</div></div><div class="small muted" style="flex:1">3 sessões completas · 2 dias de revisões em dia · 1 can-do. A média da equipe sobe com cada sessão sua.</div></div>
-              <div class="bar" style="margin-top:12px"><i style="width:60%"></i></div><div class="tiny muted" style="margin-top:6px">Teto diário: 200 Capital · hoje: 120 de 200</div>
+              <div class="row" style="gap:16px;margin-top:10px;align-items:flex-end"><div><div class="big">360</div><div class="tiny muted">Bônus SPLA nesta semana</div></div><div class="small muted" style="flex:1">3 sessões completas · 2 dias de revisões em dia · 1 can-do. A média da equipe sobe com cada sessão sua.</div></div>
+              <div class="bar" style="margin-top:12px"><i style="width:60%"></i></div><div class="tiny muted" style="margin-top:6px">Teto diário: 200 Bônus SPLA · hoje: 120 de 200</div>
             </div>
             <div class="sec">Tabela da temporada · Série A</div>
             <div class="card" style="padding:4px 4px">
               <table class="ltab">
-                <thead><tr><th>#</th><th>Equipe</th><th title="pontos de confronto">Pts</th><th title="média de Capital por membro ativo">Média</th></tr></thead>
+                <thead><tr><th>#</th><th>Equipe</th><th title="pontos de confronto">Pts</th><th title="média de Bônus SPLA por membro ativo">Média</th></tr></thead>
                 <tbody>
                   <tr><td>1</td><td><b>Faria Limers</b><small>Investment Banking · 21 ativos</small></td><td>3</td><td>431</td></tr>
                   <tr class="me"><td>2</td><td><b>SAP</b><small>sua equipe · 38 ativos</small></td><td>3</td><td>412</td></tr>
@@ -1451,7 +1451,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
               </table>
               <div class="ltleg"><span><i class="k"></i>Campeã da temporada</span><span><i class="r"></i>Os 2 últimos caem para a Série B</span></div>
             </div>
-            <p class="tiny muted" style="margin:-4px 2px 14px">Após a semana 1: vitória no confronto = 3 pts · empate = 1 · desempate pela média de Capital da temporada. Os 2 primeiros da Série B sobem. Série C para equipes novas.</p>
+            <p class="tiny muted" style="margin:-4px 2px 14px">Após a semana 1: vitória no confronto = 3 pts · empate = 1 · desempate pela média de Bônus SPLA da temporada. Os 2 primeiros da Série B sobem. Série C para equipes novas.</p>
           </div>
           <!-- EMPRESA -->
           <div data-lgp="emp" hidden>
@@ -1464,7 +1464,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
                 <div class="tm"><span class="tmark">BM</span><b>402</b><span>64 ativos</span></div>
               </div>
               <div class="mbar"><i style="width:49%"></i></div>
-              <div class="tiny" style="color:var(--muted-dk);text-align:center;margin-top:8px">Média de Capital por membro ativo · só entra quem tem e-mail corporativo verificado</div>
+              <div class="tiny" style="color:var(--muted-dk);text-align:center;margin-top:8px">Média de Bônus SPLA por membro ativo · só entra quem tem e-mail corporativo verificado</div>
             </div>
             <div class="sec">Tabela da temporada · Liga de Empresas, Série B</div>
             <div class="card" style="padding:4px 4px">
@@ -1482,7 +1482,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
           </div>
         </div>
         <div class="c-side">
-          <div class="note"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg><span><b>O ranking semanal é da squad.</b> A posição mostra primeiro nome, nível e ofensiva. O total de Capital fica só com você. Erros nunca tiram Capital.</span></div>
+          <div class="note"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg><span><b>O ranking semanal é da squad.</b> A posição mostra primeiro nome, nível e ofensiva. O total de Bônus SPLA fica só com você. Erros nunca tiram Bônus SPLA.</span></div>
           <button class="card row" style="gap:12px;width:100%;text-align:left" data-go="season-end">
             <span class="badge-mini" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Selo de reconhecimento"><circle cx="50" cy="50" r="48" fill="url(#pv-y)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#0B1119" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="#0B1119"/><circle cx="50" cy="50" r="29" fill="none" stroke="#F5C518" stroke-width="1.2"/><text x="50" y="47" text-anchor="middle" font-family="SPLA Sans,sans-serif" font-weight="800" font-size="17" fill="#F3EBDD">T2</text><text x="50" y="62" text-anchor="middle" font-family="SPLA Sans,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1" fill="#F5C518">CONSTANTE</text></svg></span>
             <span style="flex:1"><b>Fim da temporada 2</b><span class="small muted" style="display:block">SAP 2º lugar · sua contribuição e seu reconhecimento</span></span><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg>
@@ -1490,7 +1490,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
           <div class="say k"><div class="char" data-who="erick" data-size="48"></div><div class="bub"><div class="who">Alan</div>A conta é simples: média por membro ativo. Uma sessão completa sua vale o mesmo que a de qualquer colega, em qualquer nível.</div></div>
           <div class="card">
             <div class="row" style="gap:10px;margin-bottom:10px"><span class="av y">J</span><span class="muted" style="font-weight:700">+</span><span class="av">R</span><div style="flex:1"><b>Você + Rafa</b><div class="small muted">exercícios em dupla: 300 cards juntos</div></div><span class="tag">coop</span></div>
-            <div class="bar"><i style="width:70%"></i></div><div class="tiny muted" style="margin-top:6px">210 de 300 · o Capital da dupla conta para a SAP</div>
+            <div class="bar"><i style="width:70%"></i></div><div class="tiny muted" style="margin-top:6px">210 de 300 · o Bônus SPLA da dupla conta para a SAP</div>
           </div>
           <div class="card">
             <div class="row between"><b>Squad Finanças · Nexa</b><span class="small muted">12 pessoas</span></div>
@@ -1503,13 +1503,13 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
 
   <!-- COMO FUNCIONA O CAPITAL -->
   <section class="screen" id="capital">
-    <div class="shead"><button class="ib" data-go="leagues" aria-label="Voltar"><svg class="i " aria-hidden="true"><use href="#i-back"/></svg></button><span class="ttl">Como funciona o Capital</span></div>
+    <div class="shead"><button class="ib" data-go="leagues" aria-label="Voltar"><svg class="i " aria-hidden="true"><use href="#i-back"/></svg></button><span class="ttl">Como funciona o Bônus SPLA</span></div>
     <div class="scroll">
       <div class="narrow">
       <div class="match" style="padding-top:26px">
         <span class="eyebrow" style="color:var(--yellow)">Pontos do app</span>
-        <div class="mtitle" style="font-size:24px">Capital é o seu esforço de estudo, convertido em pontos para a sua equipe.</div>
-        <p class="small" style="color:var(--muted-dk)">Você ganha Capital fazendo o que mais ajuda a aprender: praticar com frequência, revisar no dia certo e conversar.</p>
+        <div class="mtitle" style="font-size:24px">Bônus SPLA é o seu esforço de estudo, convertido em pontos para a sua equipe.</div>
+        <p class="small" style="color:var(--muted-dk)">Você ganha Bônus SPLA fazendo o que mais ajuda a aprender: praticar com frequência, revisar no dia certo e conversar.</p>
       </div>
       <div class="sec">Como ganhar</div>
       <div class="card" style="padding:2px 16px">
@@ -1523,11 +1523,11 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
       </div>
       <div class="sec">As regras que protegem você</div>
       <div class="card" style="padding:2px 16px">
-        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg></div><div><b>Errar nunca tira Capital</b><p>Nenhum erro, pista ou resposta errada subtrai pontos. Arriscar falar é exatamente o que queremos.</p></div></div>
-        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-community"/></svg></div><div><b>Mesmo esforço, mesmo Capital</b><p>A1 ganha igual a C1. Uma sessão completa vale +80 em qualquer nível.</p></div></div>
-        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg></div><div><b>Teto diário: 200 Capital</b><p>Ficar horas no app não ganha a liga. O que conta é praticar com frequência, não maratona.</p></div></div>
+        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg></div><div><b>Errar nunca tira Bônus SPLA</b><p>Nenhum erro, pista ou resposta errada subtrai pontos. Arriscar falar é exatamente o que queremos.</p></div></div>
+        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-community"/></svg></div><div><b>Mesmo esforço, mesmo Bônus SPLA</b><p>A1 ganha igual a C1. Uma sessão completa vale +80 em qualquer nível.</p></div></div>
+        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg></div><div><b>Teto diário: 200 Bônus SPLA</b><p>Ficar horas no app não ganha a liga. O que conta é praticar com frequência, não maratona.</p></div></div>
         <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-progress"/></svg></div><div><b>Equipe = média por membro ativo</b><p>Ativo = fez pelo menos 1 sessão na semana. Equipe pequena compete de igual para igual com equipe grande.</p></div></div>
-        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-eye"/></svg></div><div><b>Ranking semanal da squad</b><p>A posição na squad é pública dentro da empresa. O total de Capital fica só com você. Entre empresas, o placar usa a média da squad.</p></div></div>
+        <div class="rule"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-eye"/></svg></div><div><b>Ranking semanal da squad</b><p>A posição na squad é pública dentro da empresa. O total de Bônus SPLA fica só com você. Entre empresas, o placar usa a média da squad.</p></div></div>
       </div>
       <div class="note"><svg class="i " aria-hidden="true"><use href="#i-info"/></svg><span>Temporadas de 4 semanas. Confronto semanal entre equipes (vitória 3 pts, empate 1). No fim, os 2 primeiros da Série B sobem e os 2 últimos da Série A caem. Você pode deixar de contar para a equipe em Perfil.</span></div>
       </div>
@@ -1554,7 +1554,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
       </div>
       <div class="card">
         <div class="sec" style="margin-top:0">Sua contribuição para a SAP <span class="tag y">só você vê</span></div>
-        <div class="stat3"><div><b>1.480</b>Capital na temporada</div><div><b>16</b>sessões completas</div><div><b>4</b>can-dos novos</div></div>
+        <div class="stat3"><div><b>1.480</b>Bônus SPLA na temporada</div><div><b>16</b>sessões completas</div><div><b>4</b>can-dos novos</div></div>
         <div class="small muted">Você foi membro ativo nas 4 semanas. Sem comparação com colegas: aqui só aparece o que <b>você</b> fez.</div>
       </div>
       <div class="say r"><div class="char" data-who="lili" data-size="48"></div><div class="bub"><div class="who">Kath</div>Você fechou a temporada em 2º, com 4 can-dos novos. Na segunda começa a temporada 3: o placar zera, os can-dos ficam com você.</div></div>
@@ -1617,9 +1617,9 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
         <div><h2 style="font-size:23px">Joël</h2><div class="small muted">A2+/B1 medido · SAP FI/CO · 25–30 min por dia</div></div>
       </div>
       <button class="card capcard" data-go="capital">
-        <span class="row between" style="width:100%"><span class="eyebrow" style="color:var(--yellow)">Seu Capital · temporada 3</span><span class="tag" style="background:rgba(243,235,221,.14);color:var(--cream)">só você vê</span></span>
+        <span class="row between" style="width:100%"><span class="eyebrow" style="color:var(--yellow)">Seu Bônus SPLA · temporada 3</span><span class="tag" style="background:rgba(243,235,221,.14);color:var(--cream)">só você vê</span></span>
         <span class="row" style="gap:18px;align-items:flex-end;margin-top:6px"><span class="big" style="color:var(--cream)">640</span><span class="small" style="color:var(--muted-dk);flex:1">para a equipe <b style="color:var(--cream)">SAP</b> · Série A · 2º lugar<br>Esta semana: 360 · hoje: +120</span></span>
-        <span class="small" style="color:var(--yellow);text-decoration:underline;text-underline-offset:3px;margin-top:8px;display:block">Como funciona o Capital ›</span>
+        <span class="small" style="color:var(--yellow);text-decoration:underline;text-underline-offset:3px;margin-top:8px;display:block">Como funciona o Bônus SPLA ›</span>
       </button>
       <div id="oOfensiva"></div>
       <div class="cols even">
@@ -1648,7 +1648,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
             <div class="set"><span><svg class="i " aria-hidden="true"><use href="#i-bell"/></svg> Lembretes da Kath</span><span class="v">19h · só se faltar a meta do dia</span></div>
             <div class="say r" style="margin:10px 0"><div class="char" data-who="lili" data-size="36"></div><div class="bub small"><b>Prévia:</b> "Que tal 10 minutos hoje? O aquecimento já ajuda."<div class="tiny muted">Sem culpa, sem chantagem de sequência.</div></div></div>
             <div class="set"><span><svg class="i " aria-hidden="true"><use href="#i-calendar"/></svg> Ofensiva</span><span class="v">Diária · 1 folga por semana</span></div>
-            <div class="set"><span><svg class="i " aria-hidden="true"><use href="#i-community"/></svg> Contar meu Capital para a equipe</span><button class="tog on" aria-label="Contar meu Capital para a equipe"></button></div>
+            <div class="set"><span><svg class="i " aria-hidden="true"><use href="#i-community"/></svg> Contar meu Bônus SPLA para a equipe</span><button class="tog on" aria-label="Contar meu Bônus SPLA para a equipe"></button></div>
             <div class="set" data-go="cartao-paulista"><span>🪪 Crachá SPLA · seu perfil na comunidade</span><span class="v">ver crachá ›</span></div>
             <div class="set"><span>Contato SPLA</span><a class="v" href="mailto:contact@splacademy.com.br">contact@splacademy.com.br ›</a></div>
             <div class="set" data-go="c-rules"><span><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg> Comunidade: o que compartilhar</span><span class="v">Só conquistas que eu escolher ›</span></div>
@@ -1753,7 +1753,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
     <div class="dhead"><button class="ib" data-go="home" aria-label="Fechar sessão"><svg class="i " aria-hidden="true"><use href="#i-x"/></svg></button><span class="ttl">Sessão diária · 27 min</span><span class="tag k">Etapa 4 de 4</span></div>
     <div class="dflow" data-step="4" data-p="60%"></div>
     <div class="scroll">
-      <div class="say r" style="margin-top:4px"><div class="char" data-who="lili" data-size="60"></div><div class="bub"><div class="who">Fechamento com a Kath</div><span class="tiny muted" style="display:block">exemplo abaixo; seu resumo real vem primeiro</span>Bom trabalho hoje, Joël: <b>+120 Capital para a SAP</b>. Abaixo, o que aconteceu na sessão, sem enfeite.</div></div>
+      <div class="say r" style="margin-top:4px"><div class="char" data-who="lili" data-size="60"></div><div class="bub"><div class="who">Fechamento com a Kath</div><span class="tiny muted" style="display:block">exemplo abaixo; seu resumo real vem primeiro</span>Bom trabalho hoje, Joël: <b>+120 Bônus SPLA para a SAP</b>. Abaixo, o que aconteceu na sessão, sem enfeite.</div></div>
       <div class="cols">
         <div class="c-main">
           <div id="oReal"></div>
@@ -1763,9 +1763,9 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
             <div style="font-weight:700;font-size:18px;margin-top:6px;line-height:1.3">Consigo dar um status update curto numa reunião semanal</div>
             <div class="tiny" style="margin-top:6px;color:var(--muted-dk)">Base: exercícios + rubrica do bate-papo. Vira "sozinho" depois de repetir sem pista.</div>
           </div>
-          <div class="capsum" aria-label="Capital da sessão">
-            <div class="row between"><span class="eyebrow">Capital da sessão</span><button class="lnk" data-go="capital" style="font-size:13px">como funciona</button></div>
-            <div class="capbig">+120 Capital para a SAP</div>
+          <div class="capsum" aria-label="Bônus SPLA da sessão">
+            <div class="row between"><span class="eyebrow">Bônus SPLA da sessão</span><button class="lnk" data-go="capital" style="font-size:13px">como funciona</button></div>
+            <div class="capbig">+120 Bônus SPLA para a SAP</div>
             <div class="caprow"><span>Sessão diária completa</span><b>+80</b></div>
             <div class="caprow"><span>Conversa com a Marie concluída</span><b>+20</b></div>
             <div class="caprow"><span>Revisões no dia do vencimento</span><b>+20</b></div>
@@ -1862,7 +1862,7 @@ body.m-frame{background-color:var(--cream);background-image:var(--bg-c);backgrou
         <div class="grp"><div class="ico">BC</div><div style="flex:1"><b>Bancos &amp; Compliance</b><div class="small muted">184 membros · 512 cards esta semana</div></div><button class="jb">Participar</button></div>
         <div class="grp"><div class="ico">IN</div><div style="flex:1"><b>Indústria &amp; Supply Chain</b><div class="small muted">221 membros · 640 cards esta semana</div></div><button class="jb">Participar</button></div>
       </div>
-      <div class="say k"><div class="char" data-who="erick" data-size="44"></div><div class="bub"><div class="who">Alan</div>Nos grupos a gente soma esforço. Na liga, a squad compete pela média de Capital. O ranking semanal mostra a posição, sem expor o total de cada pessoa.</div></div>
+      <div class="say k"><div class="char" data-who="erick" data-size="44"></div><div class="bub"><div class="who">Alan</div>Nos grupos a gente soma esforço. Na liga, a squad compete pela média de Bônus SPLA. O ranking semanal mostra a posição, sem expor o total de cada pessoa.</div></div>
       </div>
     </div>
   </section>
@@ -1979,7 +1979,7 @@ section.cp-mock .tabbar{display:none!important}
         <button data-go="m-checkpoint">Checkpoint semanal<small>com a Kath</small></button>
         <button data-go="m-real">Seu progresso real<small>3 métricas</small></button>
       </div>
-      <div class="card v6honest"><span class="eyebrow">Gamificação honesta</span><div class="small" style="margin-top:6px"><b>Ofensiva</b> com 1 folga automática por semana, mais 1 que você ganha fechando todas as etapas do dia (sem "funeral"). <b>Capital</b> é o nosso XP: vem do esforço (sessão +80, revisões no dia +20, extras com limite diário), <b>erro nunca tira ponto</b>, teto de 200/dia. Capital mede constância, não fluência.</div></div>
+      <div class="card v6honest"><span class="eyebrow">Gamificação honesta</span><div class="small" style="margin-top:6px"><b>Ofensiva</b> com 1 folga automática por semana, mais 1 que você ganha fechando todas as etapas do dia (sem "funeral"). <b>Bônus SPLA</b> é o nosso XP: vem do esforço (sessão +80, revisões no dia +20, extras com limite diário), <b>erro nunca tira ponto</b>, teto de 200/dia. Bônus SPLA mede constância, não fluência.</div></div>
     </div>
     <div class="foot"><button class="btn primary" data-go="m-warm">Começar pela Memória</button></div>
   </section>
@@ -2594,8 +2594,8 @@ function rf(){const c=CARDS[fi];$('fs-n').textContent=fi+1;
  $('fs-rate').hidden=!flip;$('fs-flip').hidden=flip;c.iv.forEach((v,i)=>$('iv'+i).textContent=v);}
 window.v6fs=()=>{fi=0;flip=false;rf();};
 $('fs-flip').onclick=()=>{flip=true;rf();};
-document.querySelectorAll('.v6rate button').forEach(b=>b.onclick=()=>{const c=CARDS[fi];toast('Próxima revisão em '+c.iv[b.dataset.r]+(b.dataset.r==='0'?'. Errar faz parte e não tira Capital.':'.'));
- if(fi<CARDS.length-1){fi++;flip=false;rf();}else{toast('4 revisões feitas · +20 Capital. Agora: pronúncia.');location.hash='m-pron';}});
+document.querySelectorAll('.v6rate button').forEach(b=>b.onclick=()=>{const c=CARDS[fi];toast('Próxima revisão em '+c.iv[b.dataset.r]+(b.dataset.r==='0'?'. Errar faz parte e não tira Bônus SPLA.':'.'));
+ if(fi<CARDS.length-1){fi++;flip=false;rf();}else{toast('4 revisões feitas · +20 Bônus SPLA. Agora: pronúncia.');location.hash='m-pron';}});
 // pronúncia
 $('phon-go').onclick=()=>{const s=$('phon').children;[0,1,2,3].forEach(i=>s[i].className='ok');s[4].className='bad';$('phon-res').hidden=false;};
 // conversa
@@ -2870,7 +2870,7 @@ const SESSION={ep:'ep0',cando:'Consigo dar um status update curto numa reunião 
 const sessEp=()=>EPS.find(e=>e.id===SESSION.ep);
 const ETAPAS=[['Aquecimento',d=>isDone('aquec',d)],['Trilha',d=>isDone('ep',d)&&isDone('trail',d)],['Bate-papo',d=>isDone('call',d)],['Fechamento',d=>isDone('lili',d)]];
 const weekKey=(d=new Date())=>{const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return dk(m)};
-/* Capital (regras originais da tela "Como funciona o Capital"): sessão completa +80 · conversa +20 · revisões no dia +20 · checkpoint +60 · teto 200/dia · erro nunca tira */
+/* Bônus SPLA (regras originais da tela "Como funciona o Bônus SPLA"): sessão completa +80 · conversa +20 · revisões no dia +20 · checkpoint +60 · teto 200/dia · erro nunca tira */
 function capitalOf(d,key){d=d||today();const r=[];
  const core=isDone('aquec',d)&&isDone('ep',d)&&isDone('trail',d)&&isDone('call',d);
  if(core&&isDone('lili',d))r.push(['Sessão diária completa (4 etapas)',80]);
@@ -3138,7 +3138,7 @@ function aqShell(){const A=AQ,n=A.q.length,box=$('oCards');let body='';const nex
     :`<p class="o-mut o-sm">Como se diz em inglês?</p><p class="o-big">“${esc(it.pt)}”</p>`}${inputRow('oAqIn','Em inglês…')}<div class="o-btns"><button type="button" class="o-btn full" id="oAqSkip">Não lembro</button></div></div>`;
   else{const r=A.res[A.i],rv=revealHTML(it.en,r.heard,[]);
    body=`<div class="o-card"><span class="o-tag">${tag} · ${A.i+1} de ${n}</span><div class="o-score"><b>${r.ok?'✓':'↻'}</b><span class="o-mut">${r.ok?'Lembrou!':'Quase. Olha como fica:'}</span></div>${rv.html}
-    <p class="o-sm o-mut">Você: “${esc(r.heard||'—')}”</p>${it.why&&!r.ok?`<p class="o-sm o-mut">Dica: ${esc(it.why)}</p>`:''}${it.card?`<p class="o-sm o-mut">${r.ok?'📅 Próxima revisão mais para a frente.':'📅 Volta amanhã. Errar não tira Capital.'}</p>`:''}
+    <p class="o-sm o-mut">Você: “${esc(r.heard||'—')}”</p>${it.why&&!r.ok?`<p class="o-sm o-mut">Dica: ${esc(it.why)}</p>`:''}${it.card?`<p class="o-sm o-mut">${r.ok?'📅 Próxima revisão mais para a frente.':'📅 Volta amanhã. Errar não tira Bônus SPLA.'}</p>`:''}
     <div class="o-btns"><button type="button" class="o-btn" id="oAqHear">🔊 Ouvir</button><button type="button" class="o-btn pri" id="oAqNext">Próxima →</button></div></div>`}}
  box.innerHTML=body;bindInput('oAqIn',v=>aqAnswer(v));const it=A.q[A.i];
  if($('oAqPlay')){$('oAqPlay').onclick=()=>say(it.en);say(it.en)}
@@ -3167,13 +3167,13 @@ function renderClose(){const el=$('oReal');if(!el)return;const d=today(),s=d.ste
   <h4 style="margin-top:10px">🔁 Para revisar (${Math.min(3,rev.length)})</h4>${rev.length?`<ul>${rev.slice(0,3).map(r=>`<li>${r}</li>`).join('')}</ul><p class="o-sm o-mut">Já viraram cartões: voltam nos próximos aquecimentos.</p>`:'<p class="o-sm o-mut">Nada pendente do dia.</p>'}
   <h4 style="margin-top:10px">Autoavaliação do can-do</h4><p class="o-sm">De 1 a 4, quanto você consegue agora: <b>${esc(SESSION.cando)}</b>?</p>
   <div class="o-self" id="oSelf">${SELF.map((t,i)=>`<button type="button" data-v="${i+1}" class="${sv===i+1?'on':''}">${i+1}<small>${t}</small></button>`).join('')}</div>
-  <h4 style="margin-top:12px">Capital (regras do Capital)</h4>
+  <h4 style="margin-top:12px">Bônus SPLA (regras do Bônus SPLA)</h4>
   ${cap.rows.map(r=>`<div class="rw"><span>${esc(r[0])}</span><b>+${r[1]}</b></div>`).join('')||'<p class="o-sm o-mut">Ainda nenhum.</p>'}
   ${coreOK&&!isDone('lili',d)?'<div class="rw"><span>Sessão diária completa (ao concluir)</span><b>+80</b></div>':''}
   <div class="rw" style="border:none"><span><b>Total de hoje</b> · teto 200</span><b>${cap.total}${coreOK&&!isDone('lili',d)?' → '+Math.min(200,cap.raw+80):''}</b></div>
-  <p class="o-sm o-mut">Errar ou usar pista nunca tira Capital. Cartões: ${created} ${created===1?'novo':'novos'} hoje · ${tom} para amanhã.</p></div>`;
+  <p class="o-sm o-mut">Errar ou usar pista nunca tira Bônus SPLA. Cartões: ${created} ${created===1?'novo':'novos'} hoje · ${tom} para amanhã.</p></div>`;
  $('oSelf').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;d.self=+b.dataset.v;save();renderClose()}}
-function closeSession(){const d=today();if(hasReal(d)||true){stepDone('lili',{self:d.self||null})}const c=capitalOf(today());say_toast(c.total?`Sessão registrada: +${c.total} Capital hoje para a SAP. Até amanhã! — Kath`:'Até amanhã! — Kath')}
+function closeSession(){const d=today();if(hasReal(d)||true){stepDone('lili',{self:d.self||null})}const c=capitalOf(today());say_toast(c.total?`Sessão registrada: +${c.total} Bônus SPLA hoje para a SAP. Até amanhã! — Kath`:'Até amanhã! — Kath')}
 
 /* ---- Checkpoint semanal real ---- */
 function renderWeek(){const el=$('oWeek');if(!el)return;const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const days=[];for(let i=0;i<5;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);days.push(x)}
@@ -3186,10 +3186,10 @@ function renderWeek(){const el=$('oWeek');if(!el)return;const mon=new Date();mon
   <p class="o-sm">${ok} de 5 dias com 3+ etapas da sessão.${ok>=4?' Constância excelente.':ok>=2?' Bom ritmo: o ideal são 4 ou 5 dias curtos.':' Semana leve, tudo bem. Na próxima, tente 3 dias, mesmo que só aquecimento e episódio.'}</p>
   ${pcts.length?`<p class="o-sm">Escuta: média de <b>${Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length)}%</b> das palavras nos trechos (${pcts.join('% → ')}%).</p>`:''}
   ${rep.length?`<p class="o-sm">Trechos que mais voltaram: ${rep.map(r=>`<b>${esc(r[0])}</b>`).join(', ')}. Entram na revisão D+7 do checkpoint.</p>`:''}
-  ${wk&&wk.done?`<p class="o-sm"><b>✓ Checkpoint desta semana concluído</b> (+60 Capital).</p>`:`<button class="o-btn pri wide" id="oWeekDone" style="margin-top:8px">Concluir checkpoint da semana (+60 Capital)</button>`}</div>`;
- if($('oWeekDone'))$('oWeekDone').onclick=()=>{ST.weeks[weekKey()]={done:true,at:Date.now(),day:dk()};save();renderWeek();say_toast('Checkpoint registrado: +60 Capital. — Kath')}}
+  ${wk&&wk.done?`<p class="o-sm"><b>✓ Checkpoint desta semana concluído</b> (+60 Bônus SPLA).</p>`:`<button class="o-btn pri wide" id="oWeekDone" style="margin-top:8px">Concluir checkpoint da semana (+60 Bônus SPLA)</button>`}</div>`;
+ if($('oWeekDone'))$('oWeekDone').onclick=()=>{ST.weeks[weekKey()]={done:true,at:Date.now(),day:dk()};save();renderWeek();say_toast('Checkpoint registrado: +60 Bônus SPLA. — Kath')}}
 
-/* ---- Hoje: etapas reais marcadas, Capital real, Liga ---- */
+/* ---- Hoje: etapas reais marcadas, Bônus SPLA real, Liga ---- */
 function renderHome(){const d=today(),bl=document.querySelectorAll('#home .today .blocks>div');
  bl.forEach((b,i)=>{const f=ETAPAS[i]&&ETAPAS[i][1](d);b.classList.toggle('o-ok',!!f)});
  const nx=ETAPAS.findIndex(([t,f])=>!f(d)),btn=document.querySelector('#home .today .btn.primary');
@@ -3197,7 +3197,7 @@ function renderHome(){const d=today(),bl=document.querySelectorAll('#home .today
  const sub=document.querySelector('#home .today .blocks>div:nth-child(2)');if(sub&&!sub.querySelector('.o-sub'))sub.insertAdjacentHTML('beforeend','<small class="o-sub" style="display:block;font-size:11px;opacity:.85;margin-top:2px">ouvir + exercícios</small>');
  const cap=capitalOf(d).total,wk=capitalWeek();
  document.querySelectorAll('.o-realcap').forEach(e=>e.remove());
- if(hasReal(d)||wk){const t=`neste navegador: +${cap} Capital hoje · ${wk} na semana (real)`;
+ if(hasReal(d)||wk){const t=`neste navegador: +${cap} Bônus SPLA hoje · ${wk} na semana (real)`;
   const v6=document.querySelector('#home .v6home .trio6');if(v6)v6.insertAdjacentHTML('beforeend',`<span class="tag o-realcap" style="background:var(--ink);color:var(--cream)">${t}</span>`);
   const hm=document.querySelector('#home .homematch .contrib');if(hm)hm.insertAdjacentHTML('beforeend',`<span class="o-realtag o-realcap">+${cap} hoje neste navegador (real)</span>`)}}
 function renderLeagues(){document.querySelectorAll('#leagues .o-realcap').forEach(e=>e.remove());const cap=capitalOf().total,wk=capitalWeek();
@@ -3217,7 +3217,7 @@ function renderTrilha(){const el=$('oTrilha');if(!el)return;const cur=4,se=sessE
   <span class="n y">2a</span><span><b>Trilha · Ouvir com o Alan</b> · episódio da unidade (input ~95% conhecido), 2 perguntas, pegue o trecho <span class="o-mut">(P4, P9 percepção)</span></span>
   <span class="n y">2b</span><span><b>Trilha · exercícios</b> · foco na forma com pista antes da resposta, ouvir e falar <span class="o-mut">(P7, P6, P9)</span></span>
   <span class="n r">3</span><span><b>Bate-papo · Marie</b> · tarefa com objetivo; pista primeiro nos alvos, recast no resto <span class="o-mut">(P5, P6)</span></span>
-  <span class="n">4</span><span><b>Fechamento · Kath</b> · autoavaliação 1–4, o que volta amanhã, Capital <span class="o-mut">(P10, motivação)</span></span>
+  <span class="n">4</span><span><b>Fechamento · Kath</b> · autoavaliação 1–4, o que volta amanhã, Bônus SPLA <span class="o-mut">(P10, motivação)</span></span>
  </div><p class="o-sm o-mut" style="margin-top:8px">Na semana: fala relâmpago 4/3/2 em 2–3 dias (fluência), checkpoint na sexta com a Kath, e episódios livres no fim de semana.</p>
  <button class="o-btn ink wide" style="margin-top:10px" id="oHow">Como a trilha aplica o método →</button></div>
  <div class="o-card"><h4>Input desta unidade</h4><button class="o-ep" data-go="d-ouvir" style="border:none;padding:4px 0"><span class="o-cv" style="--c:${se.color}"><b>EP ${se.n}</b></span><span class="tx"><b>${esc(se.t)}</b><span>episódio da sessão de hoje${isDone('ep',d)?' · ✓ ouvido hoje':''}</span></span></button>
@@ -3237,7 +3237,7 @@ async function openHow(){const sh=$('oSheet');sh.hidden=false;sh.innerHTML='<div
  $('oHowX').onclick=()=>sh.hidden=true;sh.onclick=e=>{if(e.target===sh)sh.hidden=true}}
 
 /* ---- Bate-papo = chamada de vídeo estilo Teams com a Marie (o próprio sophia-ao-vivo, embutido em tela cheia) ----
-   Sessão: tema e alvos do episódio do dia, from=sessao → ao desligar, grava sophiaRotinaCall e avisa o app (Capital +20, depois Fechamento).
+   Sessão: tema e alvos do episódio do dia, from=sessao → ao desligar, grava sophiaRotinaCall e avisa o app (Bônus SPLA +20, depois Fechamento).
    Praticar/missões: from=pratica. A simulação em balões continua como "modo texto / sem microfone". */
 const SOPHIA_V='2026.11.28-sair';
 const TOPICS={
@@ -3258,7 +3258,7 @@ function openSophia(k){k=k||'livre';const T=topicOf(k),box=$('oSFrame');if(!box)
  if(SFK!==k||!box.querySelector('iframe')){box.innerHTML=`<iframe src="${sophiaSrc(T)+(T.from==='pratica'?'&mk='+encodeURIComponent(k):'')}" title="Chamada de vídeo com a Marie" allow="microphone; camera; autoplay; fullscreen"></iframe>`;SFK=k}}
 function closeSophia(){const box=$('oSFrame');if(box&&box.firstChild){box.innerHTML='';SFK=null}}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='sophia-call-end')return;
- if(checkCall()||isDone('call')){const n=$('oSbNext');if(n&&SFK==='sessao'){n.classList.add('go');say_toast('📞 Chamada registrada (+20 Capital). Toque em “Fechamento →” para fechar com a Kath.')}}});
+ if(checkCall()||isDone('call')){const n=$('oSbNext');if(n&&SFK==='sessao'){n.classList.add('go');say_toast('📞 Chamada registrada (+20 Bônus SPLA). Toque em “Fechamento →” para fechar com a Kath.')}}});
 function chatBanner(){const sc=document.querySelector('#chat .scroll')||document.querySelector('#chat');if(!sc||sc.querySelector('.o-vbanner'))return;
  sc.insertAdjacentHTML('afterbegin','<a class="o-vbanner" href="#sophia~hotel">📹 Modo texto (sem microfone). Voltar para a chamada de vídeo →</a>')}
 
@@ -3400,7 +3400,7 @@ function renderRota(){const el=$('oRota');if(!el)return;const s=meStop(),a=avOf(
   <li><b>Autoavaliação 1–4</b> de cada “consigo” no fechamento com a Kath.</li>
   <li><b>Checkpoint semanal</b> (revisão D+7, mini-chamada, erros recorrentes).</li>
   <li><b>Missão final da unidade</b>, com rubrica; para subir de subnível são 3 evidências.</li></ul>
-  <p class="o-sm" style="margin-top:8px;padding:8px 10px;background:var(--yellow-l);border-radius:3px"><b>Capital é esforço, não nível.</b> Ele mostra o quanto você praticou (e soma para o seu time). Quem diz em que avenida você está são as evidências acima.</p></div>
+  <p class="o-sm" style="margin-top:8px;padding:8px 10px;background:var(--yellow-l);border-radius:3px"><b>Bônus SPLA é esforço, não nível.</b> Ele mostra o quanto você praticou (e soma para o seu time). Quem diz em que avenida você está são as evidências acima.</p></div>
  <div class="spla-gar" role="note"><span class="spla-gar-t">Compromisso de acompanhamento</span><p><b>Compromisso de acompanhamento:</b> se você fizer as atividades do seu plano e não sentir evolução em 8 semanas, a gente refaz o plano com você, sem custo.</p></div>
  <div class="o-lv">As avenidas da rota</div>
  ${AV.map(v=>`<button type="button" class="o-avc${v.star?' star':''}" data-av="${v.k}" style="--c:${v.c}"><span class="lv">${v.lv}</span><span class="tx"><b>${esc(v.av)}${v.star?` <em>${esc(v.star)}</em>`:''}</b><span>${esc(v.sub)}</span><small>${esc(v.h)}</small></span><span class="ar">›</span></button>`).join('')}
@@ -3435,7 +3435,7 @@ async function openDoc(path,label){const sh=sheet('<p>Carregando…</p>',label);
  try{const r=await fetch(path+'?v='+MV);if(!r.ok)throw 0;t=await r.text()}catch(_){t='# '+label+'\nNão foi possível carregar agora.'}
  sh.querySelector('.in').firstChild.outerHTML=`<div class="md">${md(t)}</div>`}
 function liliRota(){localStorage.setItem('rotaLiliVista','1');
- sheet(`<div class="o-lili">${typeof charSVG==='function'?charSVG('lili',64):''}<div><b>Kath</b><p>Oi, Joël! Pense nos níveis do inglês como avenidas que sobem até a Paulista. A rota começa na esquina de “Sampa”, Ipiranga com São João, e sobe pelo centro histórico. Você está na Nove de Julho, perto do túnel sob a Paulista: é o A2+. A próxima esquina é a Rua da Consolação (B1), na Praça Roosevelt. Cada parada tem uma lista de “consigo”; quando você mostra 3 evidências, eu marco que você subiu. O Capital conta o seu esforço, não o nível.</p></div></div>`,'Kath explica a rota')}
+ sheet(`<div class="o-lili">${typeof charSVG==='function'?charSVG('lili',64):''}<div><b>Kath</b><p>Oi, Joël! Pense nos níveis do inglês como avenidas que sobem até a Paulista. A rota começa na esquina de “Sampa”, Ipiranga com São João, e sobe pelo centro histórico. Você está na Nove de Julho, perto do túnel sob a Paulista: é o A2+. A próxima esquina é a Rua da Consolação (B1), na Praça Roosevelt. Cada parada tem uma lista de “consigo”; quando você mostra 3 evidências, eu marco que você subiu. O Bônus SPLA conta o seu esforço, não o nível.</p></div></div>`,'Kath explica a rota')}
 /* celebração "subiu de avenida" (demonstração no fechamento) */
 function celebrate(){const nx=avOf(NEXT.av);let el=$('oCeleb');if(!el){el=document.createElement('div');el.id='oCeleb';document.body.appendChild(el)}
  el.hidden=false;el.innerHTML=`<div class="cf">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%7)*.12}s;background:${['#F5C518','#C8102E','#0B1119','#FBF8F1'][i%4]}"></i>`).join('')}</div>
@@ -3480,7 +3480,7 @@ function onShow(id,arg){const prev=LAST;LAST=id;const sh=$('oSheet');if(sh)sh.hi
  if(id==='d-close'){const r=$('oReal');if(r&&!r.querySelector('#oCelDemo'))r.insertAdjacentHTML('beforeend','<button type="button" class="o-btn wide" id="oCelDemo" style="margin:8px 0 4px">🎉 Demonstração: “subiu de avenida”</button>');const b=$('oCelDemo');if(b)b.onclick=celebrate}
  const bk=$('oCardsBack');if(bk)bk.dataset.go=arg==='sessao'?'d-warm':'practice'}
 function refresh(){onShow(LAST,window.ROUTE_ARG)}
-/* ================= REGRAS 2026.10.26 · Capital dos extras, bônus de missão automático e ofensiva =================
+/* ================= REGRAS 2026.10.26 · Bônus SPLA dos extras, bônus de missão automático e ofensiva =================
    Números (dentro do teto geral de 200/dia):
    · episódio extra NOVO do Alan, com as 2 perguntas respondidas: +10, até 2 por dia (20). Repetir: +0, conta como revisão.
    · chamada extra com a Marie (Praticar/missão) com 10+ falas com conteúdo: +15, até 2 por dia (30).
@@ -3493,12 +3493,12 @@ const MISS={projeto:'Apresente seu projeto em 1 minuto',smalltalk:'Small talk an
 const MARCOS=[[7,'Primeira semana'],[30,'Um mês firme'],[100,'Cem dias'],[365,'Um ano inteiro']];
 ST.missions=ST.missions||{};ST.medals=ST.medals||{};ST.prefs=Object.assign({lembrete:true},ST.prefs||{});
 function longToast(m,ms){const t=$('toast');if(!t)return;try{clearTimeout(_tt)}catch(_){}t.textContent=m;t.style.display='block';clearTimeout(longToast._t);longToast._t=setTimeout(()=>t.style.display='none',ms||6500)}
-function extraCapMsg(d,info){if(info.revisao)return 'Você já tinha concluído este episódio. Ouvir de novo não soma Capital, mas conta como revisão: os cartões de escuta voltam no seu aquecimento.';
- if(!info.novo)return 'Episódio extra registrado. Para valer Capital, responda as 2 perguntas de compreensão.';
+function extraCapMsg(d,info){if(info.revisao)return 'Você já tinha concluído este episódio. Ouvir de novo não soma Bônus SPLA, mas conta como revisão: os cartões de escuta voltam no seu aquecimento.';
+ if(!info.novo)return 'Episódio extra registrado. Para valer Bônus SPLA, responda as 2 perguntas de compreensão.';
  const n=(d.extra||[]).filter(x=>x.novo).length;
- return n<=EX_MAX?`+${EX_CAP} Capital para a SAP: episódio novo, com as perguntas respondidas (${n} de ${EX_MAX} episódios extras que valem Capital hoje).`
-  :`Episódio novo concluído ✓. Os episódios extras de hoje já chegaram ao limite de Capital (${EX_CAP*EX_MAX}). Os cartões de escuta entram na sua revisão do mesmo jeito.`}
-function extraMsg(){return EF&&EF.capMsg?esc(EF.capMsg):'Episódio extra: episódio novo com as 2 perguntas respondidas vale +10 Capital (até 2 por dia). Repetir um episódio já feito conta como revisão.'}
+ return n<=EX_MAX?`+${EX_CAP} Bônus SPLA para a SAP: episódio novo, com as perguntas respondidas (${n} de ${EX_MAX} episódios extras que valem Bônus SPLA hoje).`
+  :`Episódio novo concluído ✓. Os episódios extras de hoje já chegaram ao limite de Bônus SPLA (${EX_CAP*EX_MAX}). Os cartões de escuta entram na sua revisão do mesmo jeito.`}
+function extraMsg(){return EF&&EF.capMsg?esc(EF.capMsg):'Episódio extra: episódio novo com as 2 perguntas respondidas vale +10 Bônus SPLA (até 2 por dia). Repetir um episódio já feito conta como revisão.'}
 /* ---- chamadas fora da trilha (sophia-ao-vivo grava sophiaPraticaCall) ---- */
 function checkXCall(){let c;try{c=JSON.parse(localStorage.getItem('sophiaPraticaCall')||'null')}catch(_){return null}
  if(!c||!c.sid)return null;const k=dk(new Date(c.at||Date.now()));if(k!==dk())return null;
@@ -3512,25 +3512,25 @@ function missionEval(x){const m=ST.missions[x.mk];if(m&&m.state==='ok')return {s
  if(x.secs<MS_FAST){if(!m)ST.missions[x.mk]={state:'pendente',t:MISS[x.mk],day:dk(),at:Date.now(),sid:x.sid,rich:x.rich,secs:x.secs,motivo:`${x.rich} falas em ${x.secs} s, rápido demais para uma conversa real`};return {state:'pendente'}}
  ST.missions[x.mk]={state:'ok',t:MISS[x.mk],day:dk(),at:Date.now(),sid:x.sid,rich:x.rich,secs:x.secs,auto:true};return {state:'ok'}}
 function xcallToast(r){const x=r.x,mr=r.mres;let m='';
- if(mr&&mr.state==='ok')m=`🎯 Missão concluída: “${MISS[x.mk]}”. +${MS_CAP} Capital para a SAP, na hora.`;
+ if(mr&&mr.state==='ok')m=`🎯 Missão concluída: “${MISS[x.mk]}”. +${MS_CAP} Bônus SPLA para a SAP, na hora.`;
  else if(mr&&mr.state==='pendente')m=`⏳ Missão “${MISS[x.mk]}” pendente de revisão: ${x.rich} falas em ${x.secs} s é rápido demais para uma conversa real. O bônus entra se a revisão aprovar.`;
  else if(mr&&mr.state==='ja')m=`Você já recebeu o bônus desta missão.`;
- if(x.ok&&!r.wasOk)m+=(m?' ':'')+(r.pos<=XC_MAX?`📞 Chamada registrada: ${x.rich} falas com conteúdo · +${XC_CAP} Capital.`:`📞 Chamada registrada (${x.rich} falas). As chamadas extras de hoje já chegaram ao limite de Capital (${XC_CAP*XC_MAX}).`);
- else if(!x.ok)m+=(m?' ':'')+`📞 Chamada registrada: ${x.rich} de ${XC_MIN} falas com conteúdo. Chamadas extras valem Capital a partir de ${XC_MIN} falas (frases de 3 palavras ou mais).`;
+ if(x.ok&&!r.wasOk)m+=(m?' ':'')+(r.pos<=XC_MAX?`📞 Chamada registrada: ${x.rich} falas com conteúdo · +${XC_CAP} Bônus SPLA.`:`📞 Chamada registrada (${x.rich} falas). As chamadas extras de hoje já chegaram ao limite de Bônus SPLA (${XC_CAP*XC_MAX}).`);
+ else if(!x.ok)m+=(m?' ':'')+`📞 Chamada registrada: ${x.rich} de ${XC_MIN} falas com conteúdo. Chamadas extras valem Bônus SPLA a partir de ${XC_MIN} falas (frases de 3 palavras ou mais).`;
  if(m){longToast(m.trim(),8000);if(LAST==='practice')renderPractice()}}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='sophia-call-end'||SFK==='sessao')return;const r=checkXCall();if(r)xcallToast(r)});
 addEventListener('pageshow',()=>{const r=checkXCall();if(r){xcallToast(r);refresh()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const r=checkXCall();if(r){xcallToast(r);refresh()}});
-/* ---- Praticar: Capital fora da trilha + status das missões ---- */
+/* ---- Praticar: Bônus SPLA fora da trilha + status das missões ---- */
 function renderPractice(){const sc=document.querySelector('#practice .scroll');if(!sc)return;const d=today();
  const exN=(d.extra||[]).filter(x=>x.novo).length,xcN=(d.xcalls||[]).filter(c=>c.ok).length;
  const ms=Object.entries(ST.missions).filter(([k,m])=>m);let el=$('oXtra');if(!el){sc.querySelector('h2').insertAdjacentHTML('afterend','<div id="oXtra"></div>');el=$('oXtra')}
- el.innerHTML=`<div class="o-card o-xtra"><div class="row between"><b>Capital fora da trilha · hoje</b><span class="o-tag">neste navegador</span></div>
+ el.innerHTML=`<div class="o-card o-xtra"><div class="row between"><b>Bônus SPLA fora da trilha · hoje</b><span class="o-tag">neste navegador</span></div>
   <div class="o-xrow"><span>🎧 Episódio extra novo do Alan</span><b>${Math.min(exN,EX_MAX)}/${EX_MAX} · +${Math.min(exN,EX_MAX)*EX_CAP}</b></div>
   <div class="o-xrow"><span>📞 Chamada extra com a Marie (10+ falas)</span><b>${Math.min(xcN,XC_MAX)}/${XC_MAX} · +${Math.min(xcN,XC_MAX)*XC_CAP}</b></div>
   ${ms.map(([k,m])=>`<div class="o-xrow"><span>🎯 ${esc(m.t)}</span><b>${m.state==='ok'?'✓ +'+MS_CAP:'⏳ pendente de revisão'}</b></div>${m.state==='pendente'?`<div class="o-sm o-mut" style="margin:-2px 0 6px">${esc(m.motivo||'')}. <button type="button" class="o-link" data-aprova="${k}">Simular revisão aprovada (protótipo)</button></div>`:''}`).join('')}
-  <div class="o-sm o-mut" style="margin-top:6px">Missão vale +${MS_CAP} uma vez, automático, quando a chamada tem ${MS_MIN} falas suas com conteúdo. Repetir um episódio já feito não soma, mas conta como revisão. <a href="#capital">Regras do Capital ›</a></div></div>`;
- el.querySelectorAll('[data-aprova]').forEach(b=>b.onclick=()=>{const m=ST.missions[b.dataset.aprova];if(m&&m.state==='pendente'){m.state='ok';m.day=dk();m.revisada=true;save();longToast(`✓ Revisão aprovada: +${MS_CAP} Capital pela missão “${m.t}”.`);renderPractice()}});
+  <div class="o-sm o-mut" style="margin-top:6px">Missão vale +${MS_CAP} uma vez, automático, quando a chamada tem ${MS_MIN} falas suas com conteúdo. Repetir um episódio já feito não soma, mas conta como revisão. <a href="#capital">Regras do Bônus SPLA ›</a></div></div>`;
+ el.querySelectorAll('[data-aprova]').forEach(b=>b.onclick=()=>{const m=ST.missions[b.dataset.aprova];if(m&&m.state==='pendente'){m.state='ok';m.day=dk();m.revisada=true;save();longToast(`✓ Revisão aprovada: +${MS_CAP} Bônus SPLA pela missão “${m.t}”.`);renderPractice()}});
  Object.keys(MISS).forEach(k=>document.querySelectorAll(`#practice [data-go="sophia~${k}"]`).forEach(b=>{b.querySelectorAll('.o-mst').forEach(e=>e.remove());const m=ST.missions[k];
   const tgt=b.querySelector('b')||b;tgt.insertAdjacentHTML('beforeend',m?`<span class="o-mst ${m.state}">${m.state==='ok'?' ✓ +40 recebido':' ⏳ em revisão'}</span>`:`<span class="o-mst"> · +40 na 1ª vez</span>`)}))}
 /* ---- ofensiva ---- */

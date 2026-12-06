@@ -50,7 +50,7 @@ s=rep(s,'<div class="muted small">Boa noite,</div><h2 style="font-size:26px">Jo�
 s=rep(s,'<div class="weekdots" aria-label="Esta semana: 3 de 5 sessões"><span class="d"><i></i>S</span><span class="d"><i></i>T</span><span class="d"><i></i>Q</span><span class="t"><i></i>Q</span><span><i></i>S</span></div>',
         '<div class="weekdots" data-t="weekdots" aria-label="Esta semana"><span><i></i>S</span><span><i></i>T</span><span><i></i>Q</span><span><i></i>Q</span><span><i></i>S</span></div>')
 s=rep(s,'<span class="tag k">Erick · 4 revisões</span>','<span class="tag k" data-t="rev">Erick · 0 revisões</span>')
-s=rep(s,'<span class="tag">🔥 12 dias · +40 Capital hoje</span>','<span class="tag" data-t="fogo">🔥 0 dias · +0 Capital hoje</span>')
+s=rep(s,'<span class="tag">🔥 12 dias · +40 Bônus SPLA hoje</span>','<span class="tag" data-t="fogo">🔥 0 dias · +0 Bônus SPLA hoje</span>')
 s=rep(s,'<div class="node done"><div class="dot"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg></div><div><div class="t">Apresentar-se numa call com o time global</div><div class="s">Can-do conquistado · 06/10</div></div></div>',
         '<div class="node lock"><div class="dot"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg></div><div><div class="t">Apresentar-se numa call com o time global</div><div class="s">Unidade anterior · não incluída nesta versão de teste</div></div></div>')
 s=rep(s,'<div class="node done"><div class="dot"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg></div><div><div class="t">Abrir um ticket SAP por e-mail</div><div class="s">Can-do conquistado · 08/10</div></div></div>',
@@ -60,19 +60,19 @@ s=rep(s,'<b>12 dias com prática.</b>','<b data-t="lilistreak">Primeiro dia.</b>
 s=rep(s,'<b>3 cards vencem hoje</b>','<b data-t="duetxt">3 frases iniciais no aquecimento</b>')
 s=rep(s,'<div class="stat3"><div><b>74</b>min nesta semana</div><div><b>5</b>can-dos</div><div><b>41/48</b>lembradas em 7 dias</div></div>',
         '<div class="stat3"><div><b data-t="etsem">0</b>etapas nesta semana</div><div><b data-t="ncando">0</b>can-dos</div><div><b data-t="ncards">0</b>cards salvos</div></div>')
-s=rep(s,'aria-label="Liga da semana: SAP 412 contra TI e Cloud 398. Sua contribuição: 360 Capital"','aria-label="Liga da semana (exemplo fictício)"')
-s=rep(s,'<b>360 Capital</b><span class="tiny">esta semana · hoje +120</span>','<b data-t="capwk">0 Capital</b><span class="tiny" data-t="capwk2">esta semana · hoje +0</span>')
+s=rep(s,'aria-label="Liga da semana: SAP 412 contra TI e Cloud 398. Sua contribuição: 360 Bônus SPLA"','aria-label="Liga da semana (exemplo fictício)"')
+s=rep(s,'<b>360 Bônus SPLA</b><span class="tiny">esta semana · hoje +120</span>','<b data-t="capwk">0 Bônus SPLA</b><span class="tiny" data-t="capwk2">esta semana · hoje +0</span>')
 # resumo / fechamento
 s=rep(s,'<div><b>13 dias</b>de ofensiva · 1 folga guardada</div>','<div><b data-t="streakd">0 dias</b>de ofensiva (real)</div>',2)
-s=rep(s,'Bom trabalho hoje, Joël: <b>+120 Capital para a SAP</b>.','Bom trabalho hoje, <span data-t="nome1">Joël</span>: <b data-t="dclosecap">+0 Capital para a SAP</b>.')
+s=rep(s,'Bom trabalho hoje, Joël: <b>+120 Bônus SPLA para a SAP</b>.','Bom trabalho hoje, <span data-t="nome1">Joël</span>: <b data-t="dclosecap">+0 Bônus SPLA para a SAP</b>.')
 # praticar
 s=rep(s,'<div class="s">12 vencidos · 86 em revisão · 412 dominados</div></div><span class="cnt">12</span>','<div class="s" data-t="cardsline">nenhum card ainda</div></div><span class="cnt" data-t="cardscnt">0</span>')
 s=rep(s,'<div class="s">"twin room" · salvo na conversa de hoje</div>','<div class="s" data-t="chunks">nada salvo ainda</div>')
 # liga
-s=rep(s,'<div class="big">360</div><div class="tiny muted">Capital nesta semana</div>','<div class="big" data-t="capwkn">0</div><div class="tiny muted">Capital nesta semana (real)</div>')
+s=rep(s,'<div class="big">360</div><div class="tiny muted">Bônus SPLA nesta semana</div>','<div class="big" data-t="capwkn">0</div><div class="tiny muted">Bônus SPLA nesta semana (real)</div>')
 s=rep(s,'3 sessões completas · 2 dias de revisões em dia · 1 can-do. A média da equipe sobe com cada sessão sua.','<span data-t="contribtxt">Nenhuma sessão ainda. A média da equipe sobe com cada sessão sua.</span>')
-s=rep(s,'<div class="bar" style="margin-top:12px"><i style="width:60%"></i></div><div class="tiny muted" style="margin-top:6px">Teto diário: 200 Capital · hoje: 120 de 200</div>',
-        '<div class="bar" style="margin-top:12px"><i data-t="tetobar" style="width:0%"></i></div><div class="tiny muted" style="margin-top:6px" data-t="teto">Teto diário: 200 Capital · hoje: 0 de 200</div>')
+s=rep(s,'<div class="bar" style="margin-top:12px"><i style="width:60%"></i></div><div class="tiny muted" style="margin-top:6px">Teto diário: 200 Bônus SPLA · hoje: 120 de 200</div>',
+        '<div class="bar" style="margin-top:12px"><i data-t="tetobar" style="width:0%"></i></div><div class="tiny muted" style="margin-top:6px" data-t="teto">Teto diário: 200 Bônus SPLA · hoje: 0 de 200</div>')
 # perfil
 s=rep(s,'<div><h2 style="font-size:23px">Joël</h2><div class="small muted">A2+/B1 medido · SAP FI/CO · 25–30 min por dia</div></div>','<div><h2 style="font-size:23px" data-t="nome">Joël</h2><div class="small muted" data-t="perfsub">área não informada</div></div>')
 s=rep(s,'<span class="big" style="color:var(--cream)">640</span>','<span class="big" style="color:var(--cream)" data-t="captot">0</span>')
