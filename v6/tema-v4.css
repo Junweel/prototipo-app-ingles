@@ -449,7 +449,7 @@ body.m-desk #dnav button.on{background:rgba(255,194,74,.14);color:#FFC24A;box-sh
 body.m-desk .dside .pvfoot p{background:#0E1730;color:#C5CDDC}
 
 /* Blocos de destaque que usavam --ink como fundo (Bônus SPLA, fim de temporada, etc.) */
-.match,.capcard{background-color:var(--v4-surface)}
+.match,.capcard,.card.capcard{background-color:var(--v4-surface)}
 .tabs2 button.on,.spla-gar-t,.v6tl em.e,.o-eq span.res,.o-tag.k,.o-self button.on,.v6key,.o-art .lbl{background:var(--v4-surface-2);color:#F3EBDD;border-color:rgba(255,194,74,.45)}
 .cnt{background:var(--v4-surface-2)}
 
@@ -467,7 +467,7 @@ body.m-desk .dside .pvfoot p{background:#0E1730;color:#C5CDDC}
 .o-tag{color:var(--v4-on-light)}
 .o-tiles button,.o-build button,.o-self button{color:var(--v4-on-light)}
 .o-self button small{color:#4D5967}
-.bp-capital b,.bp-badgebody strong,.tl-id b,.o-lili b,.o-lili p{color:var(--v4-on-light)}
+.bp-capital b,.bp-badgebody strong,.tl-id b,#oSheet .o-lili b,#oSheet .o-lili p{color:var(--v4-on-light)}
 #pa-setup h1{color:var(--v4-on-light)}
 .stepfb .n[style*="yellow"]{color:var(--v4-on-light)}
 .av:not(.r){color:var(--v4-on-light)}
@@ -483,3 +483,11 @@ body.m-desk .dside .pvfoot p{background:#0E1730;color:#C5CDDC}
 #pa-study-later{color:#C5CDDC}
 /* Quadrados de ícone que usavam --cream como fundo (ícone creme sumia) */
 .cap .ck,.tool .ico,.grp .ico,.rule .ic,.timeline .b{background-color:var(--v4-surface-2);color:#FFC24A}
+/* Revisão Sourcery (PR #9): mapa do protótipo e quiz de boas-vindas */
+.side a.on{background:var(--v4-surface-2);color:#F3EBDD;box-shadow:inset 3px 0 0 #FFC24A}
+.side a:hover{background:rgba(243,235,221,.08)}
+.qconf button{color:var(--v4-on-light)}
+.qchip.on,.qconf button.on{background:var(--v4-surface-2);color:#F3EBDD;border-color:#FFC24A}
+.qtabs{background:var(--v4-soft)}
+.qtabs button{color:#C5CDDC}
+.qtabs button.on{background:var(--v4-surface-2);color:#F3EBDD}
