@@ -192,7 +192,7 @@ function paintTrail(){
  fala.append(fb,fs);host.appendChild(fala);
 }
 function hubLinks(){
- return '<div class="v4-hub"><button type="button" data-go="progress">Progresso</button><button type="button" data-go="home">Hoje</button></div><p class="v4-hublinks"><button type="button" data-go="about">Sobre</button><button type="button" data-go="community">Comunidade</button><button type="button" data-go="prontuario">Meu prontuário</button></p>';
+ return '<div class="v4-hub"><button type="button" data-go="progress">Progresso</button><button type="button" data-go="home">Hoje</button></div><p class="v4-hublinks"><button type="button" data-go="about">Sobre</button><button type="button" data-go="community">Comunidade</button>'+(!DEMO?'<button type="button" data-go="prontuario">Meu prontuário</button>':'<button type="button" data-go="quiz">Ajustar meu plano</button>')+'</p>';
 }
 function peerById(id){return PEERS.find(p=>p.id===id)||null}
 function peerPlace(p){

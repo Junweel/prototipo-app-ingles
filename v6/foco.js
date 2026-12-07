@@ -11,7 +11,7 @@ if(/\/demo(\/|$)/.test(location.pathname))return; // a demo de apresentações s
 const PREFIX=location.pathname.includes('/teste/')?'teste_':'';
 const IDS=['primeira','simulacao','retorno','nivelamento','conta-nova'];
 /* telas de perguntas que não voltam depois de feitas: quem já fez vai para o prontuário */
-const UMA_VEZ=['primeira','nivelamento','quiz','quiz-q','quiz-plano','placement','onboard'];
+const UMA_VEZ=['primeira','simulacao','retorno','nivelamento','conta-nova','quiz','quiz-q','quiz-plano','placement','onboard'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,f=null)=>{try{const v=localStorage.getItem(PREFIX+k);return v?JSON.parse(v):f}catch(_){return f}};
 const put=(k,v)=>{try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(_){}};
@@ -56,7 +56,15 @@ let st=read('spla_primeira',{})||{};
 const LOGK='spla_eventos';
 const ATIV={practice:'Trilha','d-warm':'Aquecimento com o Alan','d-ouvir':'Escuta','d-trail':'Trilha do dia','d-close':'Fechamento da sessão',foco:'Treino focado','fala-relampago':'Fala-relâmpago','piloto-chefao':'Missão final',
  'm-warm':'Revisão',cartoes:'Cartões',ouvir:'Episódios',ep:'Episódio',sophia:'Conversa com a Marie',rota:'Rota até a Paulista',community:'Squad'};
-const CONQ={'d-close':'Sessão do dia concluída','piloto-chefao':'Missão final aberta'};
+
+/* conquista só quando a sessão é concluída de fato ("Concluir sessão" grava a etapa da Kath),
+ * uma por dia */
+function sessaoConcluida(){if(!jaFez())return;const api=window.mergeTest;if(!api||!api.today)return;
+ const d=api.today(),st2=d.steps||{};if(!(st2.lili&&st2.lili.done))return;
+ const id='sessao:'+api.dk();if((read(LOGK,[])||[]).some(e=>e.id===id))return;
+ const n=['aquec','ep','trail','call'].filter(k=>st2[k]&&st2[k].done).length;
+ if(!n)return; // fechar sem nenhuma etapa feita não é conquista
+ evento('conquista','Sessão do dia concluída · '+n+' de 4 etapas',{id})}
 function evento(tipo,rotulo,extra){const l=read(LOGK,[])||[];const last=l[l.length-1],now=Date.now();
  if(last&&last.rotulo===rotulo&&now-Date.parse(last.t)<120000)return;
  l.push(Object.assign({t:new Date(now).toISOString(),tipo,rotulo},extra||{}));put(LOGK,l.slice(-400))}
@@ -135,21 +143,22 @@ function evolucao(){
 }
 function paintPront(){
  const box=document.getElementById('fx-pront');if(!box)return;
- const p=read('perfil',{})||{},c=cena(),n=st.nivel||p.nivelMedido;
- if(!n&&!st.resposta){box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath</div>Seu prontuário começa quando você faz a Simulação 1 e o nivelamento.</div></div><div class="foot" style="position:static"><button class="btn primary" type="button" data-go="primeira">Começar agora</button></div>`;return}
- const f=st.resposta?feedback(st.resposta,c):null;
+ const p=read('perfil',{})||{};let c=cena(),n=st.nivel||p.nivelMedido;
+ if(!n&&!st.resposta&&!st.entrada){box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath</div>Seu prontuário começa quando você faz a Simulação 1 e o nivelamento.</div></div><div class="foot" style="position:static"><button class="btn primary" type="button" data-go="primeira">Começar agora</button></div>`;return}
+ const E=st.entrada;if(E){c=CENAS[E.obj]||c;n=E.nivel||n}
+ const resp=E?E.resposta:st.resposta,f=E?(E.resposta?{good:E.good,plain:E.plain}:null):(st.resposta?feedback(st.resposta,c):null);
  const itens=(n&&n.log||[]).map(x=>`<li><span class="fx-pm ${x.certo?'ok':'no'}">${x.certo?'✓':'✗'}</span>${esc(x.q)} <small>${esc(x.tipo==='ouvir'?'escuta':'leitura')} · ${esc(x.nivel)}</small></li>`).join('');
  box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath</div>Este é o seu prontuário. Eu leio daqui para orientar suas sessões, e ele fica disponível para consulta durante todo o curso.</div></div>
  <div class="card fx-pcard"><h2>Entrada</h2><dl class="fx-dl">
   ${p.nome?`<dt>Aluno</dt><dd>${esc(p.nome)}</dd>`:''}
   <dt>Onde o inglês mais trava</dt><dd>${esc(c.rotulo)}</dd>
-  <dt>Data</dt><dd>${esc(dataBR(st.feito||(n&&n.em)||p.criado))}</dd></dl></div>
+  <dt>Data</dt><dd>${esc(dataBR((E&&E.feito)||st.feito||(n&&n.em)||p.criado))}</dd></dl></div>
  ${n?`<div class="card fx-pcard"><h2>Nivelamento</h2><div class="fx-nivel"><span>Ponto de partida</span><b>${esc(n.medido)}</b><small>escala CEFR</small></div>
   <dl class="fx-dl"><dt>Como se descreveu</dt><dd>${esc(n.auto||'')}</dd><dt>Itens respondidos</dt><dd>${esc(n.itens||'')}</dd></dl>
   ${itens?`<ul class="fx-plist">${itens}</ul>`:''}</div>`:''}
  ${f?`<div class="card fx-pcard"><h2>Simulação 1 · ${esc(c.cena)}</h2>
   <p class="fx-hint" style="margin:0 0 4px">Marie perguntou</p><p class="fx-en" lang="en">${esc(c.q)}</p>
-  <p class="fx-hint" style="margin:10px 0 4px">Sua resposta</p><p class="fx-en" lang="en">${esc(st.resposta)}</p>
+  <p class="fx-hint" style="margin:10px 0 4px">Sua resposta</p><p class="fx-en" lang="en">${esc(resp)}</p>
   <div class="fx-ok" style="margin-top:12px">✓ O que funcionou</div><p>${f.good}</p>
   <div class="fx-fix">→ Ponto para treinar</div><p>${esc(f.plain)}</p></div>`:''}
  ${evolucao()}
@@ -201,6 +210,8 @@ function hear(){
 }
 
 /* ---------- tela 3: retorno por regras simples (sem fingir avaliação) ---------- */
+/* formas -ing escritas uma a uma (plan → planning, make → making, write → writing) */
+const ING={work:'working',do:'doing',make:'making',go:'going',study:'studying',prepare:'preparing',try:'trying',lead:'leading',manage:'managing',build:'building',write:'writing',test:'testing',plan:'planning'};
 function feedback(text,c){
  const t=' '+text.replace(/\s+/g,' ').trim()+' ',words=text.split(/\s+/).filter(Boolean).length;
  const usedFrame=c.alvo.test(t);
@@ -208,8 +219,8 @@ function feedback(text,c){
  if(usedFrame)good=`Você usou a estrutura do dia: <b lang="en">"${esc(c.frase.replace('…',''))}"</b>. É isso que destrava o começo da fala.`;
  else if(words>=6)good=`Você respondeu com uma frase completa, de ${words} palavras, sem desistir no meio.`;
  else good='Você respondeu em inglês em vez de travar. Esse é o primeiro passo que a gente treina.';
- const m=t.match(/\b(i am|i'm|we are|we're|he is|she is|it is)\s+(work|do|make|go|study|prepare|try|lead|manage|build|write|test|plan)\b(?!ing)/i);
- if(m){plain=`"${m[1]} ${m[2].replace(/e$/,'')}ing": depois de am / is / are, o verbo leva -ing.`;point=`<span lang="en">"${esc(m[1])} <s>${esc(m[2])}</s> <b>${esc(m[2].replace(/e$/,''))}ing</b>"</span>: depois de <i>am / is / are</i>, o verbo leva <b>-ing</b> para falar do que está em andamento.`}
+ const m=t.match(/\b(i am|i'm|we are|we're|he is|she is|it is)\s+(work|do|make|go|study|prepare|try|lead|manage|build|write|test|plan)\b/i);
+ if(m){const ing=ING[m[2].toLowerCase()];plain=`"${m[1]} ${ing}": depois de am / is / are, o verbo leva -ing.`;point=`<span lang="en">"${esc(m[1])} <s>${esc(m[2])}</s> <b>${esc(ing)}</b>"</span>: depois de <i>am / is / are</i>, o verbo leva <b>-ing</b> para falar do que está em andamento.`}
  else if(/\bi have \d+ years\b/i.test(t)){plain='Idade usa to be: "I am 30 years old".';point='<span lang="en">"I <s>have</s> <b>am</b> 30 years old"</span>: idade em inglês usa <b>to be</b>, não <i>have</i>.'}
  else if(/\b(people|everybody|everyone) (is|are) agree\b|\bi am agree\b/i.test(t)){plain='"I agree", sem am: agree já é o verbo.';point='<span lang="en">"I <s>am</s> agree"</span> vira <b>"I agree"</b>: em inglês, <i>agree</i> já é o verbo.'}
  else if(!usedFrame){plain=`Abrir com "${c.frase}"`;point=`Abra com a estrutura do dia: <b lang="en">"${esc(c.frase)}"</b>. Ela dá tempo para pensar no resto da frase.`}
@@ -284,7 +295,7 @@ function finish(nome,email){
  if(nome){perfil.nome=nome;cp=Object.assign({},cp,{name:nome})}
  if(email)perfil.email=email;
  put('perfil',perfil);put('cartaoPaulista',cp);
- st.feito=new Date().toISOString();save();
+ st.feito=new Date().toISOString();snapEntrada();save();
  put('spla_onboarded_v1',{completed:true,via:'primeira',at:st.feito});
  evento('conquista','Entrada concluída: começa a trilha no '+((st.nivel&&st.nivel.medido)||'nível a definir'));
  /* recarrega já na Hoje: assim o nível medido vira o ponto de partida, e não uma falsa
@@ -293,6 +304,10 @@ function finish(nome,email){
 }
 
 
+/* registro fixo da entrada: o prontuário lê daqui, e nada depois da conclusão o reescreve */
+function snapEntrada(){if(st.entrada)return;const c=cena(),f=st.resposta?feedback(st.resposta,c):null;
+ st.entrada={obj:st.obj||'reunioes',resposta:st.resposta||'',good:f?f.good:'',plain:f?f.plain:'',nivel:st.nivel||(read('perfil',{})||{}).nivelMedido||null,feito:st.feito||new Date().toISOString()}}
+
 /* ---------- Hoje enxuta ---------- */
 function nomeAtual(){const p=read('perfil',{})||{},c=read('cartaoPaulista',{})||{};return String(c.name||p.nome||'').trim().split(/\s+/)[0]||''}
 function paintHome(){
@@ -300,7 +315,7 @@ function paintHome(){
  const g=sc.querySelector('.cpi-greeting');if(g){const n=nomeAtual();g.textContent=(n?'Oi, '+n+'.':'Oi!')+' Sua sessão de hoje está pronta.'}
  let box=document.getElementById('fx-atalhos');
  if(!box){box=document.createElement('div');box.id='fx-atalhos';box.className='fx-atalhos';const home=document.getElementById('cpi-home');if(home)home.after(box);else sc.appendChild(box)}
-  const ponto=st.ponto?`<button type="button" class="fx-lnk" data-go="d-warm"><span><b>Seu ponto para treinar</b><small>${esc(st.ponto.slice(0,90))}</small></span>${ICO.go}</button>`:'';
+  const pt=(st.entrada&&st.entrada.plain)||st.ponto;const ponto=pt?`<button type="button" class="fx-lnk" data-go="d-warm"><span><b>Seu ponto para treinar</b><small>${esc(pt.slice(0,90))}</small></span>${ICO.go}</button>`:'';
  box.innerHTML=ponto+
   `<button type="button" class="fx-lnk" data-go="rota"><span><b>Rota até a Paulista</b><small>Onde você está e qual é a próxima parada</small></span>${ICO.go}</button>`+
   `<button type="button" class="fx-lnk" data-go="sophia~livre"><span><b>Ligar para a Marie</b><small>Treino livre, quando quiser</small></span>${ICO.go}</button>`+
@@ -315,6 +330,9 @@ function jaFez(){const o=read('spla_onboarded_v1',null);return !!(o&&o.completed
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{
+ if(e.target.closest('#oClose'))setTimeout(sessaoConcluida,0);
+ /* entrada concluída: nenhum botão das telas de entrada grava mais nada */
+ if(jaFez()&&e.target.closest('[data-fx-obj],[data-fx-pick],#fx-start,#fx-send,#fx-again,[data-fx-auto],[data-fx-r],#fx-later,#fx-create')){e.preventDefault();e.stopPropagation();history.replaceState(null,'','#prontuario');if(window.show)window.show('prontuario');return}
  const o=e.target.closest('[data-fx-obj]');if(o){st.obj=o.dataset.fxObj;save();paintPick();return}
  const pk=e.target.closest('[data-fx-pick]');if(pk){st.obj=st.obj||pk.dataset.fxPick;save();location.hash='simulacao';return}
  if(e.target.closest('#fx-start')){if(st.obj)location.hash='simulacao';return}
@@ -336,7 +354,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='fx-ans')syncSe
 
 const prev=window.onShowMerge;
 window.onShowMerge=function(id,arg){
- if(jaFez()){if(ATIV[id])evento('atividade',ATIV[id]);if(CONQ[id])evento('conquista',CONQ[id])}
+ if(jaFez()&&ATIV[id])evento('atividade',ATIV[id]);
  if(UMA_VEZ.includes(id)&&jaFez()){history.replaceState(null,'','#prontuario');if(window.show)window.show('prontuario');return}
  if(prev)try{prev(id,arg)}catch(err){console.error(err)}
  if(id!=='simulacao')stopRec();
@@ -351,6 +369,7 @@ window.onShowMerge=function(id,arg){
  if(id==='home')setTimeout(paintHome,0);
  if(id==='plan')paintPlan();
 };
+if(jaFez()&&!st.entrada){snapEntrada();save()}
 wireWelcome();setTimeout(wireWelcome,50);
 const open=location.hash.replace(/^#/,'').split('~')[0];
 if(UMA_VEZ.includes(open)&&jaFez()&&window.show){history.replaceState(null,'','#prontuario');window.show('prontuario')}
