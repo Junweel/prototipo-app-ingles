@@ -1,0 +1,93 @@
+/* Redesign UX (07/12/2026): primeiro acesso em 4 telas e tela Hoje enxuta. Ver foco.js. */
+.screen.fx{background:transparent!important}
+.screen.fx .shead{display:flex;align-items:center;gap:12px}
+.fx-bar{flex:1;height:4px;border-radius:4px;background:rgba(243,235,221,.15);overflow:hidden}
+.fx-bar i{display:block;height:100%;background:#F5C518;border-radius:4px}
+.fx-skip{background:none;border:0;color:#C5D0DE;font-family:inherit;font-weight:600;font-size:14px;min-height:44px;padding:0 4px;cursor:pointer}
+.fx-skip[hidden]{display:none}
+.fx-h{margin:22px 0 4px}
+.fx-hint{font-size:14px;line-height:1.45;color:#B7C3D2;margin:6px 0 0}
+.fx-lead{font-size:16px;color:#C5D0DE;margin:6px 0 8px}
+.fx-y{color:#F5C518}
+.fx-av{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 18%;background:#F3EBDD;box-shadow:0 0 0 2px #F5C518;display:block}
+.fx-opts{display:grid;gap:10px;margin-top:16px}
+.fx-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#152033;color:#F3EBDD;border:1.5px solid rgba(214,186,120,.24);border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;min-height:72px}
+.fx-opt b{display:block;font-size:17px}
+.fx-opt small{display:block;font-size:14px;color:#B7C3D2;margin-top:2px}
+.fx-opt.on{border-color:#F5C518;background:#1B2A44;box-shadow:0 0 0 1px #F5C518 inset}
+.fx-opt:focus-visible,.fx-mic:focus-visible,.fx-lnk:focus-visible{outline:3px solid #F5C518;outline-offset:2px}
+.fx-ic{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(245,197,24,.14);display:grid;place-items:center}
+.fx-ic svg,.fx-lnk svg{width:22px;height:22px;fill:none;stroke:#F5C518;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx-tag{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F5C518;margin:6px 0 14px}
+.fx-pista{border-left:4px solid #F5C518;background:rgba(245,197,24,.08);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.45;color:#F3EBDD}
+.fx-sim{display:flex;flex-direction:column}
+.fx-ans{display:block;margin-top:14px;font-weight:700;font-size:14px;color:#C5D0DE}
+.fx-ans[hidden]{display:none}
+.fx-ans textarea,.fx-field input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(214,186,120,.32);background:#0C1422;color:#F3EBDD;font-family:inherit;font-size:16px;line-height:1.4;resize:vertical}
+.fx-ans textarea:focus,.fx-field input:focus{outline:none;border-color:#F5C518}
+.fx-micwrap{margin-top:auto;padding:28px 0 8px;text-align:center}
+.fx-micwrap[hidden]{display:none}
+.fx-mic{width:96px;height:96px;border-radius:50%;border:0;background:#F5C518;display:grid;place-items:center;margin:0 auto;cursor:pointer;box-shadow:0 0 0 12px rgba(245,197,24,.15),0 0 0 26px rgba(245,197,24,.07)}
+.fx-mic svg{width:40px;height:40px;fill:none;stroke:#1A1408;stroke-width:2.2;stroke-linecap:round}
+.fx-mic.on{animation:fxpulse 1.2s ease-in-out infinite}
+@keyframes fxpulse{50%{box-shadow:0 0 0 18px rgba(245,197,24,.22),0 0 0 34px rgba(245,197,24,.08)}}
+@media (prefers-reduced-motion:reduce){.fx-mic.on{animation:none}}
+.fx-micl{font-weight:700;font-size:17px;margin:30px 0 2px;color:#F3EBDD}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fx-fb{margin-top:16px}
+.fx-fb p{margin:6px 0 14px;font-size:16px;line-height:1.45}
+.fx-fb p:last-child{margin-bottom:0}
+.fx-ok{color:#7FD99A;font-weight:800}
+.fx-fix{color:#F5C518;font-weight:800}
+.fx-fb s{color:#B7C3D2}
+.fx-small{display:block;font-size:13px;color:#B7C3D2;margin-top:6px}
+.fx-field{display:block;font-weight:700;font-size:15px;margin-top:14px;color:#F3EBDD}
+.fx-err{color:#FF8A8A;font-size:14px;margin-top:10px}
+.fx-err[hidden]{display:none}
+
+/* Tela Hoje: uma ação principal + atalhos. O Crachá, o recap, a previsão e os acordeões
+   continuam no Perfil e nas telas próprias; aqui só saem da frente. */
+#home .cpi-hero,#home .cpi-recap,#home .cpi-forecast,#home details.cpi-collapsed,#home details.cpi-native,#home .cpi-action-note{display:none!important}
+#home .cpi-greeting{font-size:22px;font-weight:700;margin:18px 2px 12px}
+.fx-atalhos{display:grid;gap:10px;margin:14px 0 24px}
+.fx-lnk{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#152033;color:#F3EBDD;border:1px solid rgba(214,186,120,.2);border-radius:14px;padding:14px 16px;font:inherit;cursor:pointer;min-height:60px}
+.fx-lnk b{display:block;font-size:15px}
+.fx-lnk small{display:block;font-size:13px;color:#B7C3D2;margin-top:2px;line-height:1.35}
+
+/* Sem ofensiva/streak (Brandbook): o selo de fogo some do avatar e do topo da Trilha. */
+.cpi-fire,.cpi-pfire,.v4-flame{display:none!important}
+/* "Hoje" agora é aba; os dois botões rápidos do topo da Trilha saem. */
+.v4-quick{display:none!important}
+
+/* Nivelamento */
+.fx-opt-s{min-height:56px}
+.fx-item{margin-top:4px}
+.fx-en{font-size:18px;line-height:1.45;margin:0;color:#F3EBDD}
+.fx-play{width:auto;padding:0 22px}
+.fx-trans{margin-top:10px;font-size:14px;color:#B7C3D2}.fx-trans summary{cursor:pointer;min-height:32px}
+.fx-q{font-size:19px;margin:18px 0 0}
+.fx-nivel{text-align:center;margin:22px 0 16px;padding:20px;border:1.5px solid #F5C518;border-radius:18px;background:#152033}
+.fx-nivel span{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B7C3D2}
+.fx-nivel b{display:block;font-size:48px;line-height:1.1;color:#F5C518;margin:6px 0}
+.fx-nivel small{font-size:14px;color:#C5D0DE}
+
+/* Prontuário do aluno (registro fixo da entrada, lido pela Kath) */
+.fx-ptit{font-weight:700;font-size:1rem;margin-left:4px}
+.fx-pcard{margin:12px 0}
+.fx-pcard h2{font-size:1rem;margin:0 0 10px}
+.fx-pcard p{margin:0 0 8px;line-height:1.45}
+.fx-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:.92rem}
+.fx-dl dt{opacity:.72}
+.fx-dl dd{margin:0;font-weight:600}
+.fx-plist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:.9rem}
+.fx-plist li{display:flex;gap:8px;align-items:baseline;line-height:1.35}
+.fx-plist small{opacity:.7;white-space:nowrap}
+.fx-pm{flex:none;width:1.2em;text-align:center;font-weight:700}
+.fx-pm.ok{color:#5BD08A}
+.fx-pm.no{color:#FF8A7A}
+/* as perguntas de entrada não são refeitas: some o atalho de rever o teste antigo */
+#pa-review a[data-pa-replay="quiz-plano"],#pa-review a[data-pa-replay="placement"]{display:none}
+.fx-tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #F5C518;display:grid;gap:10px}
+.fx-tl li{position:relative;display:grid;gap:2px}
+.fx-tl li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:#F5C518}
+.fx-tl small{opacity:.7;font-size:.8rem}
