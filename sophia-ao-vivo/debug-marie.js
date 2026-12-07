@@ -45,6 +45,22 @@ if (typeof TUNE === 'undefined' || typeof S === 'undefined') {
   fo.addBinding(S.mouth, 'o', {readonly: true, label: 'abertura', view: 'graph', min: 0, max: 4, interval: 40});
   fo.addBinding(sim, 'nota', {readonly: true, label: 'simulação', interval: 200});
 
+  /* ---- Marie 3D: estados de conversa (biblioteca marie3d/) ---- */
+  const A3 = window.ANIM && window.ANIM.marie;
+  if (A3) {
+    const f3 = pane.addFolder({title: 'Marie 3D · estados', expanded: true});
+    const st3 = {forcar: 'auto', agora: '', imediato: false};
+    const opts = {'auto (segue a conversa)': 'auto'};
+    A3.ESTADOS.forEach(s => { opts[A3.ROTULO[s]] = s; });
+    f3.addBinding(st3, 'forcar', {label: 'forçar estado', options: opts}).on('change', ev => window.ANIM.force(ev.value));
+    f3.addBinding(st3, 'imediato', {label: 'troca imediata'}).on('change', ev => window.ANIM.setImmediate(ev.value));
+    f3.addBinding(st3, 'agora', {readonly: true, label: 'na tela', interval: 120});
+    f3.addButton({title: 'Piscar agora'}).on('click', () => A3.blinkNow());
+    f3.addButton({title: 'Acenar (entendeu)'}).on('click', () => A3.nod(1));
+    const t3 = () => { if (!box.isConnected) return; st3.agora = A3.ROTULO[A3.estado()] || A3.estado(); setTimeout(t3, 120); };
+    t3();
+  }
+
   /* ---- ações ---- */
   const fa = pane.addFolder({title: 'Ações'});
   fa.addButton({title: 'Simular fala (sem áudio)'}).on('click', () => {
@@ -67,7 +83,7 @@ if (typeof TUNE === 'undefined' || typeof S === 'undefined') {
     try { await navigator.clipboard.writeText(txt); sim.nota = 'copiado'; }
     catch (_) { window.prompt('Copie os valores:', txt); }
   });
-  fa.addBinding(live, 'interface', {label: 'interface', options: {'Chamada (foto/vídeo)': 'chamada', 'Conversa (rosto desenhado)': 'conversa', 'Treino (rosto desenhado)': 'treino'}})
+  fa.addBinding(live, 'interface', {label: 'interface', options: {'Chamada (Marie 3D)': 'chamada', 'Conversa (rosto desenhado)': 'conversa', 'Treino (rosto desenhado)': 'treino'}})
     .on('change', ev => { if (CFG && ev.value !== CFG.ui) { CFG.ui = ev.value; save(); location.reload(); } });
   let atBottom = false;
   fa.addButton({title: 'Mover painel (topo/baixo)'}).on('click', () => {

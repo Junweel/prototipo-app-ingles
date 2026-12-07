@@ -23,22 +23,30 @@ function stepIndexFor(h){const base=h.split('~')[0];if(base.indexOf('quiz')===0)
 
 /* ---------- Tela demo da Marie ---------- */
 const NOVID=location.search.includes('novideo');
-function vid(name){return `<video muted playsinline preload="auto" ${name==='idle'?'loop autoplay':'loop'} data-v="${name}" poster="../sophia-ao-vivo/anim/poster.webp"${name==='idle'?'':' style="opacity:0"'}><source src="../sophia-ao-vivo/anim/${name}.webm" type="video/webm"><source src="../sophia-ao-vivo/anim/${name}.mp4" type="video/mp4"></video>`}
+function vid(){return ''} // vídeos da Marie antiga não são mais usados: a Marie 3D (../sophia-ao-vivo/marie3d/) entra no lugar
 const sec=document.createElement('section');
 sec.className='screen dark';sec.id='demo-sophia';sec.setAttribute('aria-label','Conversa com a Marie (demonstração)');
 sec.innerHTML=`<div class="dsh"><button class="ib" data-go="home" aria-label="Voltar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div style="flex:1"><b>Conversa com a Marie</b><div class="tiny">demonstração · fala pré-gravada com a voz dela</div></div></div>
-<div class="dsbody"><div class="dsv" style="background-image:url('../sophia-ao-vivo/anim/poster.webp')">${NOVID?'':vid('idle')+vid('speak1')}<span class="dsst"><i></i><span class="dslab">Marie · online</span></span></div>
+<div class="dsbody"><div class="dsv" style="background-image:url('../sophia-ao-vivo/marie3d/poster.webp')"><div class="dsm3d"></div><span class="dsst"><i></i><span class="dslab">Marie · online</span></span></div>
 <div class="dsmsgs" aria-live="polite"></div>
 <div class="dsact"><button type="button" class="dshello">👋 Dizer “Hello”</button></div>
 <p class="dsnote">No app completo a conversa é ao vivo, por voz. Aqui a resposta é gravada para a demonstração funcionar sem internet lenta nem chave de API.</p></div>`;
 const host=document.getElementById('home').parentElement;host.insertBefore(sec,document.getElementById('toast')||null);
 const reply=new Audio(new URL('audio/sophia-hello.mp3',A).href);reply.preload='auto';
 const msgs=$('.dsmsgs',sec),act=$('.dsact',sec),box=$('.dsv',sec),lab=$('.dslab',sec);
+/* Marie 3D (mesma biblioteca da chamada): boca segue o volume do áudio gravado, sem rede nem custo */
+let M3=null,talkOn=false,an=null,anBuf=null,raf=0;
+function m3dInit(){if(M3||!window.Marie3D)return;M3=Marie3D($('.dsm3d',sec),{base:'../sophia-ao-vivo/marie3d/',v:'2026.12.07-3d'});
+ const loop=()=>{raf=requestAnimationFrame(loop);if(!sec.classList.contains('on')&&!sec.offsetParent)return;let o=0;
+  if(talkOn){if(an){an.getByteTimeDomainData(anBuf);let e=0;for(let i=0;i<anBuf.length;i++){const d=(anBuf[i]-128)/128;e+=d*d}o=Math.min(3.6,Math.sqrt(e/anBuf.length)*22)}
+   else{const t=performance.now()/1000;o=Math.max(0,Math.sin(t*13)*1.6+Math.sin(t*7.3)*1.1+.6)}}
+  M3.setConv(talkOn?'falando':'ouvindo');M3.setMouth(o,0);M3.tick()};loop()}
+function m3dAudio(){if(an)return;try{const C=window.AudioContext||window.webkitAudioContext;const ac=new C();const src=ac.createMediaElementSource(reply);an=ac.createAnalyser();an.fftSize=512;anBuf=new Uint8Array(an.fftSize);src.connect(an);an.connect(ac.destination);if(ac.state==='suspended')ac.resume()}catch(_){an=null}}
+(function waitM3(n){if(window.Marie3D)m3dInit();else if(n<40)setTimeout(()=>waitM3(n+1),150)})(0);
 function setTalking(on){box.classList.toggle('speaking',on);lab.textContent=on?'Marie está falando…':'Marie · online';
- const idle=$('video[data-v=idle]',sec),sp=$('video[data-v=speak1]',sec);if(!idle||!sp)return;
- if(on){sp.currentTime=0;sp.play().catch(()=>{});sp.style.opacity=1;idle.style.opacity=0}else{sp.style.opacity=0;idle.style.opacity=1;idle.play().catch(()=>{});setTimeout(()=>sp.pause(),300)}}
+ talkOn=on;if(M3&&!on)M3.react('feliz',1.2)}
 function sayReply(){try{window.SplaDialogueAudio&&window.SplaDialogueAudio.stop()}catch(_){}
- document.querySelectorAll('audio').forEach(a=>a.pause());reply.currentTime=0;setTalking(true);
+ document.querySelectorAll('audio').forEach(a=>a.pause());m3dAudio();reply.currentTime=0;setTalking(true);
  reply.play().catch(()=>setTalking(false));}
 reply.onended=()=>setTalking(false);reply.onerror=()=>setTalking(false);
 function resetSophia(){reply.pause();setTalking(false);msgs.innerHTML='';act.innerHTML='<button type="button" class="dshello">👋 Dizer “Hello”</button>'}
