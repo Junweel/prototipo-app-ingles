@@ -1,0 +1,184 @@
+/* Tema SPLA v7: mesma identidade do site splacademy.com.br.
+   Carrega depois do tema-v4. Fundo da Paulista ao entardecer, superfícies azul-noite,
+   amarelo SPLA só em destaque, piso de Mirthes Bernardes em dourado discreto. */
+@font-face{font-family:"SPLA Display";src:url("assets/tema/fontes/space-grotesk-wght.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+
+:root{
+  --display:"SPLA Display","Space Grotesk",var(--font);
+  /* paleta do site */
+  --yellow:#F5C518; --yellow-d:#D9A90C; --yellow-l:rgba(245,197,24,.16);
+  --muted:#B7C3D2; --muted-dk:#C5D0DE; --ink2:#D5DEE9; --ink3:#B7C3D2;
+  --line:rgba(214,186,120,.18); --line2:rgba(214,186,120,.32);
+  --card:#152033; --paper:#0C1422;
+  --v4-gold:linear-gradient(180deg,#FFE7A3 0%,#F5C518 46%,#D9A90C 100%);
+  /* superfícies que no tema claro eram creme/branco/tinta (ver remap no index) */
+  --s-ink:#1B2A44; --s-cream:rgba(243,235,221,.07); --s-cream2:rgba(243,235,221,.05); --s-white:#152033;
+  --on-y:#1A1408;
+  --v4-surface:#152033; --v4-surface-2:#1B2A44; --v4-soft:rgba(243,235,221,.07); --v4-on-light:#1A1408;
+  --fundo-sp:url("assets/tema/fundo/paulista-mobile-768.webp");
+}
+@supports (background-image:image-set(url("x.avif") type("image/avif"))){
+  :root{--fundo-sp:image-set(url("assets/tema/fundo/paulista-mobile-768.avif") type("image/avif"),url("assets/tema/fundo/paulista-mobile-768.webp") type("image/webp"))}
+}
+
+/* ---------- Fundo: a mesma Paulista do site, com véu escuro para leitura ---------- */
+html,body{background:#070B14}
+body.m-frame,body.m-desk{
+  background:
+    radial-gradient(1100px 520px at 88% -8%,rgba(120,156,198,.22),transparent 62%),
+    radial-gradient(820px 480px at -12% 18%,rgba(245,197,24,.07),transparent 58%),
+    #070B14}
+.phone{
+  background:
+    linear-gradient(180deg,rgba(7,11,20,.58) 0%,rgba(7,11,20,.74) 26%,rgba(7,11,20,.9) 46%,#070B14 64%),
+    var(--fundo-sp) center top/100% auto no-repeat,
+    #070B14 !important}
+body.m-desk .phone{background:
+    linear-gradient(180deg,rgba(7,11,20,.62) 0%,rgba(7,11,20,.82) 30%,#070B14 60%),
+    url("assets/tema/fundo/paulista-desktop-1920.webp") center 40%/cover no-repeat,#070B14 !important}
+.screen,.screen.dark,#quiz,#quiz-q,#quiz-plano,#quiz-conta,#inspiracao{background:transparent !important}
+.dside,.side{background:#070B14}
+
+/* Piso de Mirthes: só uma faixa dourada discreta no rodapé, como no site (sem perspectiva) */
+.v4-navfloor{opacity:1;height:22px}
+.v4-navfloor i{left:0;right:0;bottom:0;height:22px;transform:none;filter:none;opacity:.22;
+  background:#F5C518;-webkit-mask:url("assets/tema/fundo/piso-c.svg") center bottom/22px 22px repeat-x;mask:url("assets/tema/fundo/piso-c.svg") center bottom/22px 22px repeat-x}
+#welcome .v4-floor{height:64px}
+#welcome .v4-floor i{left:0;right:0;bottom:0;height:64px;transform:none;filter:none;opacity:.28;background:#F5C518;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 78%),url("assets/tema/fundo/piso-c.svg");mask-image:linear-gradient(to top,#000 0%,transparent 78%),url("assets/tema/fundo/piso-c.svg");
+  -webkit-mask-size:100% 100%,46px 46px;mask-size:100% 100%,46px 46px;-webkit-mask-repeat:no-repeat,repeat;mask-repeat:no-repeat,repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+
+/* Boas-vindas: a foto da Paulista do site no lugar do vídeo do drone */
+#welcome{background:#070B14}
+#welcome .v4-stage{background:var(--fundo-sp) center center/cover no-repeat,#0c1422}
+#welcome .v4-video,#welcome .v4-poster{display:none}
+#welcome .v4-shade{background:
+  linear-gradient(180deg,rgba(7,11,20,.5) 0%,rgba(7,11,20,.12) 30%,rgba(7,11,20,.28) 50%,rgba(7,11,20,.86) 68%,#070B14 84%)}
+#welcome .v4-copy .ov{color:#F5C518}
+#welcome .v4-copy h1{font-family:var(--display);letter-spacing:-.035em}
+#welcome .v4-copy h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#F5C518}
+#welcome .v4-sci{background:rgba(8,12,22,.82);border-color:rgba(245,197,24,.55)}
+#welcome .v4-sci .ico{background:#F5C518;color:#1A1408}
+.v4-cele-bg{background-image:var(--fundo-sp) !important}
+
+/* ---------- Tipografia ---------- */
+.h1,.h2,.qtitle,#welcome .v4-copy h1,.v4-rankcard b,.mtitle{font-family:var(--display);letter-spacing:-.03em}
+.h1{font-weight:700}
+.eyebrow,.who{letter-spacing:.12em}
+
+/* ---------- Superfícies ---------- */
+.card,.note,.bub,.opt,.mcard,.tool,.say .bub,.pa-setupcard,.qchip,.chip,.cpi-steptext,.v4-rankcard,.v4-quick button,.v4-hub button,.o-card{
+  background-color:#152033;border-color:rgba(214,186,120,.18);color:#F3EBDD}
+.note{background:rgba(8,12,22,.82);border:1px solid rgba(245,197,24,.4)}
+.shead,.dhead,.topbar,.chatbar,.callbar{background:rgba(7,11,20,.88);border-color:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.foot,#quiz.dark .foot,#quiz .foot{background:rgba(7,11,20,.92) !important;border-top:1px solid rgba(255,255,255,.08) !important;color:#F3EBDD}
+.tabbar{background:rgba(5,8,14,.96) !important}
+.tabbar button{color:#9AA6B5 !important}
+.tabbar button.on svg,.tabbar button.on .i{color:#F5C518;stroke:#F5C518;filter:none}
+.tabbar button.on::after{background:#F5C518}
+
+/* ---------- Botões (iguais aos do site) ---------- */
+.btn.primary,.v4-btn,.cpi-stepbutton{background:var(--v4-gold) !important;color:#1A1408 !important;
+  box-shadow:0 12px 28px rgba(217,169,12,.28),inset 0 1px 0 rgba(255,255,255,.7) !important}
+.btn.primary:hover{filter:brightness(1.04)}
+.btn.primary:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #F5C518;outline-offset:2px}
+/* Desabilitado: continua legível (antes ficava marrom sobre amarelo, 2,8:1) */
+.btn.primary:disabled,.btn.primary[disabled],.btn.primary[aria-disabled="true"],.btn.primary.off,.btn.primary.dis{
+  background:#1B2A44 !important;color:#C5D0DE !important;box-shadow:none !important;opacity:1 !important;border:1px dashed rgba(214,186,120,.45) !important}
+.btn.text,.btn.ghost{color:#F3EBDD !important}
+.btn.danger{color:#FF8A8A !important;border-color:rgba(255,138,138,.5) !important}
+
+/* ---------- Seleção (chips, opções, abas): amarelo SPLA com texto escuro, como no site ---------- */
+.qchip{background:#152033;border:1.5px solid rgba(214,186,120,.32);color:#F3EBDD;border-radius:12px}
+.qchip:hover{border-color:#F5C518}
+.qchip.on,.qconf button.on,.qtabs button.on,.o-self button.on,.tabs2 button.on,.v4-seg button.on,.v4-tiers span.on{
+  background:#F5C518 !important;color:#1A1408 !important;border-color:#F5C518 !important}
+.qchip.on::before{color:#1A1408}
+.qconf button{background:#152033;color:#F3EBDD;border:1.5px solid rgba(214,186,120,.32);border-radius:12px}
+.qtabs{background:rgba(243,235,221,.06);border-radius:12px}
+.qtabs button{color:#C5D0DE;border-radius:10px}
+.qhear{background:rgba(245,197,24,.14);color:#F5C518;border:1px solid rgba(245,197,24,.45);border-radius:999px}
+.qhint{color:#C5D0DE}
+#quiz .note{color:#F3EBDD}
+#quiz .lead{color:#D5DEE9}
+
+/* Tags e marcadores */
+.tag,.tag.k,.tag.y,.tag.r,.o-tag,.o-tag.k,i.o-tag.k,span.o-tag.k{background:rgba(255,255,255,.06) !important;color:#F3EBDD !important;border-color:rgba(214,186,120,.28) !important}
+.o-tag.y,.tmark,.newb,.cnt,.n.y,.av.y,.o-rchip{background:#F5C518 !important;color:#1A1408 !important}
+.tm .tmark{background:rgba(255,255,255,.08) !important;color:#F3EBDD !important}
+.tm.me .tmark{background:#F5C518 !important;color:#1A1408 !important}
+.eyebrow{color:#F5C518}
+.muted,.small.muted,.tiny.muted{color:#B7C3D2 !important}
+
+/* ---------- Correções de contraste encontradas na auditoria (390x844, todos os estados) ---------- */
+/* Botões de opção das atividades (antes texto escuro sobre azul depois do remap) */
+.o-tiles button,.o-build button,.o-self button{color:#F3EBDD;border-color:rgba(214,186,120,.32);border-bottom-color:#F5C518}
+.o-tiles button.on,.o-tiles button[aria-pressed="true"],.o-build button.on{background:#F5C518 !important;color:#1A1408 !important}
+.o-tiles button[disabled]{opacity:.45}
+.o-self button small{color:#C5D0DE}
+.o-self button.on small{color:#3A2E0A}
+.o-steps4 i{color:#C5D0DE}
+.o-steps4 i.on{color:#1A1408}
+#oSheet .o-lili b,#oSheet .o-lili p,.o-lili b,.o-lili p{color:#F3EBDD}
+#oLt.lt,.o-ctl .lt{color:#C5D0DE}
+.v6legend span{color:#F3EBDD}
+.p3,.v6legend span.p3{color:#1A1408}
+
+/* Bônus SPLA: registro e diálogo */
+.bp-register{color:#C5D0DE;border-top-color:rgba(255,255,255,.12)}
+.bp-register button{color:#F3EBDD;border-color:rgba(214,186,120,.45)}
+.bp-register button:hover{border-color:#F5C518;color:#F5C518}
+.bp-footnote{color:#4D5967}
+
+/* Crachá/Squad (cartão compartilhado): títulos e metas sobre azul */
+.cpi-native>summary,.cpi-collapsed>summary,details.cpi-native,details.cpi-collapsed{background:#152033 !important;color:#F3EBDD !important;border-color:rgba(214,186,120,.2) !important}
+.cpi-morebody,.cpi-morebody p,.cpi-morebody b{color:#F3EBDD}
+.cpi-pfire{color:#F5C518}
+.cpi-sectiontitle,#cpi-people-title{color:#F3EBDD !important}
+.cpi-duelgoal,.cpi-duelgoal a{color:#D5DEE9 !important}
+.cpi-duelgoal a{color:#F5C518 !important}
+.cpi-companybattle b{color:#7EE0A6}
+#pa-review,#pa-review small{background:#152033;color:#C5D0DE}
+
+/* Primeiro acesso (cadastro): página escura como o resto do app */
+#pa-setup h1{color:#F7F2E8 !important;font-family:var(--display)}
+#pa-setup .scroll>p.muted,.pa-setup .muted{color:#C5D0DE !important}
+.pa-setup .pa-eyebrow{color:#F5C518}
+.pa-setupcard{background:#152033;border-color:rgba(214,186,120,.22)}
+#pa-study-later{color:#D5DEE9 !important}
+
+/* Transferência linguística: página escura como o resto do app */
+#transferencia-linguistica{color:#F3EBDD}
+#transferencia-linguistica .shead{border-bottom:1px solid rgba(245,197,24,.45)}
+#tl-identity{background:rgba(7,11,20,.92);border-bottom-color:rgba(255,255,255,.08)}
+.tl-id small,.tl-note,.tl-source,#tl-comparison,.tl-bridge p{color:#B7C3D2}
+.tl-source a{color:#F5C518}
+.tl-kicker{color:#F5C518}
+#tl-title,.tl-content h1,.tl-content h2,.tl-content h3,.tl-lead,.tl-content>p,.tl-map span{color:#F3EBDD}
+#tl-title{font-family:var(--display)}
+.tl-parts span{border-top-color:rgba(255,255,255,.18);color:#B7C3D2}
+.tl-parts .tl-part-current{border-color:#F5C518;color:#F3EBDD}
+.tl-parts .tl-part-done{border-color:#7EE0A6;color:#7EE0A6}
+.tl-map b{color:#FF8A8A}
+.tl-heroexample{background:#0C1422;border:1px solid rgba(214,186,120,.2);border-bottom:6px solid #F5C518}
+.tl-secondary{border-color:rgba(214,186,120,.45);color:#F3EBDD}
+.tl-bridge{background:#152033;border-color:rgba(214,186,120,.2)}
+#tl-answer{background:#0C1422;color:#F3EBDD;border-color:rgba(214,186,120,.4)}
+#tl-answer[readonly]{background:#10192A;color:#C5D0DE}
+.tl-hint{background:rgba(245,197,24,.12);color:#F3EBDD}
+.tl-model{background:rgba(126,224,166,.1);color:#F3EBDD}
+.tl-model small,.tl-record{color:#7EE0A6}
+.tl-error{color:#FF8A8A}
+.tl-complete{background:rgba(126,224,166,.1);border-color:rgba(126,224,166,.4);color:#BFF0D2}
+.cpi-steptext a.tl-branch,.tl-extra,.tl-return{background:#1B2A44 !important;color:#F3EBDD !important;border-color:#F5C518 !important}
+.cpi-steptext .tl-branch small{color:#F5C518 !important}
+.cpi-steptext a.tl-done{background:rgba(126,224,166,.12) !important;color:#BFF0D2 !important}
+#pa-review nav a,#pa-review nav button,#pa-configure,#pa-revisit{color:#F5C518 !important}
+#pa-reset-intro{color:#FF8A8A !important}
+.cpi-originalhint,.cpi-morebody p.small,#cpi-home .cpi-morebody p.small{color:#C5D0DE !important}
+.cpi-teamdetails>summary,details.cpi-teamdetails{background:#152033 !important;color:#F3EBDD !important}
+#oLt.lt,.o-ctl .lt{opacity:1 !important;color:#B7C3D2 !important}
+.o-tiles button[disabled]{opacity:1;color:#B7C3D2;background:#10192A !important;border-style:dashed;border-bottom-width:1.5px}
+.v6legend span.p1,.p1{color:#F3EBDD !important}
+.tl-id b,#tl-identity b{color:#F3EBDD !important}
+#tl-identity .bp-career,.tl-id .bp-career{color:#C5D0DE !important}
