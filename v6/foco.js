@@ -1,13 +1,17 @@
 /* Redesign UX (07/12/2026, aprovado pelo Joël): "falar primeiro, perguntar depois".
  * Novo primeiro acesso em 4 telas: 1 pergunta → Simulação 1 com a Marie (pista primeiro)
  * → retorno da Kath (1 acerto + 1 ponto) → conta. Tela Hoje enxuta com 3 atalhos.
- * O quiz antigo continua em #quiz (Perfil › Ajustar meu plano); nada foi apagado.
+ * Regra do Joël (07/12): as perguntas e o nivelamento aparecem UMA vez. Depois, os resultados
+ * vão para o prontuário do aluno (#prontuario), que a Kath lê para orientar e que fica
+ * disponível para consulta durante todo o curso. O quiz antigo não é mais oferecido a quem já fez.
  */
 (function(){
 'use strict';
 if(/\/demo(\/|$)/.test(location.pathname))return; // a demo de apresentações segue igual
 const PREFIX=location.pathname.includes('/teste/')?'teste_':'';
 const IDS=['primeira','simulacao','retorno','nivelamento','conta-nova'];
+/* telas de perguntas que não voltam depois de feitas: quem já fez vai para o prontuário */
+const UMA_VEZ=['primeira','nivelamento','quiz','quiz-q','quiz-plano','placement','onboard'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,f=null)=>{try{const v=localStorage.getItem(PREFIX+k);return v?JSON.parse(v):f}catch(_){return f}};
 const put=(k,v)=>{try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(_){}};
@@ -45,6 +49,17 @@ const back=to=>`<button class="ib" type="button" data-go="${to}" aria-label="Vol
 const bar=p=>`<div class="fx-bar" aria-hidden="true"><i style="width:${p}%"></i></div>`;
 
 let st=read('spla_primeira',{})||{};
+/* Registro de eventos do aluno (log). Base: a pesquisa de mineração de processos educacionais
+ * de Real e Pimentel (Technology, Knowledge and Learning, 2025) indicada pelo Joël: cada passo
+ * do aluno vira um evento, e o caminho real pode ser comparado com a sequência planejada e com
+ * o desempenho. No protótipo o log fica neste navegador; o modelo de dados real é do spla-app. */
+const LOGK='spla_eventos';
+const ATIV={practice:'Trilha','d-warm':'Aquecimento com o Alan','d-ouvir':'Escuta','d-trail':'Trilha do dia','d-close':'Fechamento da sessão',foco:'Treino focado','fala-relampago':'Fala-relâmpago','piloto-chefao':'Missão final',
+ 'm-warm':'Revisão',cartoes:'Cartões',ouvir:'Episódios',ep:'Episódio',sophia:'Conversa com a Marie',rota:'Rota até a Paulista',community:'Squad'};
+const CONQ={'d-close':'Sessão do dia concluída','piloto-chefao':'Missão final aberta'};
+function evento(tipo,rotulo,extra){const l=read(LOGK,[])||[];const last=l[l.length-1],now=Date.now();
+ if(last&&last.rotulo===rotulo&&now-Date.parse(last.t)<120000)return;
+ l.push(Object.assign({t:new Date(now).toISOString(),tipo,rotulo},extra||{}));put(LOGK,l.slice(-400))}
 function save(){put('spla_primeira',st)}
 function cena(){return CENAS[st.obj]||CENAS.reunioes}
 
@@ -100,6 +115,47 @@ shell('conta-nova',`<div class="shead">${back('nivelamento')}</div>
   <p class="fx-hint">Neste protótipo a conta fica só neste navegador. Não há pagamento.</p>
  </div>
  <div class="foot"><button class="btn primary" type="button" id="fx-create">Criar conta</button><button class="btn text" type="button" id="fx-later">Agora não</button></div>`);
+
+shell('prontuario',`<div class="shead">${back('profile')}<div class="fx-ptit">Prontuário</div></div>
+ <div class="scroll" id="fx-pront"></div>`);
+
+/* ---------- prontuário do aluno: registro fixo da entrada, lido pela Kath ---------- */
+function dataBR(iso){try{return new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(_){return ''}}
+function hora(iso){try{return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(_){return ''}}
+function evolucao(){
+ const l=read(LOGK,[])||[],cq=l.filter(e=>e.tipo==='conquista'),at=l.filter(e=>e.tipo==='atividade');
+ const cont={};at.forEach(e=>{cont[e.rotulo]=(cont[e.rotulo]||0)+1});
+ const resumo=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<li><span class="fx-pm ok">${v}×</span>${esc(k)}</li>`).join('');
+ const cam=at.slice(-8).map(e=>esc(e.rotulo)).join(' → ');
+ return `<div class="card fx-pcard"><h2>Evolução no curso</h2>
+  <p class="fx-hint" style="margin:0 0 10px">Cada conquista entra aqui com data e hora, e cada atividade aberta forma o seu caminho real na trilha. A Kath compara esse caminho com a sequência planejada e com o seu desempenho.</p>
+  <ol class="fx-tl">${cq.map(e=>`<li><small>${esc(hora(e.t))}</small><b>${esc(e.rotulo)}</b></li>`).join('')||'<li><b>Nenhuma conquista registrada ainda</b></li>'}</ol>
+  ${at.length?`<p style="margin:14px 0 6px"><b>Seu caminho até agora</b> <small class="fx-hint">(${at.length} atividades)</small></p><ul class="fx-plist">${resumo}</ul><p class="fx-hint" style="margin:10px 0 0">Últimos passos: ${cam}</p>`:''}
+ </div>`;
+}
+function paintPront(){
+ const box=document.getElementById('fx-pront');if(!box)return;
+ const p=read('perfil',{})||{},c=cena(),n=st.nivel||p.nivelMedido;
+ if(!n&&!st.resposta){box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath</div>Seu prontuário começa quando você faz a Simulação 1 e o nivelamento.</div></div><div class="foot" style="position:static"><button class="btn primary" type="button" data-go="primeira">Começar agora</button></div>`;return}
+ const f=st.resposta?feedback(st.resposta,c):null;
+ const itens=(n&&n.log||[]).map(x=>`<li><span class="fx-pm ${x.certo?'ok':'no'}">${x.certo?'✓':'✗'}</span>${esc(x.q)} <small>${esc(x.tipo==='ouvir'?'escuta':'leitura')} · ${esc(x.nivel)}</small></li>`).join('');
+ box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath</div>Este é o seu prontuário. Eu leio daqui para orientar suas sessões, e ele fica disponível para consulta durante todo o curso.</div></div>
+ <div class="card fx-pcard"><h2>Entrada</h2><dl class="fx-dl">
+  ${p.nome?`<dt>Aluno</dt><dd>${esc(p.nome)}</dd>`:''}
+  <dt>Onde o inglês mais trava</dt><dd>${esc(c.rotulo)}</dd>
+  <dt>Data</dt><dd>${esc(dataBR(st.feito||(n&&n.em)||p.criado))}</dd></dl></div>
+ ${n?`<div class="card fx-pcard"><h2>Nivelamento</h2><div class="fx-nivel"><span>Ponto de partida</span><b>${esc(n.medido)}</b><small>escala CEFR</small></div>
+  <dl class="fx-dl"><dt>Como se descreveu</dt><dd>${esc(n.auto||'')}</dd><dt>Itens respondidos</dt><dd>${esc(n.itens||'')}</dd></dl>
+  ${itens?`<ul class="fx-plist">${itens}</ul>`:''}</div>`:''}
+ ${f?`<div class="card fx-pcard"><h2>Simulação 1 · ${esc(c.cena)}</h2>
+  <p class="fx-hint" style="margin:0 0 4px">Marie perguntou</p><p class="fx-en" lang="en">${esc(c.q)}</p>
+  <p class="fx-hint" style="margin:10px 0 4px">Sua resposta</p><p class="fx-en" lang="en">${esc(st.resposta)}</p>
+  <div class="fx-ok" style="margin-top:12px">✓ O que funcionou</div><p>${f.good}</p>
+  <div class="fx-fix">→ Ponto para treinar</div><p>${esc(f.plain)}</p></div>`:''}
+ ${evolucao()}
+ <div class="card fx-pcard"><h2>Orientação da Kath</h2><p>Começar a trilha no <b>${esc(n?n.medido:'nível a definir')}</b>, com foco em <b>${esc(c.rotulo.toLowerCase())}</b>${f?`. Primeiro ponto a treinar: ${esc(f.plain.charAt(0).toLowerCase()+f.plain.slice(1))}`:''}.</p></div>
+ <p class="fx-hint">O nivelamento e as perguntas de entrada são feitos uma vez só; por isso este registro não muda. Protótipo: o prontuário fica só neste navegador e o nivelamento é uma demonstração.</p>`;
+}
 
 /* ---------- boas-vindas: um botão ---------- */
 function wireWelcome(){
@@ -184,13 +240,13 @@ const ITENS=[
 ];
 let nv={fase:'auto'};
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}
-function nivStart(i){nv={fase:'item',cur:Math.min(i,4),feitos:0,best:-1,worst:6,dir:0,auto:i}}
+function nivStart(i){nv={fase:'item',cur:Math.min(i,4),feitos:0,best:-1,worst:6,dir:0,auto:i,log:[]}}
 function nivAnswer(right){
- const i=nv.cur;nv.feitos++;
+ const i=nv.cur;nv.feitos++;nv.log.push({nivel:NIV[i],tipo:ITENS[i].tipo,q:ITENS[i].q,certo:!!right});
  if(right)nv.best=Math.max(nv.best,i);else nv.worst=Math.min(nv.worst,i);
  let next=right?i+1:i-1;
  const done=next<0||next>5||next>=nv.worst||next<=nv.best||nv.feitos>=5;
- if(done){nv.fase='fim';nv.nivel=NIV[Math.max(0,nv.best)];if(nv.best<0)nv.nivel='Pre-A1';st.nivel={medido:nv.nivel,auto:AUTO[nv.auto],itens:nv.feitos,simulado:true,em:new Date().toISOString()};save()}
+ if(done){nv.fase='fim';nv.nivel=NIV[Math.max(0,nv.best)];if(nv.best<0)nv.nivel='Pre-A1';st.nivel={medido:nv.nivel,auto:AUTO[nv.auto],itens:nv.feitos,log:nv.log,simulado:true,em:new Date().toISOString()};save();evento('conquista','Nivelamento feito · '+nv.nivel,{nivel:nv.nivel})}
  else nv.cur=next;
  paintNiv();
 }
@@ -214,8 +270,9 @@ function paintNiv(){
  box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath · seu nível</div>Pronto. Você começa a trilha no <b>${esc(nv.nivel)}</b>.</div></div>
   <div class="fx-nivel"><span>Ponto de partida</span><b>${esc(nv.nivel)}</b><small>na escala CEFR, a mesma da Rota até a Paulista</small></div>
   <div class="card"><p style="margin:0 0 6px"><b>O que entrou na medida:</b></p><p class="fx-hint" style="margin:0">${nv.feitos} itens de escuta e leitura, que subiram ou desceram conforme suas respostas, e a sua fala na Simulação 1.</p></div>
-  <p class="fx-hint">Protótipo: este nivelamento é uma demonstração. No app de produção, a fala e a escuta são corrigidas de verdade, e o nível é conferido de novo no checkpoint semanal da Kath.</p>`;
- foot.innerHTML='<button class="btn primary" type="button" data-go="conta-nova">Salvar e entrar na trilha</button><button class="btn text" type="button" data-fx-redo>Refazer o nivelamento</button>';
+  <p class="fx-hint">O nivelamento é feito uma vez só. O resultado vai para o seu prontuário, que a Kath usa para orientar você e que você pode consultar durante todo o curso.</p>
+  <p class="fx-hint">Protótipo: este nivelamento é uma demonstração. No app de produção, a fala e a escuta são corrigidas de verdade.</p>`;
+ foot.innerHTML='<button class="btn primary" type="button" data-go="conta-nova">Salvar e entrar na trilha</button>';
 }
 
 /* ---------- tela 5: conta ---------- */
@@ -229,8 +286,10 @@ function finish(nome,email){
  put('perfil',perfil);put('cartaoPaulista',cp);
  st.feito=new Date().toISOString();save();
  put('spla_onboarded_v1',{completed:true,via:'primeira',at:st.feito});
+ evento('conquista','Entrada concluída: começa a trilha no '+((st.nivel&&st.nivel.medido)||'nível a definir'));
  location.hash='home';
 }
+
 
 /* ---------- Hoje enxuta ---------- */
 function nomeAtual(){const p=read('perfil',{})||{},c=read('cartaoPaulista',{})||{};return String(c.name||p.nome||'').trim().split(/\s+/)[0]||''}
@@ -249,6 +308,9 @@ function paintHome(){
 /* ---------- "Pronto, Joël" corrigido ---------- */
 function paintPlan(){const el=document.querySelector('#plan [data-nome-virgula]');if(el){const n=nomeAtual();el.textContent=n?', '+n:''}}
 
+/* entrada concluída: conta criada (ou "Agora não") depois do nivelamento */
+function jaFez(){const o=read('spla_onboarded_v1',null);return !!(o&&o.completed&&(st.nivel||(read('perfil',{})||{}).nivelMedido))}
+
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-fx-obj]');if(o){st.obj=o.dataset.fxObj;save();paintPick();return}
@@ -257,12 +319,11 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#fx-write')){stopRec();showWrite();document.getElementById('fx-ans').focus();return}
  if(e.target.closest('#fx-mic')){listening?stopRec():startRec();return}
  if(e.target.closest('#fx-hear')){e.preventDefault();e.stopPropagation();hear();return}
- if(e.target.closest('#fx-send')){const a=ans();if(a.split(/\s+/).filter(Boolean).length<2)return;stopRec();st.resposta=a;save();location.hash='retorno';return}
+ if(e.target.closest('#fx-send')){const a=ans();if(a.split(/\s+/).filter(Boolean).length<2)return;stopRec();st.resposta=a;save();evento('conquista','Simulação 1 respondida',{cena:cena().cena});location.hash='retorno';return}
  if(e.target.closest('#fx-again')){document.getElementById('fx-ans').value='';location.hash='simulacao';return}
  const au=e.target.closest('[data-fx-auto]');if(au){nivStart(Number(au.dataset.fxAuto));paintNiv();return}
  const r=e.target.closest('[data-fx-r]');if(r&&nv.fase==='item'){nivAnswer(Number(r.dataset.fxR)===ITENS[nv.cur].ok);return}
  if(e.target.closest('[data-fx-say]')){say(ITENS[nv.cur].txt);return}
- if(e.target.closest('[data-fx-redo]')){nv={fase:'auto'};paintNiv();return}
  if(e.target.closest('#fx-later')){finish('','');return}
  if(e.target.closest('#fx-create')){
   const n=document.getElementById('fx-nome').value.trim(),em=document.getElementById('fx-email').value.trim();
@@ -273,6 +334,8 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='fx-ans')syncSe
 
 const prev=window.onShowMerge;
 window.onShowMerge=function(id,arg){
+ if(jaFez()){if(ATIV[id])evento('atividade',ATIV[id]);if(CONQ[id])evento('conquista',CONQ[id])}
+ if(UMA_VEZ.includes(id)&&jaFez()){history.replaceState(null,'','#prontuario');if(window.show)window.show('prontuario');return}
  if(prev)try{prev(id,arg)}catch(err){console.error(err)}
  if(id!=='simulacao')stopRec();
  if(IDS.includes(id))document.body.classList.add('pre');
@@ -280,13 +343,15 @@ window.onShowMerge=function(id,arg){
  if(id==='primeira')paintPick();
  if(id==='simulacao')paintSim();
  if(id==='retorno')paintRet();
- if(id==='nivelamento'){if(nv.fase!=='fim'||!st.nivel)nv={fase:'auto'};paintNiv()}
+ if(id==='nivelamento'){if(st.nivel){nv={fase:'fim',nivel:st.nivel.medido,feitos:st.nivel.itens}}else if(nv.fase==='fim')nv={fase:'auto'};paintNiv()}
+ if(id==='prontuario')paintPront();
  if(id==='conta-nova'){const p=read('perfil',{})||{};const n=document.getElementById('fx-nome');if(n&&!n.value)n.value=p.nome||''}
  if(id==='home')setTimeout(paintHome,0);
  if(id==='plan')paintPlan();
 };
 wireWelcome();setTimeout(wireWelcome,50);
 const open=location.hash.replace(/^#/,'').split('~')[0];
-if(IDS.includes(open)&&window.show)window.show(open);
+if(UMA_VEZ.includes(open)&&jaFez()&&window.show){history.replaceState(null,'','#prontuario');window.show('prontuario')}
+else if((IDS.includes(open)||open==='prontuario')&&window.show)window.show(open);
 else if(open==='home')setTimeout(paintHome,0);
 })();

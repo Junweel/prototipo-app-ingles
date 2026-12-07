@@ -30,7 +30,7 @@ const TABS=[
  {id:'hoje',go:'home',label:'Hoje',icon:'home',on:id=>['home','m-cycle','rota'].includes(id)},
  {id:'trilha',go:'practice',label:'Trilha',icon:'trail',on:(id,arg)=>['practice','d-warm','d-ouvir','d-trail','d-close','foco','trilha','fala-relampago','piloto-chefao','m-warm','review','cartoes','ouvir','ep'].includes(id)},
  {id:'sophia',go:'sophia~sessao',label:'Conversa',icon:'sophia',on:id=>id==='sophia'||id==='d-call'||id==='chat'},
- {id:'cracha',go:'profile',label:'Perfil',icon:'badge',on:id=>['profile','progress','cartao-paulista','cp-edit','cp-status-picker','cp-divisions','cp-liga','about','community','leagues','c-groups','c-challenge','c-rooms','c-rules','batalhas','squad-perfil','capital','season-end'].includes(id)}
+ {id:'cracha',go:'profile',label:'Perfil',icon:'badge',on:id=>['profile','progress','cartao-paulista','cp-edit','cp-status-picker','cp-divisions','cp-liga','about','community','leagues','c-groups','c-challenge','c-rooms','c-rules','batalhas','squad-perfil','capital','season-end','prontuario'].includes(id)}
 ];
 const CO='../cartao-paulista/assets/';
 const PEERS=[
@@ -192,7 +192,7 @@ function paintTrail(){
  fala.append(fb,fs);host.appendChild(fala);
 }
 function hubLinks(){
- return '<div class="v4-hub"><button type="button" data-go="progress">Progresso</button><button type="button" data-go="home">Hoje</button></div><p class="v4-hublinks"><button type="button" data-go="about">Sobre</button><button type="button" data-go="community">Comunidade</button><button type="button" data-go="quiz">Ajustar meu plano</button></p>';
+ return '<div class="v4-hub"><button type="button" data-go="progress">Progresso</button><button type="button" data-go="home">Hoje</button></div><p class="v4-hublinks"><button type="button" data-go="about">Sobre</button><button type="button" data-go="community">Comunidade</button><button type="button" data-go="prontuario">Meu prontuário</button></p>';
 }
 function peerById(id){return PEERS.find(p=>p.id===id)||null}
 function peerPlace(p){

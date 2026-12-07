@@ -70,3 +70,24 @@
 .fx-nivel span{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B7C3D2}
 .fx-nivel b{display:block;font-size:48px;line-height:1.1;color:#F5C518;margin:6px 0}
 .fx-nivel small{font-size:14px;color:#C5D0DE}
+
+/* Prontuário do aluno (registro fixo da entrada, lido pela Kath) */
+.fx-ptit{font-weight:700;font-size:1rem;margin-left:4px}
+.fx-pcard{margin:12px 0}
+.fx-pcard h2{font-size:1rem;margin:0 0 10px}
+.fx-pcard p{margin:0 0 8px;line-height:1.45}
+.fx-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:.92rem}
+.fx-dl dt{opacity:.72}
+.fx-dl dd{margin:0;font-weight:600}
+.fx-plist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:.9rem}
+.fx-plist li{display:flex;gap:8px;align-items:baseline;line-height:1.35}
+.fx-plist small{opacity:.7;white-space:nowrap}
+.fx-pm{flex:none;width:1.2em;text-align:center;font-weight:700}
+.fx-pm.ok{color:#5BD08A}
+.fx-pm.no{color:#FF8A7A}
+/* as perguntas de entrada não são refeitas: some o atalho de rever o teste antigo */
+#pa-review a[data-pa-replay="quiz-plano"],#pa-review a[data-pa-replay="placement"]{display:none}
+.fx-tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #F5C518;display:grid;gap:10px}
+.fx-tl li{position:relative;display:grid;gap:2px}
+.fx-tl li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:#F5C518}
+.fx-tl small{opacity:.7;font-size:.8rem}
