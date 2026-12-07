@@ -1,21 +1,21 @@
 /* Quiz de boas-vindas, página da inspiração e o piso só na apresentação. */
 
 .qchips{display:flex;flex-wrap:wrap;gap:8px}
-.qchip{display:inline-flex;align-items:center;text-align:left;min-height:44px;padding:8px 14px;border-radius:3px;border:1.5px solid var(--line2);background:#fff;font-weight:600;font-size:15px;line-height:1.25}
-.qchip.on{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.qchip{display:inline-flex;align-items:center;text-align:left;min-height:44px;padding:8px 14px;border-radius:3px;border:1.5px solid var(--line2);background:var(--s-white,#fff);font-weight:600;font-size:15px;line-height:1.25}
+.qchip.on{border-color:var(--ink);background:var(--s-ink,var(--ink));color:var(--cream)}
 .qchip.on::before{content:"✓";font-weight:800;color:var(--yellow);margin-right:4px}
-.qtabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--cream);padding:4px;border-radius:3px}
+.qtabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--s-cream,var(--cream));padding:4px;border-radius:3px}
 .qtabs button{flex:1 1 42%;min-height:48px;border-radius:3px;font-weight:600;font-size:15px;color:var(--muted)}
-.qtabs button.on{background:var(--ink);color:var(--cream)}
+.qtabs button.on{background:var(--s-ink,var(--ink));color:var(--cream)}
 .qconf{display:flex;gap:6px}
-.qconf button{flex:1;min-height:52px;border-radius:3px;border:1.5px solid var(--line2);background:#fff;font-size:18px;font-weight:800}
-.qconf button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.qhear{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 10px;border-radius:3px;background:var(--cream);font-size:13px;font-weight:700}
+.qconf button{flex:1;min-height:52px;border-radius:3px;border:1.5px solid var(--line2);background:var(--s-white,#fff);font-size:18px;font-weight:800}
+.qconf button.on{background:var(--s-ink,var(--ink));color:var(--cream);border-color:var(--ink)}
+.qhear{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 10px;border-radius:3px;background:var(--s-cream,var(--cream));font-size:13px;font-weight:700}
 .qtitle{font-size:20px;line-height:1.25;font-weight:800;margin:2px 0 10px}
 .qhint{font-size:13.5px;color:var(--muted);font-weight:600;margin:0 0 12px}
 #quiz .lead{color:var(--muted-dk);font-size:16px;line-height:1.45;margin-top:12px}
 #quiz .note{color:var(--ink)}
-#quiz.dark .foot{background:var(--ink);border:none}
+#quiz.dark .foot{background:var(--s-ink,var(--ink));border:none}
 .spla-inspo{color:#9AA9B8;font-size:13px;min-height:40px}
 #inspiracao .scroll{max-width:640px}
 #inspiracao p{font-size:16.5px;line-height:1.5;margin:0 0 14px}
