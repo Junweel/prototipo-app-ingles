@@ -22,16 +22,15 @@ const ICONS={
  review:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4v6h-6"/></svg>',
  sophia:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6h14v9H8l-3 3z"/></svg>',
  pod:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.4"/><rect x="17" y="13" width="4" height="6" rx="1.4"/></svg>',
+ home:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg>',
  badge:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="2.2"/><path d="M9 16h6"/></svg>',
  squad:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 19V12.5A2.5 2.5 0 0 1 5.5 10H7"/><path d="M9 19V6.8A2.8 2.8 0 0 1 11.8 4h.4A2.8 2.8 0 0 1 15 6.8V19"/><path d="M17 19v-6.5A2.5 2.5 0 0 1 19.5 10H21"/><path d="M2.5 19h19"/><circle cx="12" cy="11" r="1.2" fill="currentColor" stroke="none"/></svg>'
 };
 const TABS=[
- {id:'trilha',go:'practice',label:'Trilha',icon:'trail',on:(id,arg)=>['practice','d-warm','d-ouvir','d-trail','d-close','foco','trilha','home','fala-relampago','piloto-chefao'].includes(id)&&!(id==='practice'&&arg==='pratica')},
- {id:'revisao',go:'m-warm',label:'Revisão',icon:'review',on:(id,arg)=>['m-warm','review','cartoes'].includes(id)||(id==='practice'&&arg==='pratica')},
- {id:'squad',go:'community',label:'Squad',icon:'squad',on:id=>['community','leagues','c-groups','c-challenge','c-rooms','c-rules','batalhas','squad-perfil','capital','season-end'].includes(id)},
+ {id:'hoje',go:'home',label:'Hoje',icon:'home',on:id=>['home','m-cycle','rota'].includes(id)},
+ {id:'trilha',go:'practice',label:'Trilha',icon:'trail',on:(id,arg)=>['practice','d-warm','d-ouvir','d-trail','d-close','foco','trilha','fala-relampago','piloto-chefao','m-warm','review','cartoes','ouvir','ep'].includes(id)},
  {id:'sophia',go:'sophia~sessao',label:'Conversa',icon:'sophia',on:id=>id==='sophia'||id==='d-call'||id==='chat'},
- {id:'podcast',go:'ouvir',label:'Podcast',icon:'pod',on:id=>['ouvir','ep'].includes(id)},
- {id:'cracha',go:'profile',label:'Perfil',icon:'badge',on:id=>['profile','progress','cartao-paulista','cp-edit','cp-status-picker','cp-divisions','cp-liga','about'].includes(id)}
+ {id:'cracha',go:'profile',label:'Perfil',icon:'badge',on:id=>['profile','progress','cartao-paulista','cp-edit','cp-status-picker','cp-divisions','cp-liga','about','community','leagues','c-groups','c-challenge','c-rooms','c-rules','batalhas','squad-perfil','capital','season-end'].includes(id)}
 ];
 const CO='../cartao-paulista/assets/';
 const PEERS=[
@@ -41,8 +40,8 @@ const PEERS=[
 ];
 let routeArg='';
 function read(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null}}
-function nome(){const p=read('perfil'),c=read('cartaoPaulista');return (c&&c.name)||(p&&p.nome)||'Joël'}
-function level(){if(typeof meLabel==='function')return meLabel();const p=read('perfil');return p&&p.fromQuiz?'A medir no teste':'A2+'}
+function nome(){const p=read('perfil'),c=read('cartaoPaulista');return (c&&c.name)||(p&&p.nome)||'você'}
+function level(){const pm=read('perfil');if(pm&&pm.nivelMedido&&pm.nivelMedido.medido)return pm.nivelMedido.medido;if(typeof meLabel==='function')return meLabel();const p=read('perfil');return p&&p.fromQuiz?'A medir no teste':'A2+'}
 function companyName(){
  const c=read('cartaoPaulista');
  if(!c)return '';
@@ -186,14 +185,14 @@ function paintTrail(){
   y+=state==='cur'?148:78;
  });
  const lineH=Math.max(24,(tops[tops.length-1]||0)-(tops[0]||0));
- host.innerHTML='<div class="v4-top"><div class="v4-avwrap"><button type="button" class="v4-av" style="--p:'+g.p+'%" data-v4-av aria-haspopup="menu" aria-expanded="false" aria-label="Abrir Perfil e Progresso de '+esc(p.name)+'">'+face+'</button><div class="v4-avmenu" role="menu" hidden><button type="button" data-go="profile">Perfil</button><button type="button" data-go="progress">Progresso</button></div></div><span class="v4-lvl">'+lvl+'</span><span class="v4-stat"><span class="v4-ring" style="--p:'+g.p+'%" aria-hidden="true"></span> Meta do dia '+g.done+'/'+g.total+' <span aria-hidden="true">🔥 '+streak()+'</span> <span aria-hidden="true">◆ '+bonus()+'</span></span></div><div class="v4-quick"><button type="button" data-go="community"><b>Comunidade</b><small>Ranking semanal</small></button><button type="button" data-go="home"><b>Hoje</b><small>Painel do dia</small></button></div><div class="v4-hd"><div class="ov">PROJETO '+esc(u.n)+' <i></i> '+esc(u.theme.toUpperCase())+'</div><h2>'+esc(u.title)+'</h2></div><div class="v4-prog"><span>'+g.done+' de '+g.total+' etapas</span><div class="b"><i style="width:'+g.p+'%"></i></div><span>Bônus no fim</span></div><div class="v4-map" style="min-height:'+(y+28)+'px"><div class="v4-rail done" style="top:'+((tops[0]||0)+28)+'px;height:'+lineH+'px"></div>'+nodes+'</div>';
+ host.innerHTML='<div class="v4-top"><div class="v4-avwrap"><button type="button" class="v4-av" style="--p:'+g.p+'%" data-v4-av aria-haspopup="menu" aria-expanded="false" aria-label="Abrir Perfil e Progresso de '+esc(p.name)+'">'+face+'</button><div class="v4-avmenu" role="menu" hidden><button type="button" data-go="profile">Perfil</button><button type="button" data-go="progress">Progresso</button></div></div><span class="v4-lvl">'+lvl+'</span><span class="v4-stat"><span class="v4-ring" style="--p:'+g.p+'%" aria-hidden="true"></span> Meta do dia '+g.done+'/'+g.total+' <span aria-hidden="true">◆ '+bonus()+'</span></span></div><div class="v4-quick"><button type="button" data-go="community"><b>Comunidade</b><small>Ranking semanal</small></button><button type="button" data-go="home"><b>Hoje</b><small>Painel do dia</small></button></div><div class="v4-hd"><div class="ov">PROJETO '+esc(u.n)+' <i></i> '+esc(u.theme.toUpperCase())+'</div><h2>'+esc(u.title)+'</h2></div><div class="v4-prog"><span>'+g.done+' de '+g.total+' etapas</span><div class="b"><i style="width:'+g.p+'%"></i></div><span>Bônus no fim</span></div><div class="v4-map" style="min-height:'+(y+28)+'px"><div class="v4-rail done" style="top:'+((tops[0]||0)+28)+'px;height:'+lineH+'px"></div>'+nodes+'</div>';
  const fala=document.createElement('button');fala.type='button';fala.className='v4-fala';fala.dataset.go='fala-relampago';
  const fb=document.createElement('b');fb.textContent='Fala relâmpago';
  const fs=document.createElement('small');fs.textContent='2 min, 1,5 min e 1 min · 2 a 3 vezes por semana · com a Marie';
  fala.append(fb,fs);host.appendChild(fala);
 }
 function hubLinks(){
- return '<div class="v4-hub"><button type="button" data-go="progress">Progresso</button><button type="button" data-go="home">Hoje</button></div><p class="v4-hublinks"><button type="button" data-go="about">Sobre</button><button type="button" data-go="community">Comunidade</button></p>';
+ return '<div class="v4-hub"><button type="button" data-go="progress">Progresso</button><button type="button" data-go="home">Hoje</button></div><p class="v4-hublinks"><button type="button" data-go="about">Sobre</button><button type="button" data-go="community">Comunidade</button><button type="button" data-go="quiz">Ajustar meu plano</button></p>';
 }
 function peerById(id){return PEERS.find(p=>p.id===id)||null}
 function peerPlace(p){
@@ -558,7 +557,7 @@ function statsHtml(){
   ?{t:'Posição de exemplo da empresa. Recomeça toda segunda.',n:'3ª de 12'}
   :{t:'Posição de exemplo na turma. Recomeça toda segunda.',n:'4º de 30'};
  const off=streak();
- return '<div class="v4-sheet"><div class="rowx"><div><b>Meta do dia</b><p>As etapas que o método pede hoje. Fechar o anel mantém a ofensiva.</p></div><b class="n">'+g.done+'/'+g.total+'</b></div><div class="rowx"><div><b>Ofensiva</b><p>Dias seguidos com a meta do dia cumprida.</p></div><b class="n">'+off+(off===1?' dia':' dias')+'</b></div><div class="rowx"><div><b>Bônus SPLA</b><p>Ganha ao concluir etapas. Errar não tira pontos.</p></div><b class="n">'+bonus()+'</b></div><div class="rowx"><div><b>Ranking semanal</b><p>'+rank.t+'</p></div><b class="n">'+rank.n+'</b></div>'+(DEMO?'<p class="v4-ranknote">Prévia do demo. Sem empresa no perfil, o ranking é da turma. Com empresa, é da empresa.</p><div class="v4-toggle"><button type="button" data-rank="turma"'+(mode==='turma'?' class="on"':'')+'>Turma</button><button type="button" data-rank="empresa"'+(mode==='empresa'?' class="on"':'')+'>Empresa</button></div>':'')+'</div>';
+ return '<div class="v4-sheet"><div class="rowx"><div><b>Meta do dia</b><p>As etapas que o método pede hoje. Fechar o anel completa o método do dia.</p></div><b class="n">'+g.done+'/'+g.total+'</b></div><div class="rowx"><div><b>Dias de prática</b><p>Dias seguidos com a meta do dia cumprida.</p></div><b class="n">'+off+(off===1?' dia':' dias')+'</b></div><div class="rowx"><div><b>Bônus SPLA</b><p>Ganha ao concluir etapas. Errar não tira pontos.</p></div><b class="n">'+bonus()+'</b></div><div class="rowx"><div><b>Ranking semanal</b><p>'+rank.t+'</p></div><b class="n">'+rank.n+'</b></div>'+(DEMO?'<p class="v4-ranknote">Prévia do demo. Sem empresa no perfil, o ranking é da turma. Com empresa, é da empresa.</p><div class="v4-toggle"><button type="button" data-rank="turma"'+(mode==='turma'?' class="on"':'')+'>Turma</button><button type="button" data-rank="empresa"'+(mode==='empresa'?' class="on"':'')+'>Empresa</button></div>':'')+'</div>';
 }
 function paintSheet(){
  const el=document.getElementById('v4-cracha-body');if(!el)return;
@@ -586,7 +585,7 @@ function stopCele(){clearInterval(celeTimer);celeTimer=null}
 function tick(){
  const el=celeBox();const line=el.querySelector('.v4-auto');
  if(line)line.textContent='Seguindo sozinho em '+celeLeft+' s · Pausar';
- if(celeLeft<=0){if(celePhase==='done-first')showStreak();else goNext();return}
+ if(celeLeft<=0){goNext(); /* sem tela de ofensiva (Brandbook) */return}
  celeLeft--;
 }
 function showCele(step){
