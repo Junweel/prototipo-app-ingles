@@ -287,7 +287,9 @@ function finish(nome,email){
  st.feito=new Date().toISOString();save();
  put('spla_onboarded_v1',{completed:true,via:'primeira',at:st.feito});
  evento('conquista','Entrada concluída: começa a trilha no '+((st.nivel&&st.nivel.medido)||'nível a definir'));
- location.hash='home';
+ /* recarrega já na Hoje: assim o nível medido vira o ponto de partida, e não uma falsa
+  * "promoção" de A2 para B1 no Bônus SPLA (o motor compara com o nível da abertura da página) */
+ history.replaceState(null,'','#home');location.reload();
 }
 
 
