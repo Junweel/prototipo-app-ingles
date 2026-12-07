@@ -59,14 +59,15 @@ const ATIV={practice:'Trilha','d-warm':'Aquecimento com o Alan','d-ouvir':'Escut
 
 /* conquista só quando a sessão é concluída de fato ("Concluir sessão" grava a etapa da Kath),
  * uma por dia */
-function sessaoConcluida(){if(!jaFez())return;const api=window.mergeTest;if(!api||!api.today)return;
- const d=api.today(),st2=d.steps||{};if(!(st2.lili&&st2.lili.done))return;
- const id='sessao:'+api.dk();if((read(LOGK,[])||[]).some(e=>e.id===id))return;
+const OKK='spla_sessoes_ok'; // dias já registrados, fora do log (que guarda só os últimos 400 eventos)
+function sessaoConcluida(dia){if(!jaFez())return;const api=window.mergeTest;if(!api||!api.ST||!dia)return;
+ const d=(api.ST.days||{})[dia]||{},st2=d.steps||{};if(!(st2.lili&&st2.lili.done))return;
+ const id='sessao:'+dia,ok=read(OKK,[])||[];if(ok.includes(id)||(read(LOGK,[])||[]).some(e=>e.id===id))return;
  const n=['aquec','ep','trail','call'].filter(k=>st2[k]&&st2[k].done).length;
  if(!n)return; // fechar sem nenhuma etapa feita não é conquista
- evento('conquista','Sessão do dia concluída · '+n+' de 4 etapas',{id})}
+ ok.push(id);put(OKK,ok);evento('conquista','Sessão do dia concluída · '+n+' de 4 etapas',{id})}
 function evento(tipo,rotulo,extra){const l=read(LOGK,[])||[];const last=l[l.length-1],now=Date.now();
- if(last&&last.rotulo===rotulo&&now-Date.parse(last.t)<120000)return;
+ if(last&&last.rotulo===rotulo&&(last.id||'')===((extra&&extra.id)||'')&&now-Date.parse(last.t)<120000)return;
  l.push(Object.assign({t:new Date(now).toISOString(),tipo,rotulo},extra||{}));put(LOGK,l.slice(-400))}
 function save(){put('spla_primeira',st)}
 function cena(){return CENAS[st.obj]||CENAS.reunioes}
@@ -147,6 +148,7 @@ function paintPront(){
  if(!n&&!st.resposta&&!st.entrada){box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath</div>Seu prontuário começa quando você faz a Simulação 1 e o nivelamento.</div></div><div class="foot" style="position:static"><button class="btn primary" type="button" data-go="primeira">Começar agora</button></div>`;return}
  const E=st.entrada;if(E){c=CENAS[E.obj]||c;n=E.nivel||n}
  const resp=E?E.resposta:st.resposta,f=E?(E.resposta?{good:E.good,plain:E.plain}:null):(st.resposta?feedback(st.resposta,c):null);
+ const goodTxt=f?(E?f.good:semTags(f.good)):'';
  const itens=(n&&n.log||[]).map(x=>`<li><span class="fx-pm ${x.certo?'ok':'no'}">${x.certo?'✓':'✗'}</span>${esc(x.q)} <small>${esc(x.tipo==='ouvir'?'escuta':'leitura')} · ${esc(x.nivel)}</small></li>`).join('');
  box.innerHTML=`<div class="say"><div class="char">${face('lili',52)}</div><div class="bub"><div class="who">Kath</div>Este é o seu prontuário. Eu leio daqui para orientar suas sessões, e ele fica disponível para consulta durante todo o curso.</div></div>
  <div class="card fx-pcard"><h2>Entrada</h2><dl class="fx-dl">
@@ -159,7 +161,7 @@ function paintPront(){
  ${f?`<div class="card fx-pcard"><h2>Simulação 1 · ${esc(c.cena)}</h2>
   <p class="fx-hint" style="margin:0 0 4px">Marie perguntou</p><p class="fx-en" lang="en">${esc(c.q)}</p>
   <p class="fx-hint" style="margin:10px 0 4px">Sua resposta</p><p class="fx-en" lang="en">${esc(resp)}</p>
-  <div class="fx-ok" style="margin-top:12px">✓ O que funcionou</div><p>${f.good}</p>
+  <div class="fx-ok" style="margin-top:12px">✓ O que funcionou</div><p>${esc(goodTxt)}</p>
   <div class="fx-fix">→ Ponto para treinar</div><p>${esc(f.plain)}</p></div>`:''}
  ${evolucao()}
  <div class="card fx-pcard"><h2>Orientação da Kath</h2><p>Começar a trilha no <b>${esc(n?n.medido:'nível a definir')}</b>, com foco em <b>${esc(c.rotulo.toLowerCase())}</b>${f?`. Primeiro ponto a treinar: ${esc(f.plain.charAt(0).toLowerCase()+f.plain.slice(1))}`:''}.</p></div>
@@ -295,7 +297,9 @@ function finish(nome,email){
  if(nome){perfil.nome=nome;cp=Object.assign({},cp,{name:nome})}
  if(email)perfil.email=email;
  put('perfil',perfil);put('cartaoPaulista',cp);
- st.feito=new Date().toISOString();snapEntrada();save();
+ const outra=read('spla_primeira',{})||{},ob=read('spla_onboarded_v1',null);
+ if(ob&&ob.completed&&outra.entrada){st=outra;location.hash='prontuario';return} // outra aba já concluiu: vale o registro dela
+ st.feito=new Date().toISOString();st.entrada=null;snapEntrada();save();
  put('spla_onboarded_v1',{completed:true,via:'primeira',at:st.feito});
  evento('conquista','Entrada concluída: começa a trilha no '+((st.nivel&&st.nivel.medido)||'nível a definir'));
  /* recarrega já na Hoje: assim o nível medido vira o ponto de partida, e não uma falsa
@@ -305,8 +309,9 @@ function finish(nome,email){
 
 
 /* registro fixo da entrada: o prontuário lê daqui, e nada depois da conclusão o reescreve */
+function semTags(h){return String(h||'').replace(/<[^>]*>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')}
 function snapEntrada(){if(st.entrada)return;const c=cena(),f=st.resposta?feedback(st.resposta,c):null;
- st.entrada={obj:st.obj||'reunioes',resposta:st.resposta||'',good:f?f.good:'',plain:f?f.plain:'',nivel:st.nivel||(read('perfil',{})||{}).nivelMedido||null,feito:st.feito||new Date().toISOString()}}
+ st.entrada={obj:st.obj||'reunioes',resposta:st.resposta||'',good:f?semTags(f.good):'',plain:f?f.plain:'',nivel:st.nivel||(read('perfil',{})||{}).nivelMedido||null,feito:st.feito||new Date().toISOString()}}
 
 /* ---------- Hoje enxuta ---------- */
 function nomeAtual(){const p=read('perfil',{})||{},c=read('cartaoPaulista',{})||{};return String(c.name||p.nome||'').trim().split(/\s+/)[0]||''}
@@ -330,7 +335,7 @@ function jaFez(){const o=read('spla_onboarded_v1',null);return !!(o&&o.completed
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{
- if(e.target.closest('#oClose'))setTimeout(sessaoConcluida,0);
+ if(e.target.closest('#oClose')){let dia=null;try{dia=window.mergeTest.dk()}catch(_){}setTimeout(()=>sessaoConcluida(dia),0)}
  /* entrada concluída: nenhum botão das telas de entrada grava mais nada */
  if(jaFez()&&e.target.closest('[data-fx-obj],[data-fx-pick],#fx-start,#fx-send,#fx-again,[data-fx-auto],[data-fx-r],#fx-later,#fx-create')){e.preventDefault();e.stopPropagation();history.replaceState(null,'','#prontuario');if(window.show)window.show('prontuario');return}
  const o=e.target.closest('[data-fx-obj]');if(o){st.obj=o.dataset.fxObj;save();paintPick();return}
