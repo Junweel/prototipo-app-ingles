@@ -492,12 +492,18 @@ function welcome(){
   [...foot.querySelectorAll('.btn.text,.spla-inspo')].forEach(b=>row.appendChild(b));
   foot.appendChild(row);
  }
- if(!reduce){const v=stage.querySelector('video');if(v)v.play().catch(()=>{});}
+ if(!reduce){const v=stage.querySelector('video');const poster=stage.querySelector('.v4-poster');
+  if(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+   const showPoster=()=>{if(poster)poster.hidden=false};
+   v.addEventListener('error',showPoster);
+   v.addEventListener('playing',()=>{if(poster)poster.hidden=true});
+   v.play().catch(showPoster);}
+ }
 }
 function screens(){
  const phone=document.getElementById('phone');if(!phone||document.getElementById('base'))return;
  const base=document.createElement('section');base.className='screen';base.id='base';
- base.innerHTML='<div class="shead"><button class="ib" type="button" data-go="welcome" aria-label="Voltar"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><span class="ttl">Base científica</span></div><div class="scroll"><h1 class="h2">Um método construído sobre pesquisa.</h1><p class="lead">Reunimos o que a ciência da aprendizagem de línguas já mostrou e transformamos em prática curta, todos os dias.</p><div class="nums"><div class="n"><b>48</b><span>pesquisadores de referência</span></div><div class="n"><b>80+</b><span>métodos de ensino analisados</span></div><div class="n"><b>300+</b><span>autores citados na bibliografia</span></div><div class="n"><b>150+</b><span>publicações com DOI</span></div></div><div class="card" style="margin-top:12px"><b>18 autorizaram formalmente</b><p>a citação do seu trabalho</p></div><div class="card" style="margin-top:10px"><b>Banca científica</b><p>em formação, com convites formais</p></div><p class="tiny" style="margin-top:12px">Os números se referem à bibliografia. Citar um autor ou uma publicação não significa endosso, participação ou parceria.</p></div>';
+ base.innerHTML='<div class="shead"><button class="ib" type="button" data-go="welcome" aria-label="Voltar"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><span class="ttl">Base científica</span></div><div class="scroll"><h1 class="h2">Um método construído sobre pesquisa.</h1><p class="lead">Reunimos o que a ciência da aprendizagem de línguas já mostrou e transformamos em prática curta, todos os dias.</p><div class="nums"><div class="n"><b>48</b><span>pesquisadores de referência</span></div><div class="n"><b>80+</b><span>métodos de ensino analisados</span></div><div class="n"><b>150+</b><span>publicações com DOI</span></div><div class="n"><b>18</b><span>autorizaram formalmente a citação</span></div></div><div class="card" style="margin-top:12px"><b>Banca científica</b><p>em formação, com convites formais</p></div><p class="tiny" style="margin-top:12px">Os números se referem à bibliografia. Citar um autor ou uma publicação não significa endosso, participação ou parceria.</p></div>';
  phone.appendChild(base);
  const sheet=document.createElement('section');sheet.className='screen';sheet.id='v4-cracha';sheet.dataset.tab='profile';
  sheet.innerHTML='<div class="shead"><button class="ib" type="button" data-go="community" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><span class="ttl">Crachá na Comunidade</span></div><div class="scroll" id="v4-cracha-body"></div>';
