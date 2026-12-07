@@ -10,7 +10,7 @@ assert len(c['references'])==156
 assert c['audit']['new_author_keys']==79 and c['audit']['total_author_keys']==328
 assert len(json.loads((R/'bonus-paulista.pt-BR.json').read_text()))==5
 assert all(len(v)>=10 for v in json.loads((R/'bonus-paulista.pt-BR.json').read_text()).values())
-s=(R/'primeiro-acesso.js').read_text();assert '<b>150+</b>' in s and '<b>300+</b>' in s
+s=(R/'primeiro-acesso.js').read_text();assert '<b>150+</b>' in s and '<b>80+</b>' in s and '300+' not in s
 assert 'pesquisadores na base' not in s
 print('PASS 137 previous + 19 new unique DOI works; 24 celebration references verified; 50 copy variants; conservative public labels, no invented method count')
 

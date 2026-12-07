@@ -48,10 +48,11 @@ body.m-desk .phone{background:
   -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 78%),url("assets/tema/fundo/piso-c.svg");mask-image:linear-gradient(to top,#000 0%,transparent 78%),url("assets/tema/fundo/piso-c.svg");
   -webkit-mask-size:100% 100%,46px 46px;mask-size:100% 100%,46px 46px;-webkit-mask-repeat:no-repeat,repeat;mask-repeat:no-repeat,repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
 
-/* Boas-vindas: a foto da Paulista do site no lugar do vídeo do drone */
+/* Boas-vindas: vídeo do drone da cidade, foto parada como pôster/fallback, mesmo véu escuro */
 #welcome{background:#070B14}
-#welcome .v4-stage{background:var(--fundo-sp) center center/cover no-repeat,#0c1422}
-#welcome .v4-video,#welcome .v4-poster{display:none}
+#welcome .v4-stage{background:url("assets/tema/cidade-poster.jpg") center center/cover no-repeat,#0c1422}
+#welcome .v4-video,#welcome .v4-poster{object-fit:cover}
+#welcome .v4-poster[hidden]{display:none}
 #welcome .v4-shade{background:
   linear-gradient(180deg,rgba(7,11,20,.5) 0%,rgba(7,11,20,.12) 30%,rgba(7,11,20,.28) 50%,rgba(7,11,20,.86) 68%,#070B14 84%)}
 #welcome .v4-copy .ov{color:#F5C518}

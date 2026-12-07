@@ -94,7 +94,7 @@ phone.insertBefore(shell('quiz','dark',`
   <div class="say" style="margin-top:8px"><div class="char">${face}</div><div class="bub"><div class="who">Marie</div>Oi! Eu sou a Marie. Vamos cuidar da sua confiança para falar inglês no trabalho?<button type="button" class="qhear" data-voz="q-intro">Ouvir a Marie</button></div></div>
   <h1 class="h1">Um plano da primeira semana, feito a partir do que te trava na hora de falar.</h1>
   <p class="lead">São 10 perguntas, uns 3 minutos. Depois você faz o teste de nível, que mede o ponto de partida de verdade. Sem promessa milagrosa: o resultado vem da prática constante.</p>
-  <div class="note" style="margin-top:18px"><span>O método da SPLA se apoia em 48 pesquisadores e em mais de 80 métodos, com bibliografia de 300+ autores e 150+ publicações com DOI. A banca científica está em formação.</span></div>
+  <div class="note" style="margin-top:18px"><span>O método da SPLA é baseado nos estudos de 48 pesquisadores e em mais de 80 métodos, com 150+ publicações com DOI. A banca científica está em formação.</span></div>
  </div>
  <div class="foot">
   <button class="btn primary" type="button" id="quiz-start">Começar o quiz</button>
@@ -190,7 +190,7 @@ function renderResult(){
   <div class="card"><p style="margin:0 0 8px"><b>Hoje:</b> 1ª sessão, “${esc(p.canDo)}”</p><p style="margin:0 0 8px"><b>Em 7 dias:</b> checagem de memória das expressões, um número real, sem porcentagem prometida.</p><p style="margin:0"><b>Em 30 dias:</b> sua transcrição de hoje ao lado da nova. Só texto, sem áudio.</p></div>
   <div class="eyebrow" style="margin:14px 0 8px">Por que este plano é assim</div>
   <div class="card"><p style="margin:0 0 8px">No seu caso, entram estes princípios, com literatura atrás. Não é endosso de instituição:</p><ul style="margin:0;padding-left:18px">${p.principios.map(x=>`<li style="margin:0 0 8px"><b>${esc(x[0])}</b> (${esc(x[1])}), ${esc(x[2])}</li>`).join('')}</ul><p style="margin:10px 0 0">Não prometemos fluência em um número de semanas. Mostramos o que você consegue fazer e o que ainda lembra depois de 7 e 30 dias. Se você cumprir o plano e não sentir evolução em 8 semanas, refazemos o plano com você, sem custo.</p></div>
-  <div class="note"><span>O método da SPLA se apoia em 48 pesquisadores e em mais de 80 métodos, com bibliografia de 300+ autores e 150+ publicações com DOI. A banca científica está em formação.</span></div>`;
+  <div class="note"><span>O método da SPLA é baseado nos estudos de 48 pesquisadores e em mais de 80 métodos, com 150+ publicações com DOI. A banca científica está em formação.</span></div>`;
 }
 function jaTenho(){
  let perfil=null;try{perfil=JSON.parse(localStorage.getItem('perfil')||'null')}catch(_){}
