@@ -5,45 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="data:,">
-<title>Conversa ao vivo com a Marie · SPLA</title>
-<link rel="stylesheet" href="conversa3d.css?v=20261208">
-<script src="config.js?v=20261208"></script>
+<title>Videochamada com a Marie · SPLA</title>
+<link rel="stylesheet" href="conversa3d.css?v=20261208g">
+<script src="config.js?v=20261208g"></script>
 </head>
 <body>
 <div class="app">
-  <div class="bg" aria-hidden="true"></div>
-  <div id="cena" role="img" aria-label="Marie, a tutora da SPLA"></div>
+  <div id="cena" role="img" aria-label="Marie, a tutora da SPLA, no escritório, em videochamada"></div>
+  <div class="vinheta" aria-hidden="true"></div>
   <header class="topo">
-    <a class="voltar" href="../" aria-label="Voltar para a Conversa">‹</a>
-    <div class="marca"><b>SPLA</b><span>Conversa ao vivo · Marie</span></div>
+    <span class="rec" aria-hidden="true"></span>
+    <div class="marca"><b>Marie</b><span>São Paulo Languages Academy</span></div>
+    <span class="tempo" id="tempo">00:00</span>
     <select id="nivel" aria-label="Seu nível"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select>
   </header>
   <div class="faixa">
     <span class="modo" id="modo">verificando...</span>
     <span class="estado" id="estado"><i></i><b>carregando</b></span>
   </div>
+  <div class="vel" role="group" aria-label="Velocidade da fala da Marie">
+    <button type="button" id="velMenos">Mais devagar</button>
+    <button type="button" id="velNormal">Normal</button>
+    <button type="button" id="velMais">Mais rápido</button>
+    <output id="velValor" aria-live="polite">0,88x</output>
+  </div>
   <section class="baixo">
-    <p class="aluno" id="aluno" hidden></p>
-    <p class="legenda" id="legenda" aria-live="polite"></p>
+    <div class="falas" id="falas" aria-live="polite"></div>
     <div class="dica" id="dica" hidden></div>
     <form class="digitar" id="digitar" hidden><input id="txt" autocomplete="off" placeholder="Escreva em inglês e envie" maxlength="300"><button>Enviar</button></form>
-    <div class="barra">
-      <button type="button" class="lado" id="btnTxt" aria-label="Digitar em vez de falar">Aa</button>
-      <button type="button" class="mic" id="mic" disabled aria-label="Toque para falar"><span class="anel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button type="button" class="lado" id="btnLat" aria-label="Tempos de resposta">⏱</button>
-    </div>
-    <p class="dicaMic" id="dicaMic">Carregando a Marie 3D...</p>
-    <label class="cont"><input type="checkbox" id="continua" checked> Conversa contínua (o microfone reabre quando a Marie termina)</label>
+    <p class="dicaMic" id="dicaMic">Carregando a Marie...</p>
+    <nav class="barra" aria-label="Controles da chamada">
+      <button type="button" class="bt mic" id="mic" disabled aria-label="Microfone: toque para falar"><span class="anel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="bt" id="btnCam" aria-label="Câmera desligada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3zM16 11l5-3v8l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="bt" id="btnTxt" aria-label="Chat: escrever em vez de falar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="bt" id="btnMais" aria-label="Mais opções" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button>
+      <a class="bt sair" id="btnSair" href="../" aria-label="Encerrar a chamada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3-1.5v-3c-2.3-.8-4.7-.8-7 0v3l-3 1.5z" fill="currentColor"/></svg></a>
+    </nav>
   </section>
+  <div class="menu" id="menu" hidden>
+    <button type="button" id="btnLat">⏱ Tempos de resposta</button>
+    <label><input type="checkbox" id="continua" checked> Conversa contínua (o microfone reabre quando a Marie termina)</label>
+  </div>
   <aside class="lat" id="lat" hidden></aside>
+  <div class="aviso" id="aviso" hidden></div>
   <div class="inicio" id="inicio">
     <div class="cartao">
-      <b>Conversa ao vivo com a Marie</b>
+      <b>Videochamada com a Marie</b>
       <p>Fale em inglês e a Marie responde com voz. Use fones se puder. O microfone só fica aberto enquanto ela ouve você.</p>
       <button type="button" id="comecar" disabled>Carregando...</button>
     </div>
   </div>
 </div>
-<script type="module" src="conversa3d.js?v=20261208"></script>
+<script type="module" src="conversa3d.js?v=20261208g"></script>
 </body>
 </html>

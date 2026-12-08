@@ -1,7 +1,7 @@
 /* Conversa ao vivo com a Marie 3D (SPLA) em etapas: microfone -> voz em texto -> resposta curta -> voz da Marie com boca sincronizada.
    Modo "openai": tudo passa pelo servidor-proxy (chaves só no servidor). Modo "demo": reconhecimento de voz do navegador,
    respostas roteirizadas e falas já gravadas com a voz marin. A troca é uma configuração (config.js ou ?modo=). */
-import { criarMarie } from './avatar-video.js';
+import { criarMarie, QUEIXO } from './avatar-video.js?v=sp2';
 import { alinhar, carregarDicionario, envelope } from './labios.js';
 import { responder, CORRECOES } from './roteiro.js';
 
@@ -11,11 +11,12 @@ if (Q.get('modo')) CFG.modo = Q.get('modo');
 if (Q.get('api')) CFG.api = Q.get('api');
 if (H.get('t')) CFG.token = H.get('t');
 const $ = id => document.getElementById(id);
-const elEstado = $('estado'), elModo = $('modo'), elLeg = $('legenda'), elAluno = $('aluno'), elDica = $('dica'), mic = $('mic'), dicaMic = $('dicaMic');
+const elEstado = $('estado'), elModo = $('modo'), elFalas = $('falas'), elDica = $('dica'), mic = $('mic'), dicaMic = $('dicaMic');
 const marie = criarMarie($('cena'), { onEstado: (s, lbl) => { elEstado.dataset.s = s; elEstado.querySelector('b').textContent = lbl; } });
-window.__marie = marie; const turnos = []; window.__conv = { turnos, get modo() { return modo; }, get fase() { return fase; } };
+window.__marie = marie; const turnos = []; window.__conv = { turnos, get modo() { return modo; }, get fase() { return fase; }, get vel() { return vel; } };
 let modo = 'demo', fase = 'inicio', ctx = null, historico = [];
 const agora = () => performance.now();
+const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const log = (...a) => console.log('[marie]', ...a);
 
 /* ---------- modo: verifica o servidor ---------- */
@@ -29,19 +30,79 @@ async function decidirModo() {
 }
 const api = (p, init = {}) => fetch(CFG.api.replace(/\/$/, '') + p, { ...init, headers: { ...(init.headers || {}), 'X-SPLA-Token': CFG.token } });
 
-/* ---------- áudio ---------- */
-function garantirCtx() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
-async function tocar(buf, { tl, palavras, humor, texto, desloc = 0, legenda = true }) {
-  if (legenda) montarLegenda(palavras.length ? palavras.map(p => p.w) : texto.split(/\s+/));
-  const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
-  const t0 = ctx.currentTime + .03; src.start(t0);
-  let acabou = false; src.onended = () => acabou = true;
-  const spans = elLeg.children;
-  marie.falar({ env: envelope(buf), tl, humor, palavras, semGestos: desloc > 0, relogio: () => acabou ? null : Math.max(0, ctx.currentTime - t0),
-    onPalavra: i => { i += desloc; for (let k = 0; k < spans.length; k++) { spans[k].classList.toggle('on', k === i); if (k < i) spans[k].classList.add('dito'); } } });
-  return new Promise(ok => src.addEventListener('ended', () => { const n = desloc + palavras.length; for (let k = 0; k < Math.min(n, spans.length); k++) { spans[k].classList.remove('on'); spans[k].classList.add('dito'); } ok(); }));
+/* ---------- velocidade da fala (regra da SPLA: A1 75%, A2 e B1 88%, B2 100%; o aluno ajusta e a escolha fica salva) ---------- */
+const PADRAO_NIVEL = { A1: .75, A2: .88, B1: .88, B2: 1 };
+const DEGRAUS = [.75, .8, .88, .94, 1, 1.1, 1.2];
+const LS = { nivel: 'spla.marie.nivel', vel: 'spla.marie.vel' };
+const ler = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const gravarLS = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const selNivel = $('nivel');
+selNivel.value = PADRAO_NIVEL[ler(LS.nivel)] ? ler(LS.nivel) : (PADRAO_NIVEL[CFG.nivel] ? CFG.nivel : 'A2');
+let vel = DEGRAUS.includes(+ler(LS.vel)) ? +ler(LS.vel) : PADRAO_NIVEL[selNivel.value];
+function mostrarVel() {
+  $('velValor').textContent = vel.toFixed(2).replace('.', ',') + 'x';
+  $('velMenos').disabled = vel <= DEGRAUS[0]; $('velMais').disabled = vel >= DEGRAUS.at(-1);
+  $('velNormal').classList.toggle('ativo', vel === 1); $('velNormal').setAttribute('aria-pressed', vel === 1);
+  if (voz.src) voz.playbackRate = vel;
 }
-function montarLegenda(ws) { elLeg.innerHTML = ws.map(w => `<span class="w">${w.replace(/[<>&]/g, '')}</span>`).join(' '); }
+function mudarVel(v) { vel = v; gravarLS(LS.vel, String(v)); mostrarVel(); }
+$('velMenos').onclick = () => mudarVel([...DEGRAUS].reverse().find(d => d < vel - .001) ?? DEGRAUS[0]);
+$('velMais').onclick = () => mudarVel(DEGRAUS.find(d => d > vel + .001) ?? DEGRAUS.at(-1));
+$('velNormal').onclick = () => mudarVel(1);
+selNivel.onchange = () => { gravarLS(LS.nivel, selNivel.value); mudarVel(PADRAO_NIVEL[selNivel.value]); };
+
+/* ---------- áudio: elemento de áudio com preservesPitch (fala mais lenta sem mudar o tom da voz) ---------- */
+const voz = new Audio(); voz.preload = 'auto';
+voz.preservesPitch = true; voz.mozPreservesPitch = true; voz.webkitPreservesPitch = true;
+mostrarVel();
+function garantirCtx() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+function wav(buf) {
+  const n = buf.length, ch = 1, sr = buf.sampleRate, d = buf.getChannelData(0), ab = new ArrayBuffer(44 + n * 2), v = new DataView(ab);
+  const s = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i])) * 32767, true);
+  return URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+}
+const SILENCIO = (() => { const c = new OfflineAudioContext(1, 800, 8000); return wav(c.createBuffer(1, 800, 8000)); })();
+function destravarVoz() { voz.src = SILENCIO; voz.play().catch(() => {}); }
+async function tocar(buf, { tl, palavras, humor, texto, desloc = 0, legenda = true }) {
+  const msg = legenda ? novaFala(palavras.length ? palavras.map(p => p.w) : texto.split(/\s+/)) : elFalas.querySelector('.msg.marie:last-of-type') || novaFala(texto.split(/\s+/));
+  const url = wav(buf); voz.pause(); voz.src = url; voz.playbackRate = vel; voz.defaultPlaybackRate = vel;
+  voz.preservesPitch = true; voz.mozPreservesPitch = true; voz.webkitPreservesPitch = true;
+  let acabou = false, comecou = false;
+  const fim = new Promise(ok => { voz.onended = () => { acabou = true; ok(); }; voz.onerror = () => { acabou = true; ok(); }; });
+  window.__conv.audioLog = window.__conv.audioLog || [];
+  voz.onplaying = () => { if (!comecou) { comecou = true; window.__conv.audioLog.push({ t: agora(), dur: buf.duration, vel, texto }); } };
+  if (!desloc) await marie.preparar(humor);
+  try { await voz.play(); } catch (e) { log('áudio bloqueado', e.message); acabou = true; }
+  const spans = msg.querySelectorAll('.w');
+  marie.falar({ env: envelope(buf), tl, humor, palavras, vel, semGestos: desloc > 0, relogio: () => acabou ? null : voz.currentTime,
+    onPalavra: i => { i += desloc; for (let k = 0; k < spans.length; k++) { spans[k].classList.toggle('on', k === i); if (k < i) spans[k].classList.add('dito'); } } });
+  await fim; URL.revokeObjectURL(url);
+  const n = desloc + palavras.length; for (let k = 0; k < Math.min(n, spans.length); k++) { spans[k].classList.remove('on'); spans[k].classList.add('dito'); }
+}
+/* legendas da chamada: sobem de baixo e param no queixo da Marie */
+function limitarFalas() { const ms = elFalas.querySelectorAll('.msg'); for (let i = 0; i < ms.length - 6; i++) ms[i].remove(); }
+function novaFala(ws) {
+  const el = document.createElement('p'); el.className = 'msg marie';
+  el.innerHTML = ws.map(w => `<span class="w">${esc(w)}</span>`).join(' ');
+  elFalas.append(el); limitarFalas(); return el;
+}
+let elAluno = null;
+function mostrarAluno(txt, provisorio) {
+  if (!txt) { if (elAluno && elAluno.classList.contains('provisorio')) elAluno.remove(); elAluno = null; return; }
+  if (!elAluno) { elAluno = document.createElement('p'); elAluno.className = 'msg aluno'; elFalas.append(elAluno); limitarFalas(); }
+  elAluno.textContent = txt; elAluno.classList.toggle('provisorio', !!provisorio);
+  if (!provisorio) elAluno = null;
+}
+/* altura do queixo da Marie na tela (o vídeo cobre a tela inteira, recorte centrado a 30% do topo) */
+function medirQueixo() {
+  const W = innerWidth, Hh = innerHeight, vw = 720, vh = 1260, k = Math.max(W / vw, Hh / vh), dh = vh * k;
+  const y = (Hh - dh) * .30 + QUEIXO * dh;
+  document.querySelector('.app').style.setProperty('--queixo', Math.round(y) + 'px');
+}
+medirQueixo(); addEventListener('resize', medirQueixo);
 
 /* ---------- falas gravadas (demo e saudação) ---------- */
 const cacheFala = {};
@@ -98,7 +159,6 @@ function ouvirNavegador(t) {
     try { r.start(); } catch { ok(null); }
   });
 }
-function mostrarAluno(txt, provisorio) { elAluno.hidden = !txt; elAluno.textContent = txt; elAluno.classList.toggle('provisorio', !!provisorio); }
 
 /* ---------- um turno completo ---------- */
 async function turno(textoDigitado) {
@@ -107,10 +167,10 @@ async function turno(textoDigitado) {
   elDica.hidden = true;
   let texto = textoDigitado || null;
   if (!texto) {
-    fase = 'ouvindo'; marie.setEstado('ouvindo'); elLeg.innerHTML = ''; mostrarAluno('', false); mic.className = 'mic ouvindo'; dicaMic.textContent = 'Ouvindo... toque para enviar';
+    fase = 'ouvindo'; marie.setEstado('ouvindo'); mostrarAluno('', false); mic.className = 'bt mic ouvindo'; dicaMic.textContent = 'Ouvindo... toque para enviar';
     if (modo === 'openai') {
       const blob = await gravar(t);
-      fase = 'pensando'; marie.setEstado('pensativo'); mic.className = 'mic ocupado'; dicaMic.textContent = 'A Marie está pensando...';
+      fase = 'pensando'; marie.setEstado('pensativo'); mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está pensando...';
       if (blob) {
         const a = agora(); const r = await api('/api/stt', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
         const j = await r.json(); t.stt = Math.round(agora() - a); t.sttServidor = j.ms; texto = j.texto || ''; if (!r.ok) t.erro = j.erro;
@@ -121,13 +181,13 @@ async function turno(textoDigitado) {
       t.stt = 0;
     }
   } else { t.fimFala = agora(); t.stt = 0; }
-  fase = 'pensando'; marie.setEstado('pensativo'); mic.className = 'mic ocupado'; dicaMic.textContent = 'A Marie está pensando...';
+  fase = 'pensando'; marie.setEstado('pensativo'); mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está pensando...';
   mostrarAluno(texto || '(não ouvi nada)', false); t.aluno = texto;
   let resp;
   try {
     if (modo === 'openai' && texto) {
       const a = agora();
-      const r = await api('/api/reply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, historico, nivel: $('nivel').value }) });
+      const r = await api('/api/reply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, historico, nivel: selNivel.value }) });
       const j = await r.json(); t.resposta = Math.round(agora() - a); t.respostaServidor = j.ms;
       if (!r.ok || !j.reply) throw new Error(j.erro || 'sem resposta');
       historico.push({ role: 'user', content: texto }, { role: 'assistant', content: j.reply }); historico = historico.slice(-8);
@@ -152,22 +212,22 @@ async function turno(textoDigitado) {
     const f = await falaGravada('nao_entendi'); resp = { buf: f.buf, tl: f.js.visemas, palavras: f.js.palavras, humor: 'pensativo', texto: f.js.texto };
   }
   if (resp.correcao && resp.correcao.right) { elDica.innerHTML = `Dica: <s>${esc(resp.correcao.wrong || '')}</s> → <b>${esc(resp.correcao.right)}</b>`; elDica.hidden = false; }
-  fase = 'falando'; mic.className = 'mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
+  fase = 'falando'; mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
   t.ateFalar = Math.round(agora() - t.fimFala); t.marie = resp.texto; t.humor = resp.humor;
   window.__conv.inicioAudio = agora();
   const todas = resp.partes ? resp.partes.join(' ').split(/\s+/) : (resp.palavras.length ? resp.palavras.map(p => p.w) : resp.texto.split(/\s+/));
-  montarLegenda(todas);
-  await tocar(resp.buf, { ...resp, legenda: false });
+  novaFala(todas);
+  const humorFala = resp.correcao && resp.correcao.right && resp.humor !== 'feliz' ? 'corrigindo' : resp.humor;
+  await tocar(resp.buf, { ...resp, humor: humorFala, legenda: false });
   let dur = resp.buf.duration;
-  if (resp.resto) { try { const r2 = await resp.resto; window.__conv.inicioAudio2 = agora(); await tocar(r2.buf, { tl: r2.tl, palavras: r2.palavras, humor: resp.humor, texto: r2.texto, desloc: resp.palavras.length, legenda: false }); dur += r2.buf.duration; } catch (e) { log('2ª parte falhou', e.message); } }
-  t.duracaoResposta = Math.round(dur * 1000);
+  if (resp.resto) { try { const r2 = await resp.resto; window.__conv.inicioAudio2 = agora(); await tocar(r2.buf, { tl: r2.tl, palavras: r2.palavras, humor: humorFala, texto: r2.texto, desloc: resp.palavras.length, legenda: false }); dur += r2.buf.duration; } catch (e) { log('2ª parte falhou', e.message); } }
+  t.duracaoResposta = Math.round(dur * 1000 / vel);
   marie.setEstado(resp.humor === 'feliz' || resp.humor === 'incentivando' ? resp.humor : 'neutro', true);
   setTimeout(() => marie.setEstado('neutro', true), 1200);
   log('turno', JSON.stringify(t)); mostrarLatencia();
-  fase = 'pronto'; mic.className = 'mic'; dicaMic.textContent = 'Toque no microfone para falar';
+  fase = 'pronto'; mic.className = 'bt mic'; dicaMic.textContent = 'Toque no microfone para falar';
   if ($('continua').checked && !textoDigitado) setTimeout(() => turno(), 700);
 }
-const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 
 /* ---------- latência ---------- */
 function mostrarLatencia() {
@@ -179,6 +239,12 @@ function mostrarLatencia() {
   $('lat').innerHTML = `<h4>Tempos do último turno (${t.modo === 'openai' ? 'IA ao vivo' : 'demonstração'})</h4><table>${linhas.map(([a, b]) => `<tr><td>${a}</td><td>${ms(b)}</td></tr>`).join('')}</table>`;
 }
 $('btnLat').onclick = () => { mostrarLatencia(); $('lat').hidden = !$('lat').hidden; };
+$('btnMais').onclick = () => { const m = $('menu'); m.hidden = !m.hidden; $('btnMais').setAttribute('aria-expanded', !m.hidden); };
+let avisoT = 0;
+function aviso(txt) { const a = $('aviso'); a.textContent = txt; a.hidden = false; clearTimeout(avisoT); avisoT = setTimeout(() => a.hidden = true, 3200); }
+$('btnCam').onclick = () => aviso('A câmera fica desligada nesta versão: a Marie só ouve a sua voz.');
+let inicioChamada = 0;
+setInterval(() => { if (!inicioChamada) return; const s = Math.floor((agora() - inicioChamada) / 1000); $('tempo').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
 $('btnTxt').onclick = () => { $('digitar').hidden = !$('digitar').hidden; if (!$('digitar').hidden) $('txt').focus(); };
 $('digitar').onsubmit = e => { e.preventDefault(); const v = $('txt').value.trim(); if (!v || fase !== 'pronto') return; $('txt').value = ''; turno(v); };
 mic.onclick = () => { if (fase === 'ouvindo' && pararGravacao) pararGravacao(); else if (fase === 'pronto') { garantirCtx(); turno(); } };
@@ -194,14 +260,14 @@ mic.onclick = () => { if (fase === 'ouvindo' && pararGravacao) pararGravacao(); 
   window.__conv.pronto = true;
 })();
 $('comecar').onclick = async () => {
-  garantirCtx(); $('inicio').hidden = true;
+  garantirCtx(); destravarVoz(); $('inicio').hidden = true; inicioChamada = agora();
   if (modo === 'openai') { try { window.__conv.pedidoMic = agora(); stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); window.__conv.micAberto = agora(); } catch (e) { dicaMic.textContent = 'Sem permissão do microfone: use o botão Aa para escrever.'; } }
-  fase = 'falando'; mic.disabled = false; mic.className = 'mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
+  fase = 'falando'; mic.disabled = false; mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
   const t = { modo, inicio: agora(), fimFala: agora(), fala: 'ola' }; turnos.push(t);
   const f = await falaGravada('ola'); historico.push({ role: 'assistant', content: f.js.texto });
   t.ateFalar = Math.round(agora() - t.fimFala); window.__conv.inicioOla = agora();
   await tocar(f.buf, { tl: f.js.visemas, palavras: f.js.palavras, humor: 'feliz', texto: f.js.texto });
   marie.setEstado('neutro', true);
-  fase = 'pronto'; mic.className = 'mic'; dicaMic.textContent = 'Toque no microfone para falar';
+  fase = 'pronto'; mic.className = 'bt mic'; dicaMic.textContent = 'Toque no microfone para falar';
   if ($('continua').checked) setTimeout(() => turno(), 600);
 };
