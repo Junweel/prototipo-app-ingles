@@ -2465,7 +2465,7 @@ window.sophiaTest={EAR,earScore,earTok,EAR_SET,S,D,VIS,DG,CFG,
  state:()=>S.state,MO,CV,cards:()=>cardsGet(),end:()=>endConversation(false),diffHTML:(a,b)=>diffHTML(a,b),dueAll:()=>{const L=cardsGet();L.forEach(c=>c.next=0);cardsSet(L)},setState:s=>setState(s),pttDown:()=>pttDown(),pttUp:f=>pttUp(null,f),speak:(t,o)=>speak(t,o),anim:()=>ANIM,azSSML:(t,s,v)=>azSSML(t,s,v),azVoice:s=>azVoice(s),R};
 </script>
 <link rel="stylesheet" href="marie3d/marie3d.css?v=2026.12.07-3d"><link rel="stylesheet" href="../fontes-aulas.css?v=20261127"><script src="../fontes-aulas.js?v=20261107-2"></script>
-<style>#callTop .v4-exit{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #FFC24A;background:#101820;color:#F3EBDD;font:800 14px/1 system-ui,sans-serif}</style>
+<style>#callTop .v4-exit{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #FFC24A;background:#101820;color:#F3EBDD;font:800 14px/1 system-ui,sans-serif}body.call #callTop svg.spla{display:none!important}#callTop .v4-mark{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#FFC24A,#E8344A);color:#101820;font:900 15px/1 system-ui,sans-serif}</style>
 <script>
 (function(){
  if(window.top!==window)return;
@@ -2478,6 +2478,7 @@ window.sophiaTest={EAR,earScore,earTok,EAR_SET,S,D,VIS,DG,CFG,
   if(history.length>1)history.back();else location.href='../v6/#practice';
  };
  top.prepend(b);
+ if(!top.querySelector('.v4-mark')){const m=document.createElement('span');m.className='v4-mark';m.textContent='S';m.setAttribute('aria-hidden','true');b.after(m)}
 })();
 </script>
 <script>/* painel de ajuste da Marie (Tweakpane local): só carrega com ?debug=1 */

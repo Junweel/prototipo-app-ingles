@@ -4,7 +4,16 @@ html,body{margin:0;height:100%;background:#0b1220;color:#f6f1e7;font:15px/1.4 sy
 .app{position:fixed;inset:0;overflow:hidden}
 .bg{position:absolute;inset:0;background:#0b1220 url(img/fundo.webp) center 38%/cover no-repeat}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.55) 0%,rgba(11,18,32,0) 22%,rgba(11,18,32,.1) 50%,rgba(11,18,32,.94) 80%)}
-#cena{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cena{position:absolute;inset:0;overflow:hidden}
+.av-host{--s-idle:.95;--s-fala:.72;--face-y:190px}
+.av{position:absolute;left:50%;top:calc(var(--face-y) - 110px);width:656px;height:478px;margin-left:-328px;transform-origin:50% 110px;
+ transform:scale(var(--s-idle));transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform;
+ -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+
+.av[data-zoom="fala"]{transform:scale(var(--s-fala))}
+.av-v,.av-estatica{position:absolute;left:50%;top:0;height:478px;transform:translateX(-50%);display:block;pointer-events:none}
+.av-estatica{height:478px;width:auto!important;animation:resp 4s ease-in-out infinite}
+@keyframes resp{50%{transform:translateX(-50%) translateY(3px)}}
 .topo{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
 .voltar{color:#f6f1e7;text-decoration:none;font-size:28px;line-height:1;width:32px}
 .marca{flex:1;display:flex;flex-direction:column;line-height:1.15}
@@ -56,3 +65,5 @@ html,body{margin:0;height:100%;background:#0b1220;color:#f6f1e7;font:15px/1.4 sy
 .cartao p{margin:8px 0 14px;font-size:14px;opacity:.92}
 .cartao button{width:100%;border:0;border-radius:14px;background:#E63946;color:#fff;font:700 16px inherit;padding:15px}
 .cartao button:disabled{opacity:.6}
+
+.av-fade{position:absolute;left:0;right:0;top:calc(var(--face-y) + 230px);bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,18,32,0),rgba(11,18,32,.6) 45%,rgba(11,18,32,.88))}

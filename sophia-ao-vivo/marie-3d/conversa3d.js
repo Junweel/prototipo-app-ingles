@@ -1,8 +1,8 @@
 /* Conversa ao vivo com a Marie 3D (SPLA) em etapas: microfone -> voz em texto -> resposta curta -> voz da Marie com boca sincronizada.
    Modo "openai": tudo passa pelo servidor-proxy (chaves só no servidor). Modo "demo": reconhecimento de voz do navegador,
    respostas roteirizadas e falas já gravadas com a voz marin. A troca é uma configuração (config.js ou ?modo=). */
-import { criarMarie } from './motor3d.js';
-import { alinhar, carregarDicionario } from './labios.js';
+import { criarMarie } from './avatar-video.js';
+import { alinhar, carregarDicionario, envelope } from './labios.js';
 import { responder, CORRECOES } from './roteiro.js';
 
 const Q = new URLSearchParams(location.search), H = new URLSearchParams(location.hash.slice(1));
@@ -13,7 +13,7 @@ if (H.get('t')) CFG.token = H.get('t');
 const $ = id => document.getElementById(id);
 const elEstado = $('estado'), elModo = $('modo'), elLeg = $('legenda'), elAluno = $('aluno'), elDica = $('dica'), mic = $('mic'), dicaMic = $('dicaMic');
 const marie = criarMarie($('cena'), { onEstado: (s, lbl) => { elEstado.dataset.s = s; elEstado.querySelector('b').textContent = lbl; } });
-const turnos = []; window.__conv = { turnos, get modo() { return modo; }, get fase() { return fase; } };
+window.__marie = marie; const turnos = []; window.__conv = { turnos, get modo() { return modo; }, get fase() { return fase; } };
 let modo = 'demo', fase = 'inicio', ctx = null, historico = [];
 const agora = () => performance.now();
 const log = (...a) => console.log('[marie]', ...a);
@@ -37,7 +37,7 @@ async function tocar(buf, { tl, palavras, humor, texto, desloc = 0, legenda = tr
   const t0 = ctx.currentTime + .03; src.start(t0);
   let acabou = false; src.onended = () => acabou = true;
   const spans = elLeg.children;
-  marie.falar({ tl, humor, palavras, semGestos: desloc > 0, relogio: () => acabou ? null : Math.max(0, ctx.currentTime - t0),
+  marie.falar({ env: envelope(buf), tl, humor, palavras, semGestos: desloc > 0, relogio: () => acabou ? null : Math.max(0, ctx.currentTime - t0),
     onPalavra: i => { i += desloc; for (let k = 0; k < spans.length; k++) { spans[k].classList.toggle('on', k === i); if (k < i) spans[k].classList.add('dito'); } } });
   return new Promise(ok => src.addEventListener('ended', () => { const n = desloc + palavras.length; for (let k = 0; k < Math.min(n, spans.length); k++) { spans[k].classList.remove('on'); spans[k].classList.add('dito'); } ok(); }));
 }
@@ -142,6 +142,7 @@ async function turno(textoDigitado) {
       const p0 = await pedidos[0];
       resp = { buf: p0.buf, tl: p0.tl, palavras: p0.palavras, humor: j.mood, texto: j.reply, correcao: j.correction, resto: pedidos[1] || null, partes };
     } else {
+      await new Promise(r => setTimeout(r, 1300)); /* demo: pausa curta para mostrar o estado "pensando" */
       const a = agora(); const id = responder(texto || ''); const f = await falaGravada(id);
       t.resposta = Math.round(agora() - a); t.fala = id;
       resp = { buf: f.buf, tl: f.js.visemas, palavras: f.js.palavras, humor: f.js.humor, texto: f.js.texto, correcao: CORRECOES[id] || null };
