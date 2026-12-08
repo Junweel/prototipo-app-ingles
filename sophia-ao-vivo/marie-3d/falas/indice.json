@@ -1,0 +1,92 @@
+{
+ "ola": {
+  "texto": "Hi! I'm Marie, your English coach at SPLA. How was your day today?",
+  "humor": "feliz",
+  "dur": 5.52
+ },
+ "dia_bom": {
+  "texto": "That's great to hear! What was the best part of your day?",
+  "humor": "feliz",
+  "dur": 3.864
+ },
+ "dia_ruim": {
+  "texto": "Oh, I'm sorry to hear that. Do you want to tell me what happened?",
+  "humor": "incentivando",
+  "dur": 4.248
+ },
+ "trabalho": {
+  "texto": "Work can be really busy. What do you do at your company?",
+  "humor": "neutro",
+  "dur": 3.768
+ },
+ "corr_idade": {
+  "texto": "Nice! Just a small tip: for age, we say I am, not I have. Like this: I am thirty years old. Your turn!",
+  "humor": "corrigindo",
+  "dur": 7.8
+ },
+ "corr_people": {
+  "texto": "Good try! One small tip: we say people are, not people is. Can you say it again?",
+  "humor": "corrigindo",
+  "dur": 6.456
+ },
+ "corr_depend": {
+  "texto": "Almost! We say it depends on, not depends of. Can you try once more?",
+  "humor": "corrigindo",
+  "dur": 5.856
+ },
+ "corr_explain": {
+  "texto": "Good! A small tip: we say explain it to me, not explain me. Want to try again?",
+  "humor": "corrigindo",
+  "dur": 5.16
+ },
+ "elogio": {
+  "texto": "Perfect! That sounded really natural. Well done!",
+  "humor": "feliz",
+  "dur": 4.416
+ },
+ "nao_entendi": {
+  "texto": "Sorry, I didn't catch that. Could you say it again, a little slower?",
+  "humor": "pensativo",
+  "dur": 3.96
+ },
+ "surpresa": {
+  "texto": "Really? Wow, that's amazing! Tell me more about it.",
+  "humor": "surpreso",
+  "dur": 5.016
+ },
+ "e_voce": {
+  "texto": "My day is going well, thanks for asking! So, what are your plans for tonight?",
+  "humor": "feliz",
+  "dur": 5.904
+ },
+ "portugues": {
+  "texto": "No problem! Try to say it in English. You can do it, one word at a time.",
+  "humor": "incentivando",
+  "dur": 4.752
+ },
+ "tchau": {
+  "texto": "It was great talking to you! See you next time. Bye!",
+  "humor": "feliz",
+  "dur": 4.248
+ },
+ "seguir_1": {
+  "texto": "Interesting! Can you tell me a little more about it?",
+  "humor": "neutro",
+  "dur": 2.952
+ },
+ "seguir_2": {
+  "texto": "I see. And how did you feel about that?",
+  "humor": "incentivando",
+  "dur": 2.952
+ },
+ "seguir_3": {
+  "texto": "Nice! What are you going to do this weekend?",
+  "humor": "neutro",
+  "dur": 3.312
+ },
+ "planos": {
+  "texto": "That sounds fun! Who are you going with?",
+  "humor": "feliz",
+  "dur": 2.808
+ }
+}

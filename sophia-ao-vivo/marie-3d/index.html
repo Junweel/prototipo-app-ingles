@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:,">
+<title>Conversa ao vivo com a Marie · SPLA</title>
+<link rel="stylesheet" href="conversa3d.css?v=20261208">
+<script src="config.js?v=20261208"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="app">
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="cena" aria-label="Marie, a tutora da SPLA, em 3D"></canvas>
+  <header class="topo">
+    <a class="voltar" href="../" aria-label="Voltar para a Conversa">‹</a>
+    <div class="marca"><b>SPLA</b><span>Conversa ao vivo · Marie</span></div>
+    <select id="nivel" aria-label="Seu nível"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select>
+  </header>
+  <div class="faixa">
+    <span class="modo" id="modo">verificando...</span>
+    <span class="estado" id="estado"><i></i><b>carregando</b></span>
+  </div>
+  <section class="baixo">
+    <p class="aluno" id="aluno" hidden></p>
+    <p class="legenda" id="legenda" aria-live="polite"></p>
+    <div class="dica" id="dica" hidden></div>
+    <form class="digitar" id="digitar" hidden><input id="txt" autocomplete="off" placeholder="Escreva em inglês e envie" maxlength="300"><button>Enviar</button></form>
+    <div class="barra">
+      <button type="button" class="lado" id="btnTxt" aria-label="Digitar em vez de falar">Aa</button>
+      <button type="button" class="mic" id="mic" disabled aria-label="Toque para falar"><span class="anel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="lado" id="btnLat" aria-label="Tempos de resposta">⏱</button>
+    </div>
+    <p class="dicaMic" id="dicaMic">Carregando a Marie 3D...</p>
+    <label class="cont"><input type="checkbox" id="continua" checked> Conversa contínua (o microfone reabre quando a Marie termina)</label>
+  </section>
+  <aside class="lat" id="lat" hidden></aside>
+  <div class="inicio" id="inicio">
+    <div class="cartao">
+      <b>Conversa ao vivo com a Marie</b>
+      <p>Fale em inglês e a Marie responde com voz. Use fones se puder. O microfone só fica aberto enquanto ela ouve você.</p>
+      <button type="button" id="comecar" disabled>Carregando...</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="conversa3d.js?v=20261208"></script>
+</body>
+</html>
