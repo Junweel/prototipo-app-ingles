@@ -1,0 +1,6 @@
+/* Marie 3D: camadas empilhadas, mesmo enquadramento; a figura fica ancorada embaixo, sobre a cidade ao entardecer */
+.m3d{position:absolute;inset:0;overflow:hidden;background:#0b1220}
+.m3d-bg{position:absolute;inset:0;background:#0b1220 center 38%/cover no-repeat}
+.m3d-fig{position:absolute;left:50%;bottom:0;width:var(--m3d-w,128%);aspect-ratio:864/1152;margin-left:calc(var(--m3d-w,128%) / -2);transform-origin:50% 70%}
+.m3d-l{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.m3d-fala-a,.m3d-fala-o,.m3d-piscando{will-change:opacity}

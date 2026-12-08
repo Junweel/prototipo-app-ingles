@@ -58,3 +58,8 @@ body:not(.spla-demo-tab):not(.pre):not(.spla-demo-nonav) #spla-demo-bar{bottom:c
 #ouvir .scroll,#ep .scroll,#d-ouvir .scroll{padding-bottom:96px}
 body.pre .screen>.foot{padding-bottom:78px}
 #demo-sophia .dsnote{margin-top:12px;font-size:12px;color:#AEB4BD;text-align:center;max-width:420px}
+
+/* Marie 3D na tela demo */
+#demo-sophia .dsm3d{position:absolute;inset:0}
+#demo-sophia .dsm3d{--m3d-w:76%}
+#demo-sophia .dsv .dsst{z-index:3}

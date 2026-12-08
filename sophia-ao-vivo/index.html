@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="preconnect" href="https://api.x.ai" crossorigin><link rel="dns-prefetch" href="https://eastus.tts.speech.microsoft.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="sophia-version" content="2026.10.26-regras">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="sophia-version" content="2026.12.07-marie3d">
 <title>Marie ao vivo · São Paulo Languages Academy</title>
 <style>
 :root{--navy:#0B1119;--navy2:#1E2631;--cream:#F3EBDD;--paper:#FAF7F1;--yellow:#F5C518;--red:#C8102E;--green:#1E8E4E;--ink:#1b1f26}
@@ -143,6 +143,7 @@ body.call.ear #callImg img,body.call.ear #callImg video.sav{animation-play-state
 #animDbg{display:none}body.call #animDbg{display:flex;flex-wrap:wrap;gap:6px;position:absolute;left:10px;top:calc(92px + env(safe-area-inset-top));max-width:calc(100% - 130px);z-index:7;padding:8px;border-radius:14px;background:#14161ed9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 20px #0007;font:600 12.5px/1 "Segoe UI",system-ui,sans-serif}
 #animDbg b{width:100%;color:#B9BCFF;font-size:11px;letter-spacing:.04em;text-transform:uppercase}#animDbg button{border:0;border-radius:99px;padding:7px 11px;background:#ffffff22;color:#fff;font:inherit;cursor:pointer}#animDbg button.on{background:#F5C518;color:#0B1119}#animDbg label{display:flex;align-items:center;gap:5px;color:#E4E6F0;font-size:12px;padding:0 4px}#animDbg label input{accent-color:#F5C518;width:16px;height:16px;margin:0}#animDbg i{width:100%;font-style:normal;color:#E4E6F0;opacity:.8;font-weight:500}
 body.call #callGlow{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(ellipse 70% 55% at 52% 42%,#fff2,#fff0 70%)}
+body.call #callImg{animation:none}body.call #m3dHost{position:absolute;inset:0;--m3d-w:114%}body.call #m3dHost .m3d-fig{bottom:118px;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}body.call #callImg .m3d-l{animation:none;object-fit:fill}body.call.ear #m3dHost .m3d-fig{transform:none!important}
 @keyframes kenburns{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.055) translate(-.6%,-.5%)}100%{transform:scale(1.04) translate(.5%,-1%)}}
 body.call #callImg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#000a 0,#0000 15%,#0000 52%,#000b 100%)}
 body.call #spkRing{display:block;position:absolute;inset:5px;border-radius:18px;pointer-events:none;z-index:2;opacity:0;transition:opacity .35s;
@@ -194,7 +195,7 @@ body.call #moreMenu:not([hidden]){display:flex;flex-direction:column;position:ab
 body.call #toast:not([hidden]){display:block;position:absolute;left:12px;top:calc(60px + env(safe-area-inset-top));z-index:9;max-width:calc(100% - 140px);padding:9px 14px;border-radius:12px;background:#1b1d26ee;color:#fff;font-size:14px;text-align:left;box-shadow:0 6px 20px #0008;animation:capIn .25s ease-out both}
 /* revisão no visual da chamada: painéis escuros translúcidos sobre a Marie desfocada */
 body.call #review{background:#0f1117;color:#fff;overflow:hidden;isolation:isolate}
-body.call #review::before{content:"";position:absolute;inset:-40px;z-index:-1;background:url("img/sophia-call.webp?v=2026.10.23-voz") 52% 30%/cover;filter:blur(22px) brightness(.42) saturate(1.1)}
+body.call #review::before{content:"";position:absolute;inset:-40px;z-index:-1;background:url("marie3d/poster.webp?v=2026.12.07-3d") 50% 30%/cover;filter:blur(22px) brightness(.42) saturate(1.1)}
 body.call .rvh,body.call .rvsum{color:#fff}body.call .rvh button{color:#fff}
 body.call .rvtabs{margin:4px 12px 0;border:0;background:#14161ea8;border-radius:14px 14px 0 0;padding:0 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.call .rvtabs button{color:#ffffff99}body.call .rvtabs button.on{color:#fff;border-bottom-color:#7B83EB}
@@ -205,7 +206,7 @@ body.call .rve,body.call .rvc{border-bottom-color:#ffffff1a}body.call .rve .good
 body.call .rvfoot .big{background:#5B5FC7;color:#fff;box-shadow:none}
 #ear,#earGo{display:none}
 body.call.ear #ear{display:flex;flex-direction:column;gap:10px;position:absolute;inset:0;z-index:3;padding:calc(66px + env(safe-area-inset-top)) 14px calc(var(--earBot,128px) + 8px);color:#fff;overflow:hidden}
-body.call.ear #ear::before{content:"";position:absolute;inset:-40px;z-index:-1;background:#0f1117 url("img/sophia-call.webp?v=2026.10.23-voz") 52% 30%/cover;filter:blur(18px) brightness(.4) saturate(1.1)}
+body.call.ear #ear::before{content:"";position:absolute;inset:-40px;z-index:-1;background:#0f1117 url("marie3d/poster.webp?v=2026.12.07-3d") 50% 30%/cover;filter:blur(18px) brightness(.4) saturate(1.1)}
 body.call.ear #callImg{visibility:hidden;animation-play-state:paused}
 body.call.ear #caps,body.call.ear #practice,body.call.ear #spkRing{display:none!important}
 #ear .earHead{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}#ear .earHead span{opacity:.75;font-size:13px}
@@ -262,11 +263,12 @@ body.call .rvtabs button.on{border-bottom-color:#F5C518}
 body.call .rvfoot .big{background:#F5C518;color:#0B1119}
 body.call .rve .tag{color:#F5C518}
 #ear .earLink{color:#F5C518}
-</style></head>
+</style><script src="marie3d/marie3d.js?v=2026.12.07-3d"></script>
+</head>
 <body>
 <header><b>Marie ao vivo</b><span class="sp"></span><a href="../">Protótipo</a><button id="btnCfg">⚙︎ Ajustes</button></header>
 <main>
- <div id="stage"><div id="bgHost" aria-hidden="true"></div><div id="svgHost"></div><div id="practice" hidden aria-live="polite"><span id="prLbl"></span><div id="prTxt"></div><div id="prHint"></div></div><div id="caps" aria-live="polite"></div><div id="callImg"><img src="anim/poster.webp?v=2026.10.23-voz" alt="Marie na chamada de vídeo" decoding="async" draggable="false"><video class="sav" id="sav0" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video><video class="sav" id="sav1" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video><div id="callGlow"></div></div><div id="spkRing"></div><div id="callTop"><svg class="spla" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 10 10 10 0 0 0 10 0 20 10 20ZM40 20 50 20 60 10 50 10 40 0 30 0 20 10 30 10ZM0 30 10 30 20 40 30 40 40 30 30 30 20 20 10 20ZM10 60 20 50 10 50 0 40 0 50 0 60ZM20 50 30 50 40 60 50 60 60 50 50 50 40 40 30 40ZM20 80 30 80 40 70 30 70 20 60 10 60 0 70 10 70ZM40 30 50 30 60 40 70 40 80 30 70 30 60 20 50 20ZM60 80 70 80 80 70 70 70 60 60 50 60 40 70 50 70ZM80 10 80 0 70 0 60 10 70 10 80 20ZM80 60 80 50 80 40 70 40 60 50 70 50Z"/></svg><span class="rec"></span><span class="tt">Marie · São Paulo Languages Academy</span><span id="callTime">00:00</span></div><div id="selfView" hidden><video id="selfVid" playsinline muted autoplay></video><small>Você</small></div><div id="toast" hidden role="status"></div><div id="moreMenu" hidden><button type="button" id="mmKbd">⌨️ Digitar em vez de falar</button><button type="button" id="mmVoz">🔊 Voz: Aria (Azure)</button><button type="button" id="mmCfg">⚙︎ Ajustes</button><button type="button" id="mmRev" hidden>📋 Revisão da última chamada</button><button type="button" id="mmEar">🎧 Treino de ouvido (5 min)</button><a id="mmErick" href="../v6/#ouvir">🎙️ Também no app: Ouvir com o Alan</a><a id="mmRotina" href="../v6/#d-close" hidden>↩ Voltar ao fechamento com a Kath</a></div><div id="ear" aria-live="polite"></div><div id="pill"><i></i><span id="pillTxt">Pronta</span></div><div id="hmm">Hmm…</div><button type="button" id="btnAvatar" aria-expanded="true" title="Recolher/expandir a Marie">▴ Recolher</button><div id="meter"><div></div></div></div>
+ <div id="stage"><div id="bgHost" aria-hidden="true"></div><div id="svgHost"></div><div id="practice" hidden aria-live="polite"><span id="prLbl"></span><div id="prTxt"></div><div id="prHint"></div></div><div id="caps" aria-live="polite"></div><div id="callImg" role="img" aria-label="Marie na chamada de vídeo"><div id="m3dHost"></div><div id="callGlow"></div></div><div id="spkRing"></div><div id="callTop"><svg class="spla" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 10 10 10 0 0 0 10 0 20 10 20ZM40 20 50 20 60 10 50 10 40 0 30 0 20 10 30 10ZM0 30 10 30 20 40 30 40 40 30 30 30 20 20 10 20ZM10 60 20 50 10 50 0 40 0 50 0 60ZM20 50 30 50 40 60 50 60 60 50 50 50 40 40 30 40ZM20 80 30 80 40 70 30 70 20 60 10 60 0 70 10 70ZM40 30 50 30 60 40 70 40 80 30 70 30 60 20 50 20ZM60 80 70 80 80 70 70 70 60 60 50 60 40 70 50 70ZM80 10 80 0 70 0 60 10 70 10 80 20ZM80 60 80 50 80 40 70 40 60 50 70 50Z"/></svg><span class="rec"></span><span class="tt">Marie · São Paulo Languages Academy</span><span id="callTime">00:00</span></div><div id="selfView" hidden><video id="selfVid" playsinline muted autoplay></video><small>Você</small></div><div id="toast" hidden role="status"></div><div id="moreMenu" hidden><button type="button" id="mmKbd">⌨️ Digitar em vez de falar</button><button type="button" id="mmVoz">🔊 Voz: Aria (Azure)</button><button type="button" id="mmCfg">⚙︎ Ajustes</button><button type="button" id="mmRev" hidden>📋 Revisão da última chamada</button><button type="button" id="mmEar">🎧 Treino de ouvido (5 min)</button><a id="mmErick" href="../v6/#ouvir">🎙️ Também no app: Ouvir com o Alan</a><a id="mmRotina" href="../v6/#d-close" hidden>↩ Voltar ao fechamento com a Kath</a></div><div id="ear" aria-live="polite"></div><div id="pill"><i></i><span id="pillTxt">Pronta</span></div><div id="hmm">Hmm…</div><button type="button" id="btnAvatar" aria-expanded="true" title="Recolher/expandir a Marie">▴ Recolher</button><div id="meter"><div></div></div></div>
  <div id="tools" class="modes"><select id="modeSel" aria-label="Modo"><option value="demo">Demo roteirizado (sem chave)</option><option value="llm">IA de verdade (sua chave)</option></select><label class="chip"><input type="checkbox" id="freeTgl"> Mãos livres</label><span id="err"></span></div>
  <div id="diag" hidden></div>
  <div id="log"><div id="caption" class="msg" aria-live="polite"><span class="lbl">Você está dizendo</span><span id="capFinal"></span> <span id="capInt" class="interim"></span></div></div>
@@ -622,7 +624,7 @@ function bgSVG(id){const f={masp:bgMASP,banespa:bgBanespa,theatro:bgTheatro,copa
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${f()}</svg>`}
 
 const $=id=>document.getElementById(id);
-const APP_V='2026.10.26-regras'; // muda a cada versão publicada; aparece em Ajustes
+const APP_V='2026.12.07-marie3d'; // muda a cada versão publicada; aparece em Ajustes
 /* cache: se o celular abriu uma cópia velha, busca a página sem cache e oferece/recarrega a nova */
 (async()=>{try{const r=await fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/name="sophia-version" content="([^"]+)"/);
  if(m&&m[1]!==APP_V){const k='sophiaReloaded-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');{const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q.toString()+location.hash)}}
@@ -699,6 +701,8 @@ const S={state:'IDLE',t:0,running:false,
  energy:0, noise:.004, voiced:false, voicedSince:0, lastVoice:0, speechStart:0, pitch:0, pitchHist:[], lowPitchUntil:0,
  sileroSpeaking:false, finalTxt:'', interim:'', lastSTT:0, hesitation:0, bargeStart:0
 };
+/* Ajuste fino da boca/expressões. Valores neutros = comportamento de sempre. Só o painel ?debug=1 (debug-marie.js) muda isto. */
+const TUNE={visOff:0,visSpeed:1,mouthH:1,mouthW:1,round:1,smile:1,brow:1,blink:1,head:1};
 const T=()=>S.t;
 
 /* ============ 7 · UM SÓ RELÓGIO (requestAnimationFrame + AudioContext.currentTime) ============ */
@@ -983,7 +987,7 @@ function behaviorUpdate(now,dt){
   if(Math.abs(g.tx)>1&&Math.random()<.5)blinkNow(); // pisca junto com mudança grande de olhar
  }
  g.x=lerp(g.x,g.tx,Math.min(1,dt*22));g.y=lerp(g.y,g.ty,Math.min(1,dt*22));
- if(now>S.blink.next&&S.blink.phase<0){blinkNow();S.blink.dbl=Math.random()<.15;S.blink.next=now+(S.state==='LISTENING'?rnd(2.5,5.5):rnd(2,4.5))}
+ if(now>S.blink.next&&S.blink.phase<0){blinkNow();S.blink.dbl=Math.random()<.15;S.blink.next=now+(S.state==='LISTENING'?rnd(2.5,5.5):rnd(2,4.5))*TUNE.blink}
  S.lean=lerp(S.lean,S.leanT,Math.min(1,dt*2.5));
  // sobrancelhas: empatia na hesitação, interesse ao ouvir, leve erguer ao pensar
  const hes=now-S.hesitation<2.2||(S.state==='LISTENING'&&(now-Math.max(S.lastVoice,S.lastSTT))*1000>silenceMs()*.6&&(S.finalTxt+S.interim).trim()&&/\b(and|but|the|a|to|my|because|so|um+|uh+)$/i.test((S.finalTxt+' '+S.interim).trim()));
@@ -1002,11 +1006,12 @@ function lidAmount(now){
 /* ============ 6 · BOCA (fila de visemas no mesmo relógio) ============ */
 function mouthUpdate(now,dt){
  let target=VIS.rest;
- while(S.visQ.length&&S.visQ[0].t+S.visQ[0].d<now)S.visQ.shift();
- const cur=S.visQ.find(v=>v.t<=now&&now<v.t+v.d); if(cur)target=VIS[cur.v]||VIS.rest; S.visName=cur?cur.v:(S.state==='THINKING'&&S.humUntil>now?'hum':'rest');
+ const nv=now+TUNE.visOff/1000;
+ while(S.visQ.length&&S.visQ[0].t+S.visQ[0].d<Math.min(now,nv))S.visQ.shift();
+ const cur=S.visQ.find(v=>v.t<=nv&&nv<v.t+v.d); if(cur)target=VIS[cur.v]||VIS.rest; S.visName=cur?cur.v:(S.state==='THINKING'&&S.humUntil>now?'hum':'rest');
  if(S.state==='THINKING'&&S.humUntil>now)target=VIS.hum;
- const k=Math.min(1,dt*28);const m=S.mouth;
- m.o=lerp(m.o,target.o,k);m.w=lerp(m.w,target.w,k);m.r=lerp(m.r,target.r||0,k);m.t=target.t;m.tg=target.tg;
+ const k=Math.min(1,dt*28*TUNE.visSpeed);const m=S.mouth;
+ m.o=lerp(m.o,target.o*TUNE.mouthH,k);m.w=lerp(m.w,6+(target.w-6)*TUNE.mouthW,k);m.r=lerp(m.r,(target.r||0)*TUNE.round,k);m.t=target.t;m.tg=target.tg;
 }
 function render(now){ if(R.f)return renderFrontal(now); if(R.o)return renderOfficial(now);
  const breath=Math.sin(now*2*Math.PI/4.2); // respiração
@@ -1025,11 +1030,11 @@ function render(now){ if(R.f)return renderFrontal(now); if(R.o)return renderOffi
  const lid=Math.max(lidAmount(now), S.state==='THINKING'?.25:0, nodA>2?.2:0);
  const ly=48+lid*7;R.lidL.setAttribute('y',ly-5+3.6);R.lidR.setAttribute('y',ly-5+3.6);
  // sobrancelhas: v = erguer; emp = pontas internas sobem (empatia)
- const bv=S.brow.v,be=S.brow.emp;
+ const bv=S.brow.v*TUNE.brow,be=S.brow.emp*TUNE.brow;
  R.browL.style.transform=`translateY(${-bv*1.4-be*.8}px) rotate(${be*-9}deg)`;
  R.browR.style.transform=`translateY(${-bv*1.4-be*.8}px) rotate(${be*9}deg)`;
- const bl=Math.max(0,S.smile-.5)*.8;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
- drawMouth(S.mouth,S.state==='SPEAKING'?S.smile*.4:S.smile);
+ const bl=Math.max(0,S.smile*TUNE.smile-.5)*.8;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
+ drawMouth(S.mouth,(S.state==='SPEAKING'?S.smile*.4:S.smile)*TUNE.smile);
 }
 /* rig oficial: mesmos sinais (aceno, olhar, piscar, sobrancelhas, sorriso, visemas), aplicados às camadas do SVG aprovado.
    Cabeça em coordenadas locais (scale 4.5): olho ≈5 un., boca ≈6,5 un. */
@@ -1071,7 +1076,7 @@ function renderFrontal(now){
  R.body.style.transform=`translateY(${Math.max(0,c.bodyY.x).toFixed(2)}px) scale(${c.lean.x.toFixed(4)}) skewX(${c.skew.x.toFixed(2)}deg)`;
  R.torso.style.transform=`scaleY(${(1+breath*.012).toFixed(4)})`;
  if(R.full){R.body.style.transform=`translateY(${(Math.max(0,c.bodyY.x)*.6).toFixed(2)}px) scale(${(1+(c.lean.x-1)*.55).toFixed(4)}) skewX(${(c.skew.x*.6).toFixed(2)}deg)`;renderArms(now,S.dt||.016,breath)}
- const rot=clamp(c.rot.x,-10,10),yaw=clamp(c.yaw.x,-1,1),pitch=clamp(c.pitch.x+nodA*1.05,-7,7);
+ const rot=clamp(c.rot.x*TUNE.head,-10,10),yaw=clamp(c.yaw.x*TUNE.head,-1,1),pitch=clamp((c.pitch.x+nodA*1.05)*TUNE.head,-7,7);
  const hx=clamp(c.hx.x+yaw*6,-12,12),hy=clamp(pitch*.9-breath*1.3,-8,9);
  R.head.style.transform=`translate(${hx.toFixed(2)}px,${hy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`;
  // paralaxe: rosto desloca mais na direção do giro/aceno; franja um pouco ao contrário
@@ -1082,13 +1087,16 @@ function renderFrontal(now){
  const lid=Math.min(1,Math.max(lidAmount(now), S.state==='THINKING'?.22:0, nodA>3?.2:0));
  R.lidL.setAttribute('y',(97+lid*12.8).toFixed(2));R.lidR.setAttribute('y',(97+lid*11.2).toFixed(2));
  R.lashL.setAttribute('transform',`translate(0 ${(lid*6.5).toFixed(2)})`);R.lashR.setAttribute('transform',`translate(0 ${(lid*6).toFixed(2)})`);
- const bv=Math.min(1.2,S.brow.v+MO.beatBrow*.5),be=S.brow.emp;
+ const bv=Math.min(1.2,(S.brow.v+MO.beatBrow*.5)*TUNE.brow),be=S.brow.emp*TUNE.brow;
  R.browL.setAttribute('transform',`translate(0 ${(-bv*3.2-be*1.6).toFixed(2)}) rotate(${(be*-8).toFixed(1)} 156 104)`);
  R.browR.setAttribute('transform',`translate(0 ${(-bv*3.2-be*1.6).toFixed(2)}) rotate(${(be*8).toFixed(1)} 206 104)`);
- const bl=Math.max(0,S.smile-.5)*.6;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
+ const sm=S.smile*TUNE.smile;
+ const bl=Math.max(0,sm-.5)*.6;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
  // boca: troca entre os visemas DESENHADOS do catálogo aprovado
  const VM={AA:'AA',E:'EE',I:'EE',S:'EE',O:'OO',U:'UU',WR:'UU',MBP:'MBP',FV:'FV',L:'L_TH_D',TH:'L_TH_D',hum:'MBP'};
- const vn=S.visName||'rest';setVis(VM[vn]||(S.smile>.8?'smile_closed':'sil'));
+ const vn=S.visName||'rest';setVis(VM[vn]||(sm>.8?'smile_closed':'sil'));
+ // força da boca (só quando o painel de ajuste muda): escala o visema desenhado a partir do centro
+ if(R.curVis&&(TUNE.mouthH!==1||TUNE.mouthW!==1||R.tuneOn)){R.tuneOn=TUNE.mouthH!==1||TUNE.mouthW!==1;const st=R.curVis.style;st.transformBox='fill-box';st.transformOrigin='50% 35%';st.transform=`scale(${TUNE.mouthW},${TUNE.mouthH})`}
 }
 function renderOfficial(now){
  const breath=Math.sin(now*2*Math.PI/4.2);
@@ -1107,11 +1115,11 @@ function renderOfficial(now){
  const lid=Math.min(1,Math.max(lidAmount(now), S.state==='THINKING'?.25:0, nodA>2?.2:0));
  R.lidL.setAttribute('y',19.4+lid*3.1);R.lidR.setAttribute('y',19.0+lid*2.4);
  R.lashL.setAttribute('transform',`translate(0 ${lid*2.5})`);R.lashR.setAttribute('transform',`translate(0 ${lid*1.95})`);
- const bv=Math.min(1.2,S.brow.v+MO.beatBrow*.5),be=S.brow.emp;
+ const bv=Math.min(1.2,(S.brow.v+MO.beatBrow*.5)*TUNE.brow),be=S.brow.emp*TUNE.brow;
  R.browL.setAttribute('transform',`translate(0 ${-bv*.6-be*.35}) rotate(${be*-7} 42.4 20.9)`);
  R.browR.setAttribute('transform',`translate(0 ${-bv*.6-be*.35}) rotate(${be*7} 52 19.9)`);
- const bl=Math.max(0,S.smile-.5)*.7;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
- drawMouthO(S.mouth,S.state==='SPEAKING'?S.smile*.4:S.smile);
+ const bl=Math.max(0,S.smile*TUNE.smile-.5)*.7;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
+ drawMouthO(S.mouth,(S.state==='SPEAKING'?S.smile*.4:S.smile)*TUNE.smile);
 }
 function drawMouthO(m,smile){
  const cx=48.6,cy=33.1,op=Math.max(0,m.o)*.68,sx=(m.w/6)*.9+.1+smile*.05,sy=1+(m.r||0)*.12;
@@ -1442,6 +1450,7 @@ function showHeard(r,el,force){ // mostra "entendeu" + correção juntos, sem du
  const sent=el.dataset.sent||'',heard=(r.heard||sent).trim();
  const heardDiff=r.heard&&norm(r.heard)!==norm(sent);
  const corr=r.corrected&&r.isError!==false&&norm(r.corrected)!==norm(heard)?r.corrected.trim():null;
+ if(el.dataset.corrSrc==='call'||force)ANIM&&ANIM.heardResult&&ANIM.heardResult(!!corr);
  convOnCorr(el,r,heard,corr); // modo Conversa: legenda vermelho/verde + registro do erro
  if(corr){
   const a=heard.split(/\s+/),b=corr.split(/\s+/),{ka,kb}=wordDiff(a,b);
@@ -2397,156 +2406,51 @@ if(EMBED){document.documentElement.classList.add('embed');
  document.querySelectorAll('a[href^="../v6/"]').forEach(a=>a.target='_top');
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="../v6/"]');if(!a)return;try{const h=a.getAttribute('href').split('#')[1]||'home';window.top.location.hash=h;e.preventDefault()}catch(_){}},true)}$('earGo').onclick=()=>earOpen();
 
-/* ============ 8 · SOPHIA ANIMADA: clipes Runway pré-renderizados (custo zero por aluno) ============
-   Cada clipe (5 s, 9:16) começa e termina na MESMA pose neutra = anim/poster.webp → emendam sem salto.
-   Duas camadas <video> mudas: a nova toca por baixo até ter o 1º quadro, entra por cima com fade
-   e a antiga continua opaca embaixo (nunca aparece buraco/flash).
-   Política de troca (v2): a troca de estado espera o clipe atual chegar a um ponto neutro (início/fim do
-   clipe ou janelas medidas em NEUT) e acelera o clipe até lá; só a fala é urgente (começa junto com o
-   áudio): se o neutro estiver perto, acelera até ele; senão faz um fade longo e suave (~420 ms). Sem vídeo (economia de dados, ?anim=0,
-   movimento reduzido, erro de rede/decodificação, autoplay bloqueado) → fica a foto parada, como antes.
-   Estados: idle (ouvindo/esperando) · nod (entendeu) · think (esperando a IA) · speak (2 variações em
-   rodízio enquanto a voz toca) · happy (elogio / "repita comigo" certo) · confused (a IA não entendeu).
-   Demonstração: ?debug=anim mostra botões para forçar cada estado. */
+/* ============ 8 · MARIE 3D AO VIVO: biblioteca de estados (marie3d/marie3d.js), custo zero por aluno ============
+   Substitui os clipes de vídeo antigos (anim/*.webm|mp4 e img/sophia-call.webp, da Marie antiga: ficam no repositório, sem uso).
+   Imagens 3D aprovadas da Marie (mesmo enquadramento) com fade cruzado entre poses, boca e piscar alinhados sobre a neutra.
+   Estados de conversa: ouvindo · pensando · falando (boca segue os visemas do app) · feliz/elogio · corrigindo com gentileza ·
+   surpresa · incentivando; sempre viva: respira, pisca, balança de leve, acena ao entender.
+   Demonstração: ?debug=anim (botões por estado) e ?debug=1 (painel Tweakpane, pasta "Marie 3D · estados"). */
 var ANIM=(()=>{
- const V=APP_V, DIR='anim/';
- const CLIPS={idle:{loop:1},think:{loop:1},speak1:{},speak2:{},nod:{rate:1.15},happy:{},confused:{rate:1.1}};
- const ORDER=['idle','speak1','think','nod','speak2','happy','confused']; // ordem de download (o 1º é o que aparece já)
- // janelas (s) em que o rosto está na pose neutra, medidas quadro a quadro (tools/neutral.py)
- const NEUT={"idle":[[0.0,0.83],[4.04,4.33],[4.54,5.0]],"nod":[[0.0,0.67],[3.54,3.71],[3.88,5.0]],"think":[[0.0,1.0],[3.79,5.0]],"speak1":[[0.0,0.33],[1.46,1.58],[4.46,5.0]],"speak2":[[0.0,0.38],[3.96,5.0]],"happy":[[0.0,0.83],[4.04,5.0]],"confused":[[0.0,1.29],[4.0,5.0]]};
- const STATES=['idle','nod','think','speak','happy','confused'];
- const LBL={idle:'ouvindo',nod:'entendeu',think:'pensando',speak:'falando',happy:'feliz',confused:'confusa'};
- const A={ok:false,urls:{},cur:null,clip:null,front:null,back:$('sav0'),pend:null,tok:0,log:[],next:null,nextClip:null,nextT:0,imm:false,lastFade:0,force:null,one:null,oneAt:0,spk:0,lastNod:-99,praise:0,ext:'mp4',bytes:0,errs:[],blocked:false,switches:0};
+ const M=window.Marie3D?Marie3D($('m3dHost'),{base:'marie3d/',v:'2026.12.07-3d',blinkK:()=>(typeof TUNE!=='undefined'&&TUNE.blink)||1}):null;
+ const STATES=M?M.ESTADOS:[], LBL=M?M.ROTULO:{};
+ const A={praise:0,lastNod:-99,turn:0,errs:M?[]:['marie3d.js não carregou']};
  const now=()=>performance.now()/1000;
- const conn=navigator.connection||{};
- const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const disabled=QS.get('anim')==='0'||(conn.saveData===true&&QS.get('anim')!=='1')||(reduce&&QS.get('anim')!=='1');
- const v0=$('sav0'),v1=$('sav1');
- const isCallVis=()=>document.body.classList.contains('call')&&!document.body.classList.contains('ear')&&!document.hidden;
- function pickExt(){ // Safari/iOS: H.264 (VP9 em WebM lá é irregular); resto: WebM VP9 (≈40% menor), senão MP4
-  const ua=navigator.userAgent,apple=/iP(hone|ad|od)|Macintosh/.test(ua)&&!/Chrome|Chromium|Android|Edg\//.test(ua);
-  return !apple&&v0.canPlayType('video/webm; codecs="vp9"')==='probably'?'webm':'mp4'}
- async function load(name){
-  for(const ext of [A.ext,A.ext==='webm'?'mp4':'webm']){
-   try{const r=await fetch(DIR+name+'.'+ext+'?v='+V);if(!r.ok)throw new Error('HTTP '+r.status);
-    const b=await r.blob();A.bytes+=b.size;A.urls[name]=URL.createObjectURL(b);return true}
-   catch(e){A.errs.push(name+'.'+ext+': '+e.message)}}
-  return false}
- function giveUp(why){A.ok=false;A.errs.push(why);[v0,v1].forEach(v=>{v.classList.remove('on');try{v.pause()}catch(_){}});console.info('Marie animada desligada:',why)}
- function show(name,fade){
-  const url=A.urls[name];if(!url)return false;
-  const nv=A.pend||A.back,ov=A.front,c=CLIPS[name],tok=++A.tok;
-  if(ov&&ov.dataset.clip){const fc=ov.dataset.clip,ft=ov.currentTime,fd=ov.duration||5;A.log.push({at:+now().toFixed(2),from:fc,t:+ft.toFixed(2),to:name,fade:fade||220,neutral:ov.ended||neutralAt(fc,ft,fd)});if(A.log.length>60)A.log.shift()}A.pend=nv;A.clip=name;A.switches++;
-  if(nv!==A.front)nv.classList.remove('on'); // reaproveitada: some por baixo da camada da frente (opaca)
-  nv.loop=!!c.loop;
-  if(nv.dataset.clip!==name){nv.src=url;nv.dataset.clip=name}else{try{nv.currentTime=0}catch(_){}}
-  nv.playbackRate=c.rate||1;fade=fade||220;A.lastFade=fade;
-  nv.style.transition='opacity '+fade+'ms cubic-bezier(.42,0,.25,1)';
-  let done=false;
-  const go=()=>{if(done||tok!==A.tok)return;done=true;A.pend=null;
-   nv.style.zIndex=2;if(ov&&ov!==nv)ov.style.zIndex=1;nv.classList.add('on');A.front=nv;A.back=ov&&ov!==nv?ov:(nv===v0?v1:v0);
-   const old=A.back;if(A.one===name)A.oneAt=now(); // a reação conta a partir de quando aparece
-   setTimeout(()=>{if(tok!==A.tok||A.front!==nv)return;old.classList.remove('on');try{old.pause()}catch(_){}},fade+60)};
-  const ready=()=>{if(nv.requestVideoFrameCallback)nv.requestVideoFrameCallback(()=>go());else go()};
-  if(!isCallVis()){try{nv.pause()}catch(_){};if(nv.readyState>=2)go();else nv.addEventListener('loadeddata',()=>go(),{once:true});return true} // tela escondida: só troca, sem tocar (e só mostra com quadro pronto)
-  const p=nv.play();
-  if(p&&p.then)p.then(ready,e=>{if(tok!==A.tok)return;A.pend=null;
-    if(e&&e.name==='NotAllowedError'){A.blocked=true;A.cur=null}else{A.errs.push('play '+name+': '+(e&&e.message))}});
-  else ready();
-  setTimeout(()=>{if(!done&&tok===A.tok&&nv.readyState>=2)go()},700); // segurança: alguns navegadores não chamam o callback de quadro
-  return true}
- function clipFor(st){
-  if(st==='speak'){if(A.clip==='speak1'||A.clip==='speak2')return A.clip;const n=A.urls.speak2?(A.spk++%2?'speak2':'speak1'):'speak1';return n}
-  return A.urls[st]?st:(st==='nod'||st==='happy'||st==='confused'?null:'idle')}
- function want(){
-  if(A.force)return A.force;
-  const spk=S.state==='SPEAKING'&&!S.hmmOnly;
-  if(A.one){const age=now()-A.oneAt;
-   const shown=A.clip===A.one;
-   if(spk&&shown&&(A.one==='nod'?age>.3:age>1.2))A.one=null; // a fala vence o aceno logo; feliz/confusa seguram ~1,2 s e saem no próximo neutro
-   else if(spk&&!shown&&age>.6)A.one=null; // reação que nem chegou a aparecer: a fala tem prioridade
-   else return A.one}
-  if(spk)return 'speak';
-  if(S.state==='THINKING')return 'think';
-  return 'idle'}
- function onEnded(e){const v=e.target;if(v!==A.front)return;const c=v.dataset.clip;
-  if(A.next){commit(220);return} // fim do clipe = pose neutra: hora certa da troca pendente
-  if(c==='speak1'||c==='speak2'){if(A.cur==='speak'){const o=c==='speak1'&&A.urls.speak2?'speak2':'speak1';show(o)}return} // rodízio enquanto a voz toca
-  if(A.force&&A.force===c&&!A.next){show(c);return} // debug: repete o estado forçado
-  if(A.one===c)A.one=null}
- [v0,v1].forEach(v=>{v.addEventListener('ended',onEnded);v.addEventListener('error',()=>{if(v.dataset.clip==='idle')giveUp('erro ao decodificar idle');else if(v.dataset.clip){A.errs.push('erro '+v.dataset.clip);delete A.urls[v.dataset.clip];A.cur=null}})});
- function react(name){if(!A.ok||A.force||!A.urls[name])return;if(A.one===name&&now()-A.oneAt<1)return;A.one=name;A.oneAt=now()}
- function tick(){
-  if(!A.ok)return;
-  const vis=isCallVis();
-  if(!vis){if(A.front&&!A.front.paused)try{A.front.pause()}catch(_){};return}
-  if(A.front&&A.front.paused&&!A.front.ended&&!A.pend&&!A.blocked)A.front.play().catch(()=>{});
-  if(A.blocked)return; // autoplay bloqueado (ex.: modo economia do iOS): fica a foto até o 1º toque
-  if(S.praise&&S.praise>T()&&S.praise!==A.praise){A.praise=S.praise;react('happy')}
-  policy(want());
-  dbgSync()}
- const baseRate=c=>(CLIPS[c]&&CLIPS[c].rate)||1;
- function neutralAt(c,t,d){if(t<.12||d-t<.14)return true;const w=NEUT[c]||[];for(const r of w)if(t>=r[0]&&t<=r[1]-.04)return true;return false}
- function nextNeutral(c,t,d){const w=NEUT[c]||[];for(const r of w)if(r[1]-.04>t&&r[0]>=t)return r[0];return d}
- function commit(fade){const st=A.next,c=A.nextClip;A.next=null;A.nextClip=null;A.cur=st;
-  if(A.front&&A.front.dataset.clip)A.front.playbackRate=baseRate(A.front.dataset.clip);
-  if(c)show(c,fade)}
- function policy(st){
-  const fv=A.front;
-  if(st===A.cur&&!(fv&&!A.pend&&fv.ended&&!fv.loop&&st!=='speak'&&fv.dataset.clip===A.clip&&clipFor(st)===A.clip)){ // nada mudou (ou a mudança foi cancelada)
-   if(A.next){A.next=null;A.nextClip=null;if(fv)fv.playbackRate=baseRate(A.clip)}return}
-  if(st!==A.next){A.next=st;A.nextT=now();A.nextClip=st===A.cur?A.clip:clipFor(st)}
-  const c=A.nextClip;
-  if(!c){A.cur=st;A.next=null;return}
-  if(A.pend)return; // uma troca já está entrando
-  if(!fv||fv.ended||!A.clip||fv.readyState<2){commit(200);return}
-  if(c===A.clip&&st!==A.cur&&!fv.ended){A.cur=st;A.next=null;return} // mesmo clipe (ex.: fala → fala)
-  const t=fv.currentTime,d=fv.duration||5,waited=now()-A.nextT,br=baseRate(A.clip);
-  if(A.imm){commit(380);return} // debug "imediato"
-  if(neutralAt(A.clip,t,d)){commit(st==='speak'?300:220);return} // já está na pose neutra: troca quase invisível
-  const urgent=st==='speak',react=st==='nod'||st==='happy'||st==='confused'||(A.force&&st===A.force);
-  const fromReact=A.clip==='happy'||A.clip==='confused';
-  const rate=urgent||react?2:1.6;
-  const maxWait=urgent?(fromReact?1.2:.4):react?1.1:2.4;
-  const left=(nextNeutral(A.clip,t,d)-t)/(br*rate); // tempo real até o próximo neutro, acelerando
-  if(waited>=maxWait&&(left>.35||waited>=maxWait+.4)||urgent&&waited<.05&&left>maxWait+.15){commit(urgent?420:380);return} // longe demais: fade longo e suave
-  if(Math.abs(fv.playbackRate-br*rate)>.01)fv.playbackRate=br*rate} // acelera até o neutro (ou o fim do clipe)
- // ---- ganchos chamados pela conversa ----
+ const isCallVis=()=>document.body.classList.contains('call')&&!document.hidden;
  const COMPLIMENT=/\b(thank(s| you)|you('| a)re (so |very |really )?(nice|kind|great|amazing|awesome|beautiful|pretty|funny|sweet|smart|cool|the best)|great teacher|good teacher|i love (it|this|that|you|talking)|nice to (meet|talk)|you look (nice|great|beautiful|pretty)|well done)\b/i;
  const CLARIFY=/^(\s*(hmm+|oh|um+)[,.!]*\s*)?(sorry|pardon|excuse me|wait)\b|\bdid you (say|mean)\b|\b(can|could) you (say|repeat) (that|it)( again)?\b|\bi didn'?t (quite )?(catch|get|understand) (that|it|you)\b|\bwhat do you mean\b/i;
  const PRAISE=/^(\s*(oh|wow|yes)[,!]*\s*)?(perfect|great job|excellent|awesome|amazing|wonderful|well done|good job|nice job|exactly|that'?s (it|right|perfect|great|awesome))\b/i;
- const api={STATES,
-  nod(amp){if(!A.ok)return;const t=now();
-   if(S.state==='LISTENING'&&t-A.lastNod>6){A.lastNod=t;react('nod')} // aceno ocasional enquanto o aluno fala (não a cada pausa)
-   else if(S.state==='THINKING'&&amp<1){A.lastNod=t;react('nod')}}, // fala do aluno chegou e foi entendida
-  heard(txt){if(COMPLIMENT.test(txt||''))react('happy')},
-  unclear(){if(S.state==='THINKING'||S.state==='SPEAKING'&&T()-(S.speakStart||0)<1.2)react('confused')},
-  said(text){if(CLARIFY.test(text||''))react('confused');else if(PRAISE.test(text||''))react('happy')},
-  tick,react,
-  force(st){A.force=st&&st!=='auto'?st:null;A.one=null;if(A.force)policy(A.force);dbgSync(true)}, // segue a mesma política (ou "imediato")
-  setImmediate(on){A.imm=!!on;dbgSync(true)},
-  log:()=>A.log.slice(),
-  info:()=>({ok:A.ok,state:A.cur,clip:A.clip,next:A.next,imm:A.imm,fade:A.lastFade,rate:A.front?+A.front.playbackRate.toFixed(2):null,forced:A.force,oneShot:A.one,ext:A.ext,bytes:A.bytes,loaded:Object.keys(A.urls),errs:A.errs.slice(),blocked:A.blocked,switches:A.switches,
-   front:A.front&&{clip:A.front.dataset.clip,t:+A.front.currentTime.toFixed(2),paused:A.front.paused,op:getComputedStyle(A.front).opacity}}),
- };
- // ---- painel de demonstração (?debug=anim) ----
+ const SURPRISE=/^(\s*)(oh wow|wow|really\?|no way|oh,? (really|interesting))\b/i;
+ function conv(){const st=S.state;if(st==='SPEAKING'&&!S.hmmOnly)return 'falando';if(st==='THINKING')return 'pensando';return 'ouvindo'}
  let dbg=null,dbgK='';
- function dbgSync(f){if(!dbg)return;const k=A.cur+'|'+A.clip+'|'+A.force+'|'+A.ok+'|'+A.next;if(!f&&k===dbgK)return;dbgK=k;
-  dbg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===(A.force||'auto')));
-  dbg.querySelector('i').textContent=A.ok?'agora: '+(LBL[A.cur]||A.cur||'—')+' · clipe '+(A.clip||'—')+(A.force?' (forçado)':'')+(A.next?' → '+(LBL[A.next]||A.next)+' no próximo neutro':''):'sem animação: '+(A.errs[A.errs.length-1]||'desligada')}
- if(QS.get('debug')==='anim'){dbg=document.createElement('div');dbg.id='animDbg';
-  dbg.innerHTML='<b>Marie · estados (debug)</b>'+['auto',...STATES].map(s=>`<button type="button" data-s="${s}">${s==='auto'?'auto (chamada)':LBL[s]}</button>`).join('')+'<label><input type="checkbox" id="animImm"> imediato</label><i></i>';
+ function dbgSync(f){if(!dbg||!M)return;const i=M.info(),k=i.estado+'|'+i.forcado;if(!f&&k===dbgK)return;dbgK=k;
+  dbg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===(i.forcado||'auto')));
+  dbg.querySelector('i').textContent='agora: '+(LBL[i.estado]||i.estado)+(i.forcado?' (forçado)':'')}
+ const api={STATES,LBL,
+  nod(amp){if(!M)return;const t=now();M.nod(amp);
+   if(S.state==='LISTENING'&&t-A.lastNod>6){A.lastNod=t}},
+  heard(txt){if(!M)return;if(COMPLIMENT.test(txt||''))M.react('feliz')},
+  unclear(){if(!M)return;M.react('surpresa',1.1)},
+  said(text){if(!M)return;const tx=text||'';
+   if(CLARIFY.test(tx))M.react('surpresa',1.0);
+   else if(PRAISE.test(tx))M.react((A.turn++%2)?'incentivando':'feliz');
+   else if(SURPRISE.test(tx))M.react('surpresa',1.0)},
+  heardResult(hasFix){if(!M)return;if(hasFix)M.react('corrigindo');else if(Math.random()<.35)M.react('incentivando',1.3)},
+  tick(){if(!M)return;if(!isCallVis())return;
+   if(S.praise&&S.praise>T()&&S.praise!==A.praise){A.praise=S.praise;M.react('feliz')}
+   M.setConv(conv());M.setMouth(S.mouth?S.mouth.o:0,S.mouth?S.mouth.r:0);M.tick();dbgSync()},
+  react(n){M&&M.react(n)},
+  force(st){if(!M)return;M.force(st);dbgSync(true)},
+  setImmediate(on){M&&M.setImmediate(on)},
+  log:()=>M?M.log():[],
+  info:()=>M?Object.assign({ok:true},M.info()):{ok:false,errs:A.errs},
+  marie:M};
+ if(QS.get('debug')==='anim'&&M){dbg=document.createElement('div');dbg.id='animDbg';
+  dbg.innerHTML='<b>Marie 3D · estados (debug)</b>'+['auto',...STATES].map(s=>`<button type="button" data-s="${s}">${s==='auto'?'auto (chamada)':LBL[s]}</button>`).join('')+'<label><input type="checkbox" id="animImm"> imediato</label><i></i>';
   dbg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)api.force(b.dataset.s)});
   dbg.querySelector('#animImm').addEventListener('change',e=>api.setImmediate(e.target.checked));
   $('stage').appendChild(dbg);dbgSync(true)}
- // ---- início ----
- if(disabled){A.errs.push(QS.get('anim')==='0'?'?anim=0':conn.saveData?'economia de dados':'movimento reduzido');dbgSync(true);return api}
- A.ext=pickExt();
- (async()=>{ if(!await load('idle'))return giveUp('não baixou idle');A.ok=true;
-   for(const n of ORDER.slice(1))await load(n);dbgSync(true)})();
- const unblock=()=>{if(!A.blocked)return;A.blocked=false;A.cur=null};
- addEventListener('pointerdown',unblock,true);addEventListener('keydown',unblock,true);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A.front&&!A.front.ended)A.front.play().catch(()=>{})});
  return api;
 })();
 
@@ -2560,7 +2464,7 @@ window.sophiaTest={EAR,earScore,earTok,EAR_SET,S,D,VIS,DG,CFG,
  },
  state:()=>S.state,MO,CV,cards:()=>cardsGet(),end:()=>endConversation(false),diffHTML:(a,b)=>diffHTML(a,b),dueAll:()=>{const L=cardsGet();L.forEach(c=>c.next=0);cardsSet(L)},setState:s=>setState(s),pttDown:()=>pttDown(),pttUp:f=>pttUp(null,f),speak:(t,o)=>speak(t,o),anim:()=>ANIM,azSSML:(t,s,v)=>azSSML(t,s,v),azVoice:s=>azVoice(s),R};
 </script>
-<link rel="stylesheet" href="../fontes-aulas.css?v=20261127"><script src="../fontes-aulas.js?v=20261107-2"></script>
+<link rel="stylesheet" href="marie3d/marie3d.css?v=2026.12.07-3d"><link rel="stylesheet" href="../fontes-aulas.css?v=20261127"><script src="../fontes-aulas.js?v=20261107-2"></script>
 <style>#callTop .v4-exit{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #FFC24A;background:#101820;color:#F3EBDD;font:800 14px/1 system-ui,sans-serif}</style>
 <script>
 (function(){
@@ -2576,4 +2480,6 @@ window.sophiaTest={EAR,earScore,earTok,EAR_SET,S,D,VIS,DG,CFG,
  top.prepend(b);
 })();
 </script>
+<script>/* painel de ajuste da Marie (Tweakpane local): só carrega com ?debug=1 */
+if(new URLSearchParams(location.search).get('debug')==='1'){const d=document.createElement('script');d.type='module';d.src='debug-marie.js';document.body.appendChild(d)}</script>
 </body></html>

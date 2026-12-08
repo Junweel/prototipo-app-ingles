@@ -81,7 +81,7 @@ function swapLogos(root){
 function swapFaces(root){
  (root||document).querySelectorAll('img').forEach(img=>{
   const s=img.getAttribute('src')||'';
-  if(/tema\/chars\//.test(s))return;
+  if(/tema\/chars\/|\/marie3d\//.test(s)||img.classList.contains("m3d-l"))return; // Marie 3D da conversa: não trocar
   if(/lili/.test(s))img.src=BASE+'chars/lili.webp';
   else if(/erick/.test(s))img.src=BASE+'chars/erick.webp';
   else if(/sophia|turma\.webp/.test(s))img.src=BASE+'chars/sophia.webp';
