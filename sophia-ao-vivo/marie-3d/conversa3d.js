@@ -1,7 +1,7 @@
 /* Conversa ao vivo com a Marie 3D (SPLA) em etapas: microfone -> voz em texto -> resposta curta -> voz da Marie com boca sincronizada.
    Modo "openai": tudo passa pelo servidor-proxy (chaves só no servidor). Modo "demo": reconhecimento de voz do navegador,
    respostas roteirizadas e falas já gravadas com a voz marin. A troca é uma configuração (config.js ou ?modo=). */
-import { criarMarie, QUEIXO } from './avatar-video.js?v=sp2';
+import { criarMarie, QUEIXO } from './avatar-video.js?v=lab1';
 import { alinhar, carregarDicionario, envelope } from './labios.js';
 import { responder, CORRECOES } from './roteiro.js';
 
@@ -24,7 +24,7 @@ async function decidirModo() {
   if (CFG.modo === 'demo' || !CFG.api) return 'demo';
   try {
     const r = await fetch(CFG.api.replace(/\/$/, '') + '/health', { cache: 'no-store', signal: AbortSignal.timeout(4000) });
-    const j = await r.json(); if (j.ok && j.modo === 'openai') { window.__conv.servidor = j; return 'openai'; }
+    const j = await r.json(); if (j.ok && j.modo === 'openai') { window.__conv.servidor = j; return 'openai'; } if (j.ok) return 'openai-indisponivel';
   } catch (e) { log('servidor indisponível', e.message); }
   return CFG.modo === 'openai' ? 'openai-indisponivel' : 'demo';
 }
@@ -165,16 +165,13 @@ async function turno(textoDigitado) {
   if (fase !== 'pronto') return;
   const t = { modo, inicio: agora() }; turnos.push(t);
   elDica.hidden = true;
-  let texto = textoDigitado || null;
+  let texto = textoDigitado || null, audioTurno = null;
   if (!texto) {
     fase = 'ouvindo'; marie.setEstado('ouvindo'); mostrarAluno('', false); mic.className = 'bt mic ouvindo'; dicaMic.textContent = 'Ouvindo... toque para enviar';
     if (modo === 'openai') {
       const blob = await gravar(t);
       fase = 'pensando'; marie.setEstado('pensativo'); mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está pensando...';
-      if (blob) {
-        const a = agora(); const r = await api('/api/stt', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
-        const j = await r.json(); t.stt = Math.round(agora() - a); t.sttServidor = j.ms; texto = j.texto || ''; if (!r.ok) t.erro = j.erro;
-      }
+      audioTurno = blob; texto = '';
     } else {
       texto = await ouvirNavegador(t);
       if (texto === null && !(window.SpeechRecognition || window.webkitSpeechRecognition)) { $('digitar').hidden = false; dicaMic.textContent = 'Este navegador não reconhece voz: escreva em inglês.'; }
@@ -182,15 +179,19 @@ async function turno(textoDigitado) {
     }
   } else { t.fimFala = agora(); t.stt = 0; }
   fase = 'pensando'; marie.setEstado('pensativo'); mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está pensando...';
-  mostrarAluno(texto || '(não ouvi nada)', false); t.aluno = texto;
+  if (audioTurno) mostrarAluno('...', true); else mostrarAluno(texto || '(não ouvi nada)', false); t.aluno = texto;
   let resp;
   try {
-    if (modo === 'openai' && texto) {
-      const a = agora();
-      const r = await api('/api/reply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, historico, nivel: selNivel.value }) });
-      const j = await r.json(); t.resposta = Math.round(agora() - a); t.respostaServidor = j.ms;
+    if (modo === 'openai') {
+      const a = agora(); let r;
+      if (audioTurno) {   // um só pedido: transcrição + resposta (menos uma ida e volta pela rede)
+        const b64 = await new Promise((ok, erro) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1] || ''); fr.onerror = erro; fr.readAsDataURL(audioTurno); });
+        r = await api('/api/turno', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audio: b64, tipo: audioTurno.type, historico, nivel: selNivel.value }) });
+      } else r = await api('/api/reply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: texto || '', historico, nivel: selNivel.value }) });
+      const j = await r.json(); t.resposta = Math.round(agora() - a); t.respostaServidor = j.ms; t.stt = j.msStt ?? 0; t.sttServidor = j.msStt;
       if (!r.ok || !j.reply) throw new Error(j.erro || 'sem resposta');
-      historico.push({ role: 'user', content: texto }, { role: 'assistant', content: j.reply }); historico = historico.slice(-8);
+      if (audioTurno) { texto = j.texto || ''; mostrarAluno(texto || '(não ouvi nada)', false); t.aluno = texto; }
+      historico.push({ role: 'user', content: texto || '[silence]' }, { role: 'assistant', content: j.reply }); historico = historico.slice(-20);
       // divide na 1ª frase: as duas partes são sintetizadas em paralelo e a Marie começa assim que a 1ª fica pronta
       const fr = j.reply.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [j.reply];
       const partes = fr.length > 1 && fr[0].length > 12 ? [fr[0].trim(), fr.slice(1).join('').trim()] : [j.reply];
@@ -211,13 +212,13 @@ async function turno(textoDigitado) {
     log('falha', e.message); t.erro = e.message;
     const f = await falaGravada('nao_entendi'); resp = { buf: f.buf, tl: f.js.visemas, palavras: f.js.palavras, humor: 'pensativo', texto: f.js.texto };
   }
-  if (resp.correcao && resp.correcao.right) { elDica.innerHTML = `Dica: <s>${esc(resp.correcao.wrong || '')}</s> → <b>${esc(resp.correcao.right)}</b>`; elDica.hidden = false; }
+  if (resp.correcao && resp.correcao.right) { elDica.innerHTML = `<s>${esc(resp.correcao.wrong || '')}</s> → <b>${esc(resp.correcao.right)}</b>${resp.correcao.dica ? `<span class="porque">${esc(resp.correcao.dica)}</span>` : ''}`; elDica.hidden = false; }
   fase = 'falando'; mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
   t.ateFalar = Math.round(agora() - t.fimFala); t.marie = resp.texto; t.humor = resp.humor;
   window.__conv.inicioAudio = agora();
   const todas = resp.partes ? resp.partes.join(' ').split(/\s+/) : (resp.palavras.length ? resp.palavras.map(p => p.w) : resp.texto.split(/\s+/));
   novaFala(todas);
-  const humorFala = resp.correcao && resp.correcao.right && resp.humor !== 'feliz' ? 'corrigindo' : resp.humor;
+  const humorFala = resp.correcao && resp.correcao.right ? 'corrigindo' : (resp.humor || 'neutro');
   await tocar(resp.buf, { ...resp, humor: humorFala, legenda: false });
   let dur = resp.buf.duration;
   if (resp.resto) { try { const r2 = await resp.resto; window.__conv.inicioAudio2 = agora(); await tocar(r2.buf, { tl: r2.tl, palavras: r2.palavras, humor: humorFala, texto: r2.texto, desloc: resp.palavras.length, legenda: false }); dur += r2.buf.duration; } catch (e) { log('2ª parte falhou', e.message); } }
@@ -254,7 +255,8 @@ mic.onclick = () => { if (fase === 'ouvindo' && pararGravacao) pararGravacao(); 
   const [m] = await Promise.all([decidirModo(), marie.pronto, carregarDicionario()]);
   modo = m === 'openai' ? 'openai' : 'demo';
   elModo.dataset.m = modo;
-  elModo.textContent = modo === 'openai' ? 'IA ao vivo' : (m === 'openai-indisponivel' ? 'Servidor da IA fora do ar: demonstração' : 'Demonstração: respostas prontas');
+  elModo.textContent = modo === 'openai' ? 'IA ao vivo' : (m === 'openai-indisponivel' ? 'IA ainda desligada: modo demonstração' : 'Modo demonstração');
+  if (modo !== 'openai') $('avisoDemo').hidden = false;
   $('comecar').disabled = false; $('comecar').textContent = 'Começar conversa';
   dicaMic.textContent = 'Toque em Começar';
   window.__conv.pronto = true;

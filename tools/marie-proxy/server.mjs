@@ -4,6 +4,7 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { SCHEMA, STT_PROMPT, limparSTT, mensagens, normalizar } from './marie-prompt.mjs';
 
 const PORT = +process.env.PORT || 8790;
 const KEY = process.env.OPENAI_API_KEY;               // nunca é impressa nem devolvida
@@ -18,15 +19,6 @@ const TTS_PROV = process.env.MARIE_TTS_PROV || 'openai'; // openai | kokoro (KOK
 const KOKORO_URL = process.env.KOKORO_URL || 'http://localhost:8880/v1/audio/speech';
 const INSTR = 'Confident, elegant corporate coach. Calm, clear, slightly slower pace for a Brazilian professional learner. American accent.';
 const LOG = process.env.MARIE_LOG || '/workspace/marie/etapa10-conversa/tmp/proxy-uso.log';
-
-const SISTEMA = `You are Marie, the friendly English tutor of SPLA (São Paulo Languages Academy), talking live by voice with a Brazilian adult professional.
-Rules:
-- Reply in English, 1 or 2 short sentences (max 30 words). End with a short question to keep the conversation going, unless saying goodbye.
-- Adapt to the learner's level ({LEVEL}): A1/A2 use very simple words, short sentences and a calm, unhurried pace (one idea per sentence, natural pauses); B1/B2 natural everyday English.
-- If the learner makes a clear grammar or vocabulary mistake, gently give the correct form first ("Small tip: we say ..."), then continue. Correct at most one thing per turn.
-- If the learner speaks Portuguese, encourage them kindly to try in English.
-- Never mention being an AI model, prices, or promises. No emojis.
-Return JSON only: {"reply": "...", "mood": "neutro|feliz|incentivando|corrigindo|surpreso|pensativo", "correction": null or {"wrong": "...", "right": "..."}}`;
 
 const uso = { hora: [], dia: [] };
 function permitir() {
@@ -61,6 +53,25 @@ async function openai(path, init) {
   return r;
 }
 
+async function transcrever(audio, tipo) {
+  const ext = tipo.includes('mp4') ? 'mp4' : tipo.includes('ogg') ? 'ogg' : tipo.includes('wav') ? 'wav' : tipo.includes('mpeg') ? 'mp3' : 'webm';
+  if (audio.length < 2500) return '';
+  const fd = new FormData();
+  fd.append('file', new Blob([audio], { type: tipo }), 'fala.' + ext);
+  fd.append('model', STT_MODEL); fd.append('language', 'en'); fd.append('prompt', STT_PROMPT);
+  const r = await openai('/audio/transcriptions', { method: 'POST', body: fd });
+  return limparSTT((await r.json()).text);
+}
+async function responder(texto, historico, nivel) {
+  const t = performance.now();
+  const r = await openai('/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    model: LLM_MODEL, max_completion_tokens: 500, ...(/^gpt-(5|6)/.test(LLM_MODEL) ? { reasoning_effort: process.env.MARIE_LLM_EFFORT || 'none' } : {}),
+    response_format: SCHEMA, messages: mensagens(texto, historico, nivel) }) });
+  const j = await r.json(); let o = {};
+  try { o = JSON.parse(j.choices[0].message.content); } catch { o = { reply: j.choices?.[0]?.message?.content || '' }; }
+  return { ...normalizar(o), ms: Math.round(performance.now() - t), tok: j.usage?.total_tokens };
+}
+
 const srv = http.createServer(async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
@@ -74,31 +85,25 @@ const srv = http.createServer(async (req, res) => {
   try {
     if (url.pathname === '/api/stt') {
       if (!permitir()) return json(res, 429, { erro: 'limite de uso atingido' });
-      const audio = await corpo(req, 2_000_000);
-      const tipo = (req.headers['content-type'] || 'audio/webm').split(';')[0];
-      const ext = tipo.includes('mp4') ? 'mp4' : tipo.includes('ogg') ? 'ogg' : tipo.includes('wav') ? 'wav' : 'webm';
-      const fd = new FormData();
-      fd.append('file', new Blob([audio], { type: tipo }), 'fala.' + ext);
-      fd.append('model', STT_MODEL); fd.append('language', 'en');
-      fd.append('prompt', 'A Brazilian adult practicing spoken English with a tutor. Transcribe exactly what was said, keeping grammar mistakes.');
-      const r = await openai('/audio/transcriptions', { method: 'POST', body: fd });
-      const j = await r.json(); const ms = Math.round(performance.now() - t0);
+      const audio = await corpo(req, 3_000_000);
+      const texto = await transcrever(audio, (req.headers['content-type'] || 'audio/webm').split(';')[0]); const ms = Math.round(performance.now() - t0);
       registrar({ etapa: 'stt', ms, bytes: audio.length });
-      res.setHeader('X-Tempo-Ms', ms); return json(res, 200, { texto: (j.text || '').trim(), ms });
+      res.setHeader('X-Tempo-Ms', ms); return json(res, 200, { texto, ms });
+    }
+    if (url.pathname === '/api/turno') {   // voz do aluno -> texto -> resposta, numa ida só (menos espera no celular)
+      if (!permitir()) return json(res, 429, { erro: 'limite de uso atingido' });
+      const b = JSON.parse((await corpo(req, 4_500_000)).toString() || '{}');
+      const audio = Buffer.from(String(b.audio || ''), 'base64');
+      const texto = await transcrever(audio, String(b.tipo || 'audio/webm').split(';')[0]); const msStt = Math.round(performance.now() - t0);
+      const r = await responder(texto || '[silence]', b.historico, b.nivel); const ms = Math.round(performance.now() - t0);
+      registrar({ etapa: 'turno', ms, msStt, msLlm: r.ms, bytes: audio.length });
+      res.setHeader('X-Tempo-Ms', ms); return json(res, 200, { texto, ...r, msStt, ms });
     }
     if (url.pathname === '/api/reply') {
-      const b = JSON.parse((await corpo(req, 20_000)).toString() || '{}');
-      const hist = (Array.isArray(b.historico) ? b.historico : []).slice(-8).map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 400) }));
-      const nivel = /^(A1|A2|B1|B2|C1)$/.test(b.nivel) ? b.nivel : 'A2';
-      const r = await openai('/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        model: LLM_MODEL, max_completion_tokens: 400, ...(/^gpt-6/.test(LLM_MODEL) ? { reasoning_effort: process.env.MARIE_LLM_EFFORT || 'none' } : {}), response_format: { type: 'json_object' },
-        messages: [{ role: 'system', content: SISTEMA.replace('{LEVEL}', nivel) }, ...hist, { role: 'user', content: String(b.texto || '').slice(0, 400) || '(silence)' }] }) });
-      const j = await r.json(); let o = {};
-      try { o = JSON.parse(j.choices[0].message.content); } catch { o = { reply: j.choices?.[0]?.message?.content || '' }; }
-      const ms = Math.round(performance.now() - t0);
-      registrar({ etapa: 'reply', ms, tok: j.usage });
-      res.setHeader('X-Tempo-Ms', ms);
-      return json(res, 200, { reply: String(o.reply || '').slice(0, 300), mood: o.mood || 'neutro', correction: o.correction || null, ms });
+      const b = JSON.parse((await corpo(req, 40_000)).toString() || '{}');
+      const r = await responder(b.texto, b.historico, b.nivel); const ms = Math.round(performance.now() - t0);
+      registrar({ etapa: 'reply', ms });
+      res.setHeader('X-Tempo-Ms', ms); return json(res, 200, { ...r, ms });
     }
     if (url.pathname === '/api/tts') {
       const b = JSON.parse((await corpo(req, 5_000)).toString() || '{}');

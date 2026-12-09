@@ -25,3 +25,10 @@ Turno em etapas (não é tempo real): microfone -> voz em texto -> resposta curt
 - Proxy (chaves só no servidor): `tools/marie-proxy/`.
 
 Modo IA ao vivo: precisa do proxy no ar. Modo demonstração: funciona sem servidor (reconhecimento de voz do Chrome no Android, ou digitando).
+
+## Etapa 13 (08/12/2026): boca sincronizada e IA de verdade
+- **Boca:** `labios-overlay.js` desenha, por cima do vídeo parado (boca fechada), a forma da boca de cada som (14 formas tiradas dos próprios vídeos), seguindo o rosto quadro a quadro (`video/labios-track.json`, `video/labios-atlas.webp`). O tempo vem do áudio que está tocando, então respeita a velocidade escolhida. `?labios=0` volta ao modo antigo.
+- **Falas da demonstração:** tempos por palavra medidos no próprio áudio (`falas/*.visemas.json`).
+- **Respostas ao vivo:** `labios.js` alinha as frases da resposta às pausas do áudio no próprio aparelho (sem custo por aluno).
+- **Conversa:** usa `/api/turno` (um só pedido) e mostra o cartão de correção com a dica em português. Sem servidor ativo, entra o **modo demonstração**, avisado na tela.
+- `config.js` aponta para a função `marie-proxy` do Supabase.

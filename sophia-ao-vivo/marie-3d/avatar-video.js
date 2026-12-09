@@ -4,11 +4,12 @@
    Estados: idle_a / idle_b (ouvindo, com acenos), pensar, fala1 / fala2 (falando), feliz (elogio), corrigindo (correção gentil).
    Boca: a velocidade do clipe de fala segue a energia do áudio (e a velocidade escolhida pelo aluno); nas pausas
    ele vai até um quadro de boca fechada (medido quadro a quadro, ver video/meta.json) e para ali. Mesma API do motor anterior. */
+import { criarLabios, visemaEm } from './labios-overlay.js?v=lab1';
 const U = new URL('./video/', import.meta.url).href;
 const NOMES = ['idle_a', 'idle_b', 'pensar', 'fala1', 'fala2', 'feliz', 'corrigindo'];
 const ESTADOS = { neutro: 'Neutra', ouvindo: 'Ouvindo', pensativo: 'Pensando', falando: 'Falando', feliz: 'Feliz', incentivando: 'Incentivando', corrigindo: 'Corrigindo com gentileza', surpreso: 'Surpresa', piscando: 'Piscando' };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const VV = '?v=sp2';
+const VV = '?v=lab1';
 export const QUEIXO = .47;          // altura do queixo no quadro (fração da altura do vídeo)
 
 export function criarMarie(host, { onEstado } = {}) {
@@ -23,7 +24,13 @@ export function criarMarie(host, { onEstado } = {}) {
     v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.disableRemotePlayback = true; v.style.opacity = 0;
     v.src = U + k + '.mp4' + VV; v.addEventListener('loadeddata', ok, { once: true }); v.addEventListener('error', ok, { once: true });
     host.appendChild(v); vids[k] = v; v.load();
-  }))) : null).then(() => { if (suporta) { mostrar('idle_a', 0, true); } });
+  }))) : null).then(async () => {
+    if (!suporta) return;
+    mostrar('idle_a', 0, true);
+    if (new URLSearchParams(location.search).get('labios') !== '0') labios = await criarLabios(host, U, VV);
+    if (labios) { labios.clipes.forEach(c => labios.acompanhar(vids[c])); host.dataset.labios = '1'; }
+  });
+  let labios = null;
 
   function dur(n) { return meta[n] ? meta[n].dur : 4; }
   /* quadros "neutros" (iguais à foto de partida) de cada clipe: trocar só neles evita cabeça dupla e saltos */
@@ -84,6 +91,10 @@ export function criarMarie(host, { onEstado } = {}) {
   /* fala */
   let envSuave = 0, silencioMs = 0, parado = false, alvo = null, ultimo = performance.now(), vez = 0;
   function clipeFala(humor) {
+    if (labios) {   // sincronia labial: fala sobre o vídeo de repouso (boca fechada embaixo); humor feliz usa o clipe com acenos
+      if (atual === 'idle_a' || atual === 'idle_b') return atual;
+      return humor === 'feliz' || humor === 'incentivando' ? 'idle_b' : 'idle_a';
+    }
     if (humor === 'feliz' || humor === 'incentivando') return 'feliz';
     if (humor === 'corrigindo') return 'corrigindo';
     return (vez++ % 2) ? 'fala2' : 'fala1';
@@ -92,16 +103,16 @@ export function criarMarie(host, { onEstado } = {}) {
   let preparado = null;
   function preparar(humor) {
     if (!suporta) return Promise.resolve();
-    if (atual && /^(fala|feliz|corrig)/.test(atual) && fala) return Promise.resolve();
+    if (atual && fala && (labios ? /^idle/.test(atual) : /^(fala|feliz|corrig)/.test(atual))) return Promise.resolve();
     preparado = clipeFala(humor); saindo = false;
     return irPara(preparado, { limite: .8, taxa: 3.5 });
   }
-  function falar({ env, relogio, humor, palavras = [], onPalavra, vel = 1 }) {
+  function falar({ env, tl, relogio, humor, palavras = [], onPalavra, vel = 1 }) {
     estado = 'falando'; saindo = false; onEstado && onEstado('falando', ESTADOS.falando);
-    const ja = fala; fala = { env, relogio, palavras, onPalavra, vel, feitos: ja ? ja.feitos : new Set() };
+    const ja = fala; fala = { env, tl, relogio, palavras, onPalavra, vel, feitos: ja ? ja.feitos : new Set() };
     fimFala = 0; silencioMs = 0; alvo = null;
     if (!suporta) return;
-    const quer = (ja || preparado) && atual && /^(fala|feliz|corrig)/.test(atual) ? atual : clipeFala(humor);
+    const quer = (ja || preparado) && atual && (labios ? /^idle/.test(atual) : /^(fala|feliz|corrig)/.test(atual)) ? atual : clipeFala(humor);
     preparado = null;
     if (atual !== quer) { irPara(quer, { limite: .35, taxa: 3 }); parado = false; }
     else if (parado || vids[quer].paused) { vids[quer].play().catch(() => {}); parado = false; }
@@ -118,6 +129,7 @@ export function criarMarie(host, { onEstado } = {}) {
   function passo(agora) {
     const dt = Math.min(100, agora - ultimo); ultimo = agora;
     if (!suporta || !atual) return;
+    if (labios && (!fala || pendente)) labios.desenhar(null, null, null);
     if (pendente) { checarPendente(); return; }
     const v = vids[atual];
     // repouso: troca agendada no ponto de laço (corte seco)
@@ -130,8 +142,9 @@ export function criarMarie(host, { onEstado } = {}) {
       return;
     }
     const t = fala.relogio();
-    if (t == null) { fala = null; fimFala = agora; saindo = /^(fala|feliz|corrig)/.test(atual); alvo = null; if (!saindo) { estado = 'neutro'; repouso(); } return; }
+    if (t == null) { fala = null; fimFala = agora; saindo = /^(fala|feliz|corrig)/.test(atual); alvo = null; if (labios) labios.desenhar(null, null, null); if (!saindo) { estado = 'neutro'; onEstado && onEstado('neutro', ESTADOS.neutro); repouso(); } return; }
     fala.palavras.forEach((p, i) => { if (t >= p.a && !fala.feitos.has(i)) { fala.feitos.add(i); fala.onPalavra && fala.onPalavra(i); } });
+    if (labios && /^idle/.test(atual)) { if (v.paused) v.play().catch(() => {}); v.playbackRate = 1; labios.desenhar(v, atual, visemaEm(fala.tl, t)); return; }
     if (!/^(fala|feliz|corrig)/.test(atual)) return;
     const e = fala.env; const k = Math.min(e.length - 1, Math.max(0, Math.round(t * 100)));
     const nivel = clamp(((e[k] + (e[k + 1] || 0) + (e[k + 2] || 0)) / 3) / (fala.p95 || (fala.p95 = pico(e))));
@@ -144,7 +157,7 @@ export function criarMarie(host, { onEstado } = {}) {
   (function loop(now) { passo(now); requestAnimationFrame(loop); })(performance.now());
 
   return {
-    pronto, setEstado, preparar, falar, pararFala, gesto() {}, piscar() {}, acenoEscuta() {}, ouvir() {},
+    pronto, setEstado, preparar, falar, pararFala, get labios() { return !!labios; }, gesto() {}, piscar() {}, acenoEscuta() {}, ouvir() {},
     get estado() { return estado; }, get falando() { return !!fala; }, get clipe() { return atual; }, vids, ESTADOS, suporta,
   };
 }
