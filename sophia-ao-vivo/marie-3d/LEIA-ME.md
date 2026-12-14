@@ -32,3 +32,14 @@ Modo IA ao vivo: precisa do proxy no ar. Modo demonstração: funciona sem servi
 - **Respostas ao vivo:** `labios.js` alinha as frases da resposta às pausas do áudio no próprio aparelho (sem custo por aluno).
 - **Conversa:** usa `/api/turno` (um só pedido) e mostra o cartão de correção com a dica em português. Sem servidor ativo, entra o **modo demonstração**, avisado na tela.
 - `config.js` aponta para a função `marie-proxy` do Supabase.
+
+## Etapa 14 (13/12/2026): Marie LeapTalk piscando (3 falas pré-geradas)
+- `video/lt1.mp4`, `lt2.mp4`, `lt3.mp4` (720x1260, H.264 + AAC, ~400 KB cada, +faststart): o rosto inteiro da Marie é regenerado quadro a quadro pelo modelo LeapTalk (Apache 2.0), a partir do quadro inicial do `idle_a` aprovado, com piscar natural. Nada de colagem de boca nem de sprites. Gerado uma vez, fora do aparelho, sem GPU alugada: custo zero por aluno.
+- Montagem: o clipe de 512x512 do LeapTalk é ampliado para 720x720 e colocado sobre o quadro 0 do `idle_a` (mesma câmera, y = 56) com bordas suavizadas em cima e embaixo; o resultado tem o mesmo enquadramento dos outros clipes, então a troca com o repouso é um corte limpo (e a volta, uma dissolução curta).
+- `falas/leaptalk.json`: texto e tempo de cada palavra (legenda com destaque). As 3 falas (voz Emma, diferente da voz marin das demais):
+  1. "Hi! I'm Marie. How was your day at work?" (saudação)
+  2. "Great job! Let's practice ordering a coffee." (1ª resposta do modo demonstração)
+  3. "Would you like some food before the meeting?" (2ª resposta)
+- Só essas 3 falas existem com LeapTalk. Depois delas, e para qualquer outra resposta, a Marie volta ao esquema de antes (clipe de repouso + formas de boca sobre o vídeo + voz marin). Se o vídeo ou o som falhar, a fala gravada de sempre entra no lugar. `?leaptalk=0` desliga.
+- O áudio vem do próprio vídeo, tocado no toque em "Começar conversa" (celular Android com Chrome libera o som por esse toque). A velocidade escolhida (0,75x a 1,2x) vale também para o vídeo.
+- Ao vivo de verdade (qualquer frase) com LeapTalk precisa de GPU dedicada: não está ligado e não tem custo definido. Não ligar sem proposta de custo e OK do Joël.
