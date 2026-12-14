@@ -1,7 +1,7 @@
 /* Conversa ao vivo com a Marie 3D (SPLA) em etapas: microfone -> voz em texto -> resposta curta -> voz da Marie com boca sincronizada.
    Modo "openai": tudo passa pelo servidor-proxy (chaves só no servidor). Modo "demo": reconhecimento de voz do navegador,
    respostas roteirizadas e falas já gravadas com a voz marin. A troca é uma configuração (config.js ou ?modo=). */
-import { criarMarie, QUEIXO } from './avatar-video.js?v=lab1';
+import { criarMarie, QUEIXO } from './avatar-video.js?v=lt1';
 import { alinhar, carregarDicionario, envelope } from './labios.js';
 import { responder, CORRECOES } from './roteiro.js';
 
@@ -114,6 +114,25 @@ async function falaGravada(id) {
   return cacheFala[id];
 }
 
+/* ---------- LeapTalk: 3 falas pré-geradas da Marie com o rosto inteiro regenerado (boca e piscar reais, voz Emma) ----------
+   Entram no lugar da fala gravada na saudação e nas 2 primeiras respostas do modo demonstração. Depois voltam as falas de sempre.
+   Só tocam com o toque do aluno (áudio liberado). Se o vídeo ou o som falhar, cai na fala gravada. ?leaptalk=0 desliga. */
+let LT = null, ltProx = 2;
+const ltLigado = Q.get('leaptalk') !== '0';
+const ltDados = ltLigado ? fetch('falas/leaptalk.json?v=lt1').then(r => r.json()).then(j => { LT = j; return j; }).catch(() => null) : Promise.resolve(null);
+const ltPode = n => !!(LT && LT['lt' + n] && marie.temLT && marie.temLT(n));
+async function falarLT(n, { legenda = true } = {}) {
+  const d = LT['lt' + n], palavras = d.palavras;
+  const msg = novaFala(palavras.map(p => p.w)), spans = msg.querySelectorAll('.w'); let ult = -1;
+  const r = await marie.leaptalk(n, { vel, onTempo: t => {
+    let i = -1; for (let k = 0; k < palavras.length; k++) if (t >= palavras[k].a) i = k;
+    if (i === ult) return; ult = i;
+    for (let k = 0; k < spans.length; k++) { spans[k].classList.toggle('on', k === i && t < 1e8); if (k < i || t >= 1e8) spans[k].classList.add('dito'); }
+  } });
+  if (!r) msg.remove();
+  return r;
+}
+
 /* ---------- ouvir: microfone com detecção de fim de fala (modo openai) ---------- */
 let stream = null;
 async function gravar(t) {
@@ -204,9 +223,14 @@ async function turno(textoDigitado) {
       resp = { buf: p0.buf, tl: p0.tl, palavras: p0.palavras, humor: j.mood, texto: j.reply, correcao: j.correction, resto: pedidos[1] || null, partes };
     } else {
       await new Promise(r => setTimeout(r, 1300)); /* demo: pausa curta para mostrar o estado "pensando" */
-      const a = agora(); const id = responder(texto || ''); const f = await falaGravada(id);
+      const a = agora(); const id = responder(texto || '');
+      await ltDados;
+      if (ltProx <= 3 && ltPode(ltProx) && !/^(tchau|nao_entendi|corr_)/.test(id)) { resp = { lt: ltProx, idGravada: id, texto: LT['lt' + ltProx].texto, humor: 'feliz', palavras: [], buf: null }; t.resposta = Math.round(agora() - a); t.fala = 'lt' + ltProx; }
+      else {
+      const f = await falaGravada(id);
       t.resposta = Math.round(agora() - a); t.fala = id;
       resp = { buf: f.buf, tl: f.js.visemas, palavras: f.js.palavras, humor: f.js.humor, texto: f.js.texto, correcao: CORRECOES[id] || null };
+      }
     }
   } catch (e) {
     log('falha', e.message); t.erro = e.message;
@@ -216,6 +240,11 @@ async function turno(textoDigitado) {
   fase = 'falando'; mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
   t.ateFalar = Math.round(agora() - t.fimFala); t.marie = resp.texto; t.humor = resp.humor;
   window.__conv.inicioAudio = agora();
+  if (resp.lt) {
+    const r = await falarLT(resp.lt); t.leaptalk = r; if (r) ltProx = resp.lt + 1;
+    if (!r) { const f = await falaGravada(resp.idGravada); resp = { buf: f.buf, tl: f.js.visemas, palavras: f.js.palavras, humor: f.js.humor, texto: f.js.texto, correcao: CORRECOES[resp.idGravada] || null }; }
+  }
+  if (!resp.lt) {
   const todas = resp.partes ? resp.partes.join(' ').split(/\s+/) : (resp.palavras.length ? resp.palavras.map(p => p.w) : resp.texto.split(/\s+/));
   novaFala(todas);
   const humorFala = resp.correcao && resp.correcao.right ? 'corrigindo' : (resp.humor || 'neutro');
@@ -223,6 +252,7 @@ async function turno(textoDigitado) {
   let dur = resp.buf.duration;
   if (resp.resto) { try { const r2 = await resp.resto; window.__conv.inicioAudio2 = agora(); await tocar(r2.buf, { tl: r2.tl, palavras: r2.palavras, humor: humorFala, texto: r2.texto, desloc: resp.palavras.length, legenda: false }); dur += r2.buf.duration; } catch (e) { log('2ª parte falhou', e.message); } }
   t.duracaoResposta = Math.round(dur * 1000 / vel);
+  }
   marie.setEstado(resp.humor === 'feliz' || resp.humor === 'incentivando' ? resp.humor : 'neutro', true);
   setTimeout(() => marie.setEstado('neutro', true), 1200);
   log('turno', JSON.stringify(t)); mostrarLatencia();
@@ -266,9 +296,17 @@ $('comecar').onclick = async () => {
   if (modo === 'openai') { try { window.__conv.pedidoMic = agora(); stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); window.__conv.micAberto = agora(); } catch (e) { dicaMic.textContent = 'Sem permissão do microfone: use o botão Aa para escrever.'; } }
   fase = 'falando'; mic.disabled = false; mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
   const t = { modo, inicio: agora(), fimFala: agora(), fala: 'ola' }; turnos.push(t);
-  const f = await falaGravada('ola'); historico.push({ role: 'assistant', content: f.js.texto });
-  t.ateFalar = Math.round(agora() - t.fimFala); window.__conv.inicioOla = agora();
-  await tocar(f.buf, { tl: f.js.visemas, palavras: f.js.palavras, humor: 'feliz', texto: f.js.texto });
+  await ltDados;
+  let ltOk = false;
+  if (ltPode(1)) {   // saudação com a Marie LeapTalk (piscando); se falhar, cai na fala gravada
+    historico.push({ role: 'assistant', content: LT.lt1.texto }); t.ateFalar = Math.round(agora() - t.fimFala); window.__conv.inicioOla = agora();
+    const r = await falarLT(1); t.leaptalk = r; if (r) { ltOk = true; ltProx = 2; t.fala = 'lt1'; } else historico.pop();
+  }
+  if (!ltOk) {
+    const f = await falaGravada('ola'); historico.push({ role: 'assistant', content: f.js.texto });
+    t.ateFalar = Math.round(agora() - t.fimFala); window.__conv.inicioOla = agora();
+    await tocar(f.buf, { tl: f.js.visemas, palavras: f.js.palavras, humor: 'feliz', texto: f.js.texto });
+  }
   marie.setEstado('neutro', true);
   fase = 'pronto'; mic.className = 'bt mic'; dicaMic.textContent = 'Toque no microfone para falar';
   if ($('continua').checked) setTimeout(() => turno(), 600);

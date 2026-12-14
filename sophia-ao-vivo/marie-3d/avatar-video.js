@@ -6,6 +6,7 @@
    ele vai até um quadro de boca fechada (medido quadro a quadro, ver video/meta.json) e para ali. Mesma API do motor anterior. */
 import { criarLabios, visemaEm } from './labios-overlay.js?v=lab1';
 const U = new URL('./video/', import.meta.url).href;
+const LT_N = [1, 2, 3];   // clipes LeapTalk pré-gerados: lt1, lt2, lt3 (rosto inteiro regenerado, com piscar)
 const NOMES = ['idle_a', 'idle_b', 'pensar', 'fala1', 'fala2', 'feliz', 'corrigindo'];
 const ESTADOS = { neutro: 'Neutra', ouvindo: 'Ouvindo', pensativo: 'Pensando', falando: 'Falando', feliz: 'Feliz', incentivando: 'Incentivando', corrigindo: 'Corrigindo com gentileza', surpreso: 'Surpresa', piscando: 'Piscando' };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -16,6 +17,7 @@ export function criarMarie(host, { onEstado } = {}) {
   host.classList.add('av-host');
   const vids = {}; let meta = {};
   const suporta = !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') || !!document.createElement('video').canPlayType('video/mp4');
+  let ltAtivo = false;
   let pronto, atual = null, estado = 'neutro', fala = null, fimFala = 0, saindo = false, trocaIdle = null, voltas = 0, ultT = 0;
   const poster = document.createElement('img'); poster.className = 'av-poster'; poster.alt = ''; poster.src = U + 'poster.webp' + VV; host.appendChild(poster);
 
@@ -27,10 +29,47 @@ export function criarMarie(host, { onEstado } = {}) {
   }))) : null).then(async () => {
     if (!suporta) return;
     mostrar('idle_a', 0, true);
+    carregarLT();
     if (new URLSearchParams(location.search).get('labios') !== '0') labios = await criarLabios(host, U, VV);
     if (labios) { labios.clipes.forEach(c => labios.acompanhar(vids[c])); host.dataset.labios = '1'; }
   });
   let labios = null;
+
+  /* LeapTalk (rosto inteiro regenerado pelo modelo a cada quadro, com piscar). Clipes lt1..lt3 já prontos (custo zero no aparelho),
+     compostos sobre o MESMO quadro de idle_a (mesma câmera), com som no próprio vídeo. Só tocam por toque do aluno (áudio liberado). */
+  function carregarLT() {
+    if (!suporta || new URLSearchParams(location.search).get('leaptalk') === '0') return;
+    LT_N.forEach(n => {
+      const k = 'lt' + n, v = document.createElement('video'); v.className = 'av-v'; v.muted = true; v.loop = false; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.style.opacity = 0; v.dataset.lt = n;
+      v.preservesPitch = true; v.mozPreservesPitch = true; v.webkitPreservesPitch = true;
+      v.src = U + k + '.mp4' + VV; host.appendChild(v); vids[k] = v; v.load();
+    });
+  }
+  const temLT = n => !!vids['lt' + n];
+  async function leaptalk(n, { vel = 1, onTempo } = {}) {
+    const nome = 'lt' + n, v = vids[nome];
+    if (!suporta || !v || ltAtivo) return false;
+    if (atual && atual !== 'idle_a') await irPara('idle_a', { limite: .8, taxa: 3.5 });
+    fala = null; saindo = false; pendente = null; if (labios) labios.desenhar(null, null, null);
+    ltAtivo = true; estado = 'falando'; onEstado && onEstado('falando', ESTADOS.falando);
+    v.muted = false; v.volume = 1; v.loop = false;
+    try { v.currentTime = 0; } catch {}
+    mostrar(nome, 0, false, 140);
+    v.playbackRate = vel; v.defaultPlaybackRate = vel;
+    let som = true;
+    try { await v.play(); } catch { v.muted = true; som = false; try { await v.play(); } catch { ltAtivo = false; mostrar('idle_a', 0, true); return false; } }
+    await new Promise(ok => {
+      let fim = false; const f = () => { if (fim) return; fim = true; clearInterval(it); clearTimeout(wd); ok(); };
+      v.onended = f; v.onerror = f;
+      const it = setInterval(() => { onTempo && onTempo(v.currentTime); }, 40);
+      const wd = setTimeout(f, ((v.duration || 4) / Math.max(.4, vel) + 2.5) * 1000);
+    });
+    onTempo && onTempo(1e9);
+    v.onended = null; v.onerror = null; v.muted = true; ltAtivo = false;
+    estado = 'neutro'; mostrar('idle_a', 0, false, 320); onEstado && onEstado('neutro', ESTADOS.neutro);
+    return som ? true : 'mudo';
+  }
 
   function dur(n) { return meta[n] ? meta[n].dur : 4; }
   /* quadros "neutros" (iguais à foto de partida) de cada clipe: trocar só neles evita cabeça dupla e saltos */
@@ -39,6 +78,7 @@ export function criarMarie(host, { onEstado } = {}) {
   let pendente = null;
   function irPara(nome, { limite = .5, taxa = 3, ms = 200 } = {}) {
     return new Promise(ok => {
+      if (ltAtivo) return ok();
       if (pendente) { const p = pendente; pendente = null; p.ok(); }
       if (!suporta || !vids[nome]) return ok();
       if (!atual) { mostrar(nome, entrada(nome), true); return ok(); }
@@ -128,7 +168,7 @@ export function criarMarie(host, { onEstado } = {}) {
   }
   function passo(agora) {
     const dt = Math.min(100, agora - ultimo); ultimo = agora;
-    if (!suporta || !atual) return;
+    if (!suporta || !atual || ltAtivo) return;
     if (labios && (!fala || pendente)) labios.desenhar(null, null, null);
     if (pendente) { checarPendente(); return; }
     const v = vids[atual];
@@ -157,7 +197,7 @@ export function criarMarie(host, { onEstado } = {}) {
   (function loop(now) { passo(now); requestAnimationFrame(loop); })(performance.now());
 
   return {
-    pronto, setEstado, preparar, falar, pararFala, get labios() { return !!labios; }, gesto() {}, piscar() {}, acenoEscuta() {}, ouvir() {},
+    pronto, setEstado, preparar, falar, leaptalk, temLT, get leaptalkAtivo() { return ltAtivo; }, pararFala, get labios() { return !!labios; }, gesto() {}, piscar() {}, acenoEscuta() {}, ouvir() {},
     get estado() { return estado; }, get falando() { return !!fala; }, get clipe() { return atual; }, vids, ESTADOS, suporta,
   };
 }
