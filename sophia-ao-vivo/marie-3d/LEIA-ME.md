@@ -32,3 +32,14 @@ Modo IA ao vivo: precisa do proxy no ar. Modo demonstração: funciona sem servi
 - **Respostas ao vivo:** `labios.js` alinha as frases da resposta às pausas do áudio no próprio aparelho (sem custo por aluno).
 - **Conversa:** usa `/api/turno` (um só pedido) e mostra o cartão de correção com a dica em português. Sem servidor ativo, entra o **modo demonstração**, avisado na tela.
 - `config.js` aponta para a função `marie-proxy` do Supabase.
+
+## Etapa 14 (14/12/2026): Marie LeapTalk piscando (3 falas pré-geradas), refeita
+- **Sem montagem e sem colagem.** `video/lt1.mp4`, `lt2.mp4`, `lt3.mp4` são fatias exatas, por número de quadro, do clipe aprovado `leaptalk-4passos-piscando-11s-3frases.mp4` (512x512, 25 fps): lt1 = quadros 0 a 89, lt2 = 90 a 179, lt3 = 180 a 274 (90 + 90 + 95 = 275 quadros, nenhum perdido nem repetido). H.264 CRF 15, AAC, faststart (~600 KB cada). A página só escala o vídeo (quadrado inteiro, sem corte). Sempre a 1,0x: a escolha de velocidade não vale para estes clipes (os botões somem neste modo).
+- `leaptalk-player.js`: o único avatar neste modo. Entre as falas o vídeo fica parado no último quadro do clipe anterior, que é o quadro imediatamente antes do primeiro do próximo clipe, então a continuidade é exata (mesmo rosto, mesma câmera, mesmas cores). Depois da 3ª fala fica o último quadro, com o aviso "Demo: só 3 falas geradas por enquanto" e o botão "Ver a demo de novo". A Marie antiga (repouso + formas de boca) nem é carregada.
+- O fundo ao redor do quadrado é só um borrão do próprio vídeo (miniatura ampliada por CSS).
+- `falas/leaptalk.json`: texto e tempo das palavras (legenda com destaque). As 3 falas (voz Emma):
+  1. "Hi! I'm Marie. How was your day at work?" (saudação)
+  2. "Great job! Let's practice ordering a coffee." (depois da 1ª resposta do aluno)
+  3. "Would you like some food before the meeting?" (depois da 2ª resposta)
+- O modo LeapTalk vale só no modo demonstração (sem servidor de IA). Com a IA ao vivo ligada, a conversa usa a Marie antiga como antes. `?leaptalk=0` desliga.
+- Ao vivo de verdade (qualquer frase) com LeapTalk precisa de GPU dedicada: não está ligado e não tem custo definido. Não ligar sem proposta de custo e OK do Joël.

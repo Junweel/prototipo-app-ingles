@@ -4,6 +4,7 @@
 import { criarMarie, QUEIXO } from './avatar-video.js?v=lab1';
 import { alinhar, carregarDicionario, envelope } from './labios.js';
 import { responder, CORRECOES } from './roteiro.js';
+import { criarMarieLT, suportaLT } from './leaptalk-player.js?v=lt2';
 
 const Q = new URLSearchParams(location.search), H = new URLSearchParams(location.hash.slice(1));
 const CFG = { ...window.MARIE_CFG };
@@ -12,7 +13,14 @@ if (Q.get('api')) CFG.api = Q.get('api');
 if (H.get('t')) CFG.token = H.get('t');
 const $ = id => document.getElementById(id);
 const elEstado = $('estado'), elModo = $('modo'), elFalas = $('falas'), elDica = $('dica'), mic = $('mic'), dicaMic = $('dicaMic');
-const marie = criarMarie($('cena'), { onEstado: (s, lbl) => { elEstado.dataset.s = s; elEstado.querySelector('b').textContent = lbl; } });
+/* O avatar é escolhido depois de saber o modo (início do arquivo): no modo demonstração com as 3 falas LeapTalk, só o vídeo LeapTalk aparece
+   (a Marie antiga de formas de boca nem é carregada); nos outros casos, a Marie antiga de sempre. ?leaptalk=0 volta ao comportamento anterior. */
+const onEstadoCb = (s, lbl) => { elEstado.dataset.s = s; elEstado.querySelector('b').textContent = lbl; };
+let marieImpl = null, ltModo = false;
+const marie = new Proxy({}, { get: (_, k) => { const m = marieImpl; if (!m) return k === 'pronto' ? Promise.resolve() : () => {}; const v = m[k]; return typeof v === 'function' ? v.bind(m) : v; } });
+const ltLigado = Q.get('leaptalk') !== '0';
+let LT = null;
+const ltDados = ltLigado ? fetch('falas/leaptalk.json?v=lt2').then(r => r.json()).then(j => { LT = j; return j; }).catch(() => null) : Promise.resolve(null);
 window.__marie = marie; const turnos = []; window.__conv = { turnos, get modo() { return modo; }, get fase() { return fase; }, get vel() { return vel; } };
 let modo = 'demo', fase = 'inicio', ctx = null, historico = [];
 const agora = () => performance.now();
@@ -98,6 +106,7 @@ function mostrarAluno(txt, provisorio) {
 }
 /* altura do queixo da Marie na tela (o vídeo cobre a tela inteira, recorte centrado a 30% do topo) */
 function medirQueixo() {
+  if (ltModo && marieImpl) { document.querySelector('.app').style.setProperty('--queixo', marieImpl.queixoPx() + 'px'); return; }
   const W = innerWidth, Hh = innerHeight, vw = 720, vh = 1260, k = Math.max(W / vw, Hh / vh), dh = vh * k;
   const y = (Hh - dh) * .30 + QUEIXO * dh;
   document.querySelector('.app').style.setProperty('--queixo', Math.round(y) + 'px');
@@ -112,6 +121,62 @@ async function falaGravada(id) {
     return { buf: await garantirCtx().decodeAudioData(ab), js };
   })();
   return cacheFala[id];
+}
+
+/* ---------- LeapTalk: 3 falas pré-geradas, vídeo único da Marie (voz Emma) ----------
+   Fluxo do modo demonstração: saudação (fala 1), 1ª resposta do aluno -> fala 2, 2ª resposta -> fala 3, e então o fim da demo
+   (a Marie fica no último quadro do vídeo, com um aviso), em vez de trocar para outro avatar. Sempre a 1,0x. */
+let ltProx = 1;
+async function falarLT(n) {
+  const d = LT['lt' + n], palavras = d.palavras;
+  const msg = novaFala(palavras.map(p => p.w)), spans = msg.querySelectorAll('.w'); let ult = -1;
+  const r = await marie.tocar(n, { onTempo: t => {
+    let i = -1; for (let k = 0; k < palavras.length; k++) if (t >= palavras[k].a) i = k;
+    if (i === ult) return; ult = i;
+    for (let k = 0; k < spans.length; k++) { spans[k].classList.toggle('on', k === i && t < 1e8); if (k < i || t >= 1e8) spans[k].classList.add('dito'); }
+  } });
+  if (!r) msg.remove();
+  return r;
+}
+const notaFim = document.createElement('div'); notaFim.className = 'notaFim'; notaFim.hidden = true;
+notaFim.innerHTML = '<b>Demo: só 3 falas geradas por enquanto.</b><span>A conversa completa com esta Marie ainda não está ligada.</span><button type="button" id="ltDeNovo">Ver a demo de novo</button>';
+$('dicaMic').before(notaFim);
+function prontoLT(msg) { fase = 'pronto'; mic.disabled = false; mic.className = 'bt mic'; dicaMic.textContent = msg || 'Toque no microfone para falar'; }
+function fimDemoLT() {
+  fase = 'fim'; mic.disabled = true; mic.className = 'bt mic ocupado'; $('digitar').hidden = true; dicaMic.textContent = ''; notaFim.hidden = false; marie.setEstado('neutro');
+}
+async function comecarLT() {
+  fase = 'falando'; mic.disabled = false; mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
+  const t = { modo, lt: true, inicio: agora(), fimFala: agora(), fala: 'lt1' }; turnos.push(t); t.ateFalar = 0;
+  const r = await falarLT(1); t.leaptalk = r;
+  if (!r) { prontoLT('Não consegui tocar o vídeo. Toque no microfone para tentar de novo.'); ltProx = 1; return; }
+  ltProx = 2; prontoLT();
+  if ($('continua').checked) setTimeout(() => turno(), 600);
+}
+$('ltDeNovo') && ($('ltDeNovo').onclick = () => {
+  notaFim.hidden = true; elFalas.innerHTML = ''; elDica.hidden = true; elAluno = null; marie.reiniciar(); ltProx = 1; inicioChamada = agora(); comecarLT();
+});
+async function turnoLT(textoDigitado) {
+  if (fase !== 'pronto') return;
+  const t = { modo, lt: true, inicio: agora() }; turnos.push(t);
+  elDica.hidden = true;
+  let texto = textoDigitado || null;
+  if (!texto) {
+    fase = 'ouvindo'; marie.setEstado('ouvindo'); mostrarAluno('', false); mic.className = 'bt mic ouvindo'; dicaMic.textContent = 'Ouvindo... toque para enviar';
+    texto = await ouvirNavegador(t);
+    if (texto === null && !(window.SpeechRecognition || window.webkitSpeechRecognition)) { $('digitar').hidden = false; marie.setEstado('neutro'); prontoLT('Este navegador não reconhece voz: escreva em inglês.'); return; }
+  } else t.fimFala = agora();
+  if (!texto) { mostrarAluno('', false); marie.setEstado('neutro'); prontoLT('Não ouvi nada. Toque no microfone e fale, ou escreva em inglês.'); return; }
+  mostrarAluno(texto, false); t.aluno = texto;
+  fase = 'pensando'; marie.setEstado('pensativo'); mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está pensando...';
+  await new Promise(r => setTimeout(r, 700));
+  const n = ltProx; fase = 'falando'; dicaMic.textContent = 'A Marie está falando...'; t.fala = 'lt' + n; t.ateFalar = Math.round(agora() - (t.fimFala || t.inicio));
+  const r = await falarLT(n); t.leaptalk = r;
+  if (!r) { prontoLT('Não consegui tocar o vídeo. Toque no microfone para tentar de novo.'); return; }
+  ltProx = n + 1; marie.setEstado('neutro');
+  if (ltProx > 3) { fimDemoLT(); return; }
+  prontoLT();
+  if ($('continua').checked && !textoDigitado) setTimeout(() => turno(), 700);
 }
 
 /* ---------- ouvir: microfone com detecção de fim de fala (modo openai) ---------- */
@@ -162,6 +227,7 @@ function ouvirNavegador(t) {
 
 /* ---------- um turno completo ---------- */
 async function turno(textoDigitado) {
+  if (ltModo) return turnoLT(textoDigitado);
   if (fase !== 'pronto') return;
   const t = { modo, inicio: agora() }; turnos.push(t);
   elDica.hidden = true;
@@ -252,8 +318,12 @@ mic.onclick = () => { if (fase === 'ouvindo' && pararGravacao) pararGravacao(); 
 
 /* ---------- início ---------- */
 (async () => {
-  const [m] = await Promise.all([decidirModo(), marie.pronto, carregarDicionario()]);
+  const [m] = await Promise.all([decidirModo(), carregarDicionario(), ltDados]);
   modo = m === 'openai' ? 'openai' : 'demo';
+  ltModo = modo === 'demo' && !!LT && LT.lt1 && LT.lt2 && LT.lt3 && suportaLT();
+  marieImpl = ltModo ? criarMarieLT($('cena'), { onEstado: onEstadoCb }) : criarMarie($('cena'), { onEstado: onEstadoCb });
+  if (ltModo) { document.querySelector('.app').classList.add('lt-on'); medirQueixo(); $('avisoDemo').innerHTML = '<b>Modo demonstração.</b> Esta versão tem só 3 falas da Marie geradas por enquanto (a Marie fala e pisca de verdade). Responda em inglês, falando ou escrevendo, para ouvir a próxima.'; }
+  await marieImpl.pronto;
   elModo.dataset.m = modo;
   elModo.textContent = modo === 'openai' ? 'IA ao vivo' : (m === 'openai-indisponivel' ? 'IA ainda desligada: modo demonstração' : 'Modo demonstração');
   if (modo !== 'openai') $('avisoDemo').hidden = false;
@@ -263,6 +333,7 @@ mic.onclick = () => { if (fase === 'ouvindo' && pararGravacao) pararGravacao(); 
 })();
 $('comecar').onclick = async () => {
   garantirCtx(); destravarVoz(); $('inicio').hidden = true; inicioChamada = agora();
+  if (ltModo) { comecarLT(); return; }
   if (modo === 'openai') { try { window.__conv.pedidoMic = agora(); stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); window.__conv.micAberto = agora(); } catch (e) { dicaMic.textContent = 'Sem permissão do microfone: use o botão Aa para escrever.'; } }
   fase = 'falando'; mic.disabled = false; mic.className = 'bt mic ocupado'; dicaMic.textContent = 'A Marie está falando...';
   const t = { modo, inicio: agora(), fimFala: agora(), fala: 'ola' }; turnos.push(t);
