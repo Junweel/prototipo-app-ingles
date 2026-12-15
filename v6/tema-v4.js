@@ -89,7 +89,7 @@ function swapFaces(root){
 }
 function relabel(root){
  const mode=rankMode();
- const rank=mode==='empresa'?'Ranking semanal, na empresa':'Ranking semanal, na turma';
+ const rank=mode==='empresa'?'Desafio semanal da equipe, na empresa':'Desafio semanal da turma';
  const walker=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
   if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
   const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))return NodeFilter.FILTER_REJECT;
@@ -104,9 +104,9 @@ function relabel(root){
   const hit=/Capital|Divisão Mirante|Em Stretch|Nove de Julho|Rota até a Paulista|Faria Lima|Rua da Consolação|Rua Augusta|Avenida Paulista/.test(t);
   if(!hit){if(renamed)n.nodeValue=t;return}
   t=t.replace(/Divisão Mirante\s*·\s*Top 8%(?:\s*\(exemplo\))?/g,rank);
-  t=t.replace(/Divisão Mirante/g,'Ranking semanal');
+  t=t.replace(/Divisão Mirante/g,'Desafio semanal');
   t=t.replace(/Em Stretch/g,'Meta do dia');
-  t=t.replace(/\bCapital\b/g,'Bônus SPLA');
+  t=t.replace(/\bCapital\b/g,'VOZ');
   if(short){
    t=t.replace(/A2\+\s*·\s*(?:Av\.\s*)?Nove de Julho/g,'Projeto 03 · Daily e update curto');
    t=t.replace(/(?:Av\.\s*)?Nove de Julho/g,'Projeto 03 · Daily e update curto');
@@ -185,7 +185,7 @@ function paintTrail(){
   y+=state==='cur'?148:78;
  });
  const lineH=Math.max(24,(tops[tops.length-1]||0)-(tops[0]||0));
- host.innerHTML='<div class="v4-top"><div class="v4-avwrap"><button type="button" class="v4-av" style="--p:'+g.p+'%" data-v4-av aria-haspopup="menu" aria-expanded="false" aria-label="Abrir Perfil e Progresso de '+esc(p.name)+'">'+face+'</button><div class="v4-avmenu" role="menu" hidden><button type="button" data-go="profile">Perfil</button><button type="button" data-go="progress">Progresso</button></div></div><span class="v4-lvl">'+lvl+'</span><span class="v4-stat"><span class="v4-ring" style="--p:'+g.p+'%" aria-hidden="true"></span> Meta do dia '+g.done+'/'+g.total+' <span aria-hidden="true">◆ '+bonus()+'</span></span></div><div class="v4-quick"><button type="button" data-go="community"><b>Comunidade</b><small>Ranking semanal</small></button><button type="button" data-go="home"><b>Hoje</b><small>Painel do dia</small></button></div><div class="v4-hd"><div class="ov">PROJETO '+esc(u.n)+' <i></i> '+esc(u.theme.toUpperCase())+'</div><h2>'+esc(u.title)+'</h2></div><div class="v4-prog"><span>'+g.done+' de '+g.total+' etapas</span><div class="b"><i style="width:'+g.p+'%"></i></div><span>Bônus no fim</span></div><div class="v4-map" style="min-height:'+(y+28)+'px"><div class="v4-rail done" style="top:'+((tops[0]||0)+28)+'px;height:'+lineH+'px"></div>'+nodes+'</div>';
+ host.innerHTML='<div class="v4-top"><div class="v4-avwrap"><button type="button" class="v4-av" style="--p:'+g.p+'%" data-v4-av aria-haspopup="menu" aria-expanded="false" aria-label="Abrir Perfil e Progresso de '+esc(p.name)+'">'+face+'</button><div class="v4-avmenu" role="menu" hidden><button type="button" data-go="profile">Perfil</button><button type="button" data-go="progress">Progresso</button></div></div><span class="v4-lvl">'+lvl+'</span><span class="v4-stat"><span class="v4-ring" style="--p:'+g.p+'%" aria-hidden="true"></span> Meta do dia '+g.done+'/'+g.total+' <span aria-hidden="true">◆ '+bonus()+'</span></span></div><div class="v4-quick"><button type="button" data-go="community"><b>Comunidade</b><small>Desafio semanal</small></button><button type="button" data-go="home"><b>Hoje</b><small>Painel do dia</small></button></div><div class="v4-hd"><div class="ov">PROJETO '+esc(u.n)+' <i></i> '+esc(u.theme.toUpperCase())+'</div><h2>'+esc(u.title)+'</h2></div><div class="v4-prog"><span>'+g.done+' de '+g.total+' etapas</span><div class="b"><i style="width:'+g.p+'%"></i></div><span>Bônus no fim</span></div><div class="v4-map" style="min-height:'+(y+28)+'px"><div class="v4-rail done" style="top:'+((tops[0]||0)+28)+'px;height:'+lineH+'px"></div>'+nodes+'</div>';
  const fala=document.createElement('button');fala.type='button';fala.className='v4-fala';fala.dataset.go='fala-relampago';
  const fb=document.createElement('b');fb.textContent='Fala relâmpago';
  const fs=document.createElement('small');fs.textContent='2 min, 1,5 min e 1 min · 2 a 3 vezes por semana · com a Marie';
@@ -202,7 +202,7 @@ function peerHtml(p){
  const face=p.photo?'<img src="'+esc(p.photo)+'" alt="Foto de '+esc(p.first)+'">':'<span class="quiz-initial">'+esc(p.first.slice(0,1))+'</span>';
  const logo=p.logo?'<img src="'+esc(p.logo)+'" alt="Logo '+esc(p.empresa)+'">':'';
  const place=p.empresa?esc(p.empresa):esc(p.turma);
- return '<div class="v4-full"><div class="hero" data-company-ready="'+(p.logo?'true':'false')+'"><div class="avatar-wrap"><div class="frame">'+face+'</div></div><div class="name">'+esc(p.first)+'</div><div class="lvl">'+esc(p.nivel)+'</div><div class="company">'+logo+'<div><div class="co">'+place+'</div><div class="sub">'+esc(p.area)+'</div></div></div></div></div><div class="v4-sheet"><div class="rowx"><div><b>Ofensiva</b></div><b class="n">'+esc(p.streak)+' dias</b></div><div class="rowx"><div><b>Bônus SPLA</b></div><b class="n">'+esc(p.bonus)+'</b></div><div class="rowx"><div><b>Conquista</b><p>'+esc(p.conquista)+'</p></div></div><div class="rowx"><div><b>'+(rankMode()==='empresa'?'Empresa':'Turma')+'</b></div><b class="n">'+esc(peerPlace(p))+'</b></div><p class="note">Só o que um crachá de empresa mostra: foto, primeiro nome, nível, turma ou empresa, área, conquista, bônus e ofensiva. Sem e-mail, telefone, sobrenome, CPF, nascimento ou endereço.</p></div>';
+ return '<div class="v4-full"><div class="hero" data-company-ready="'+(p.logo?'true':'false')+'"><div class="avatar-wrap"><div class="frame">'+face+'</div></div><div class="name">'+esc(p.first)+'</div><div class="lvl">'+esc(p.nivel)+'</div><div class="company">'+logo+'<div><div class="co">'+place+'</div><div class="sub">'+esc(p.area)+'</div></div></div></div></div><div class="v4-sheet"><div class="rowx"><div><b>Constância</b></div><b class="n">'+esc(p.streak)+' dias</b></div><div class="rowx"><div><b>VOZ</b></div><b class="n">'+esc(p.bonus)+'</b></div><div class="rowx"><div><b>Conquista</b><p>'+esc(p.conquista)+'</p></div></div><div class="rowx"><div><b>'+(rankMode()==='empresa'?'Empresa':'Turma')+'</b></div><b class="n">'+esc(peerPlace(p))+'</b></div><p class="note">Só o que um crachá de empresa mostra: foto, primeiro nome, nível, turma ou empresa, área, conquista, bônus e constância. Sem e-mail, telefone, sobrenome, CPF, nascimento ou endereço.</p></div>';
 }
 function storiesHtml(){
  const people=PEERS.map(p=>'<button type="button" data-peer="'+p.id+'"><img src="'+esc(p.photo)+'" alt=""><small>'+esc(p.first)+'</small></button>').join('');
@@ -269,7 +269,7 @@ function squadNav(root){
  });
  if(!root.querySelector('.v4-more')){
   const more=document.createElement('p');more.className='v4-hublinks v4-more';
-  [['#c-challenge','Desafio'],['#c-rooms','Salas'],['#c-rules','Regras'],['#capital','Bônus SPLA']].forEach(([href,label])=>{
+  [['#c-challenge','Desafio'],['#c-rooms','Salas'],['#c-rules','Regras'],['#capital','VOZ']].forEach(([href,label])=>{
    const a=document.createElement('a');a.href=href;a.textContent=label;more.appendChild(a);
   });
   seg.after(more);
@@ -321,7 +321,7 @@ function mountFeed(){
  const nb=document.createElement('b');nb.textContent=nome().split(/\s+/)[0];
  const ns=document.createElement('small');ns.textContent=me.cargo+' · '+me.depto+' · 128 seguidores';
  who.append(nb,ns);you.appendChild(who);
- const rh=document.createElement('p');rh.className='v4-rh';rh.textContent='Posts levam texto, métrica e conquista. Sem áudio guardado. Curtir não dá Bônus SPLA e não muda o ranking. Conteúdo entre empresas: moderado pelo RH da empresa. Pessoas e números são fictícios.';
+ const rh=document.createElement('p');rh.className='v4-rh';rh.textContent='Missão de Equipe: em construção. No piloto, desafio coletivo e opcional, sem posição de pessoas. Posts levam texto, métrica e conquista. Sem áudio guardado. Curtir não dá VOZ e não muda o desafio. Conteúdo entre empresas: moderado pelo RH da empresa. Pessoas e números são fictícios.';
  const posts=[...squadPosts().map(p=>({mine:true,name:nome().split(/\s+/)[0],meta:me.cargo+' · '+me.depto+' · agora',body:String(p.t||''),mark:'(você · exemplo)'})),
   {name:'Marina',meta:'Nexa · Finanças · B1',body:'Te desafio, TI: responda em 2 frases por que o relatório atrasou. Exercício compartilhado.',mark:'(exemplo)',av:'M'},
   {name:'Rafael',meta:'Órbitas · TI · A2 · 8 dias',body:'Sequência de 8 dias. Nível A2 no crachá.',mark:'(exemplo)',av:'R',gold:true}];
@@ -412,7 +412,7 @@ function paintSocial(){
  const file=document.createElement('input');file.type='file';file.id='v4-photo';file.accept='image/*';file.hidden=true;
  const sec=document.createElement('div');sec.className='sec';sec.textContent='Conquistas em destaque';
  const feats=document.createElement('div');feats.className='v4-feats';
- ['Status numa reunião semanal','12 dias de ofensiva','Can-do: ticket por e-mail'].forEach(t=>{const s=document.createElement('span');s.textContent=t;feats.appendChild(s)});
+ ['Status numa reunião semanal','12 dias de constância','Can-do: ticket por e-mail'].forEach(t=>{const s=document.createElement('span');s.textContent=t;feats.appendChild(s)});
  const save=document.createElement('button');save.type='button';save.className='btn primary';save.id='v4-save-me';save.textContent='Salvar no crachá';
  el.append(rh,hero,counts,co,field('Cargo','v4-cargo',me.cargo),field('Departamento','v4-depto',me.depto),avas,pick,file,sec,feats,save);
 }
@@ -424,7 +424,7 @@ function paintCommunity(){
  const where=mode==='empresa'?'na empresa':'na squad';
  const n=mode==='empresa'?'3ª de 12':'4º de 30';
  const rows=PEERS.map(p=>'<button type="button" data-peer="'+p.id+'"><img class="ava" src="'+esc(p.photo)+'" alt=""><img class="mark" src="'+esc(p.logo)+'" alt=""><span><b>'+esc(p.first)+'</b><small>'+esc(p.empresa)+' · '+esc(p.nivel)+'</small></span></button>').join('');
- card.innerHTML=storiesHtml()+'<div class="k">COMUNIDADE</div><b>Ranking semanal, '+where+'</b><p>'+n+', de exemplo. Recomeça toda segunda. Toque uma pessoa para ver o crachá público.</p><div class="v4-peers">'+rows+'</div><div class="v4-hub"><button type="button" data-go="leagues">Ver ligas</button><button type="button" data-go="c-groups">Grupos</button><button type="button" data-go="c-challenge">Desafio</button></div><p class="v4-hublinks"><button type="button" data-go="c-rooms">Salas</button><button type="button" data-go="c-rules">Regras</button><button type="button" data-go="capital">Bônus SPLA</button><button type="button" data-go="season-end">Temporada</button></p>'+(DEMO?'<div class="v4-toggle"><button type="button" data-rank="turma"'+(mode==='turma'?' class="on"':'')+'>Turma</button><button type="button" data-rank="empresa"'+(mode==='empresa'?' class="on"':'')+'>Empresa</button></div>':'');
+ card.innerHTML=storiesHtml()+'<div class="k">COMUNIDADE</div><b>Desafio semanal, '+where+'</b><p>'+n+', de exemplo. Recomeça toda segunda. Toque uma pessoa para ver o crachá público.</p><div class="v4-peers">'+rows+'</div><div class="v4-hub"><button type="button" data-go="leagues">Ver ligas</button><button type="button" data-go="c-groups">Grupos</button><button type="button" data-go="c-challenge">Desafio</button></div><p class="v4-hublinks"><button type="button" data-go="c-rooms">Salas</button><button type="button" data-go="c-rules">Regras</button><button type="button" data-go="capital">VOZ</button><button type="button" data-go="season-end">Temporada</button></p>'+(DEMO?'<div class="v4-toggle"><button type="button" data-rank="turma"'+(mode==='turma'?' class="on"':'')+'>Turma</button><button type="button" data-rank="empresa"'+(mode==='empresa'?' class="on"':'')+'>Empresa</button></div>':'');
  const squadK=card.querySelector('.k');if(squadK)squadK.textContent='SQUAD';
  document.querySelectorAll('.cpi-personbadge').forEach(b=>{
   const name=(b.querySelector('strong')||{}).textContent||'';
@@ -482,7 +482,7 @@ function welcome(){
  const w=document.getElementById('welcome');if(!w||w.querySelector('.v4-stage'))return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const stage=document.createElement('div');stage.className='v4-stage';
- stage.innerHTML=(reduce?'':'<video class="v4-video" autoplay muted loop playsinline poster="'+BASE+'cidade-poster.jpg"><source src="'+BASE+'cidade-loop.webm" type="video/webm"><source src="'+BASE+'cidade-loop.mp4" type="video/mp4"></video>')+'<img class="v4-poster" alt="" src="'+BASE+'cidade-poster.jpg"'+(reduce?'':' hidden')+'><div class="v4-shade"></div><div class="v4-floor" aria-hidden="true"><i></i></div><div class="v4-brand"><img alt="São Paulo Languages Academy" src="'+LOGO+'"></div><div class="v4-copy"><div class="ov">SÃO PAULO LANGUAGES ACADEMY</div><h1>O inglês do seu trabalho, <em>em outro nível.</em></h1><p class="lead">Conversa com IA, trilha guiada e feedback de verdade. Feito em São Paulo, para o mundo.</p><button type="button" class="v4-sci" data-go="base"><span class="ico" aria-hidden="true">⚗</span><span><b>Base científica · 150+ publicações com DOI</b><span>48 pesquisadores · mais de 80 métodos</span></span></button></div>';
+ stage.innerHTML=(reduce?'':'<video class="v4-video" autoplay muted loop playsinline poster="'+BASE+'cidade-poster.jpg"><source src="'+BASE+'cidade-loop.webm" type="video/webm"><source src="'+BASE+'cidade-loop.mp4" type="video/mp4"></video>')+'<img class="v4-poster" alt="" src="'+BASE+'cidade-poster.jpg"'+(reduce?'':' hidden')+'><div class="v4-shade"></div><div class="v4-floor" aria-hidden="true"><i></i></div><div class="v4-brand"><img alt="São Paulo Languages Academy" src="'+LOGO+'"></div><div class="v4-copy"><div class="ov">SÃO PAULO LANGUAGES ACADEMY</div><h1>O inglês do seu trabalho, <em>em outro nível.</em></h1><p class="lead">Conversa com IA, trilha guiada e feedback de verdade. Conectando sua voz ao ritmo do mundo.</p><button type="button" class="v4-sci" data-go="base"><span class="ico" aria-hidden="true">⚗</span><span><b>Método Voz em Movimento · SPLA</b><span>300+ autores citados · 150+ publicações com DOI</span></span></button></div>';
  w.appendChild(stage);
  const start=w.querySelector('.foot .btn.primary');if(start)start.textContent='Começar agora';
  const foot=w.querySelector('.foot');
@@ -502,7 +502,20 @@ function welcome(){
 function screens(){
  const phone=document.getElementById('phone');if(!phone||document.getElementById('base'))return;
  const base=document.createElement('section');base.className='screen';base.id='base';
- base.innerHTML='<div class="shead"><button class="ib" type="button" data-go="welcome" aria-label="Voltar"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><span class="ttl">Base científica</span></div><div class="scroll"><h1 class="h2">Um método construído sobre pesquisa.</h1><p class="lead">Reunimos o que a ciência da aprendizagem de línguas já mostrou e transformamos em prática curta, todos os dias.</p><div class="nums"><div class="n"><b>48</b><span>pesquisadores de referência</span></div><div class="n"><b>80+</b><span>métodos de ensino analisados</span></div><div class="n"><b>150+</b><span>publicações com DOI</span></div><div class="n"><b>18</b><span>autorizaram formalmente a citação</span></div></div><div class="card" style="margin-top:12px"><b>Banca científica</b><p>em formação, com convites formais</p></div><p class="tiny" style="margin-top:12px">Os números se referem à bibliografia. Citar um autor ou uma publicação não significa endosso, participação ou parceria.</p></div>';
+ /* Página de metodologia: Método Voz em Movimento (#255), 16 métodos com selo de status (#257).
+    Selos: "Já no app" = funciona nesta demonstração; "No piloto" = implementado no app de produção (Registry, #242);
+    "Em construção" = até especificado. Atualizar aqui quando o Registry M01-M16 mudar. */
+ const SELO={app:['Já no app','ok'],piloto:['No piloto','pil'],obra:['Em construção','obra']};
+ const METODOS=[
+  ['Ponte',[['M01','Ponte do Português','app'],['M02','Frases Prontas para Falar','obra'],['M03','Vocabulário do Seu Trabalho','obra']]],
+  ['Entrada',[['M04','Ler Ouvindo','obra'],['M05','Escuta Guiada: Pegue o Trecho','app'],['M06','Legenda sob Controle','obra'],['M07','Cenas Reais','obra']]],
+  ['Fala',[['M08','Conversa Ancorada em Imagem','obra'],['M09','Missão de Conversa','obra'],['M10','Fluência 90, 60, 40','obra'],['M11','Pronúncia para Ser Entendido','obra']]],
+  ['Memória e Direção',[['M12','Revisão 1, 3, 7','app'],['M13','Debrief com Nova Tentativa','obra'],['M14','Minha Memória Contestável','obra'],['M15','Próximo Passo MDP','piloto']]],
+  ['Equipe',[['M16','Missão de Equipe','obra']]]];
+ const AUTORES='Roediger e Karpicke (2006), Cepeda e colegas (2006), Odlin (1989), Nation (2007, 2013), Long (1996), Lyster e Saito (2010), Munro e Derwing (1995), Montero Perez e colegas (2013), Ryan e Deci (2000)';
+ base.innerHTML='<div class="shead"><button class="ib" type="button" data-go="welcome" aria-label="Voltar"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><span class="ttl">Metodologia</span></div><div class="scroll"><p class="v4-mk">Método Voz em Movimento · SPLA</p><h1 class="h2">Inglês para falar no trabalho, na viagem e na vida, cena a cena, com 16 métodos nomeados.</h1><p class="lead">Começa na call. Não termina nela. Cada método vem da pesquisa sobre como se aprende uma língua e vira prática curta no app. O selo mostra em que estágio cada um está hoje.</p><div class="nums"><div class="n"><b>300+</b><span>autores citados na bibliografia</span></div><div class="n"><b>150+</b><span>publicações com DOI</span></div></div>'
+  +METODOS.map(([fam,itens])=>'<div class="v4-fam"><h2>'+fam+'</h2><ul>'+itens.map(([c,n,s])=>'<li><span class="cod">'+c+'</span><span class="nm">'+n+'</span><span class="selo '+SELO[s][1]+'">'+SELO[s][0]+'</span></li>').join('')+'</ul></div>').join('')
+  +'<div class="card v4-autores" style="margin-top:14px"><b>Autores clássicos na base do método</b><p>'+AUTORES+', entre outros.</p></div><p class="v4-ass">Conectando sua voz ao ritmo do mundo.</p></div>';
  phone.appendChild(base);
  const sheet=document.createElement('section');sheet.className='screen';sheet.id='v4-cracha';sheet.dataset.tab='profile';
  sheet.innerHTML='<div class="shead"><button class="ib" type="button" data-go="community" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><span class="ttl">Crachá na Comunidade</span></div><div class="scroll" id="v4-cracha-body"></div>';
@@ -557,7 +570,7 @@ function statsHtml(){
   ?{t:'Posição de exemplo da empresa. Recomeça toda segunda.',n:'3ª de 12'}
   :{t:'Posição de exemplo na turma. Recomeça toda segunda.',n:'4º de 30'};
  const off=streak();
- return '<div class="v4-sheet"><div class="rowx"><div><b>Meta do dia</b><p>As etapas que o método pede hoje. Fechar o anel completa o método do dia.</p></div><b class="n">'+g.done+'/'+g.total+'</b></div><div class="rowx"><div><b>Dias de prática</b><p>Dias seguidos com a meta do dia cumprida.</p></div><b class="n">'+off+(off===1?' dia':' dias')+'</b></div><div class="rowx"><div><b>Bônus SPLA</b><p>Ganha ao concluir etapas. Errar não tira pontos.</p></div><b class="n">'+bonus()+'</b></div><div class="rowx"><div><b>Ranking semanal</b><p>'+rank.t+'</p></div><b class="n">'+rank.n+'</b></div>'+(DEMO?'<p class="v4-ranknote">Prévia do demo. Sem empresa no perfil, o ranking é da turma. Com empresa, é da empresa.</p><div class="v4-toggle"><button type="button" data-rank="turma"'+(mode==='turma'?' class="on"':'')+'>Turma</button><button type="button" data-rank="empresa"'+(mode==='empresa'?' class="on"':'')+'>Empresa</button></div>':'')+'</div>';
+ return '<div class="v4-sheet"><div class="rowx"><div><b>Meta do dia</b><p>As etapas que o método pede hoje. Fechar o anel completa o método do dia.</p></div><b class="n">'+g.done+'/'+g.total+'</b></div><div class="rowx"><div><b>Dias de prática</b><p>Dias seguidos com a meta do dia cumprida.</p></div><b class="n">'+off+(off===1?' dia':' dias')+'</b></div><div class="rowx"><div><b>VOZ</b><p>Ganha ao concluir etapas. Errar não tira pontos.</p></div><b class="n">'+bonus()+'</b></div><div class="rowx"><div><b>Desafio semanal</b><p>'+rank.t+'</p></div><b class="n">'+rank.n+'</b></div>'+(DEMO?'<p class="v4-ranknote">Prévia do demo. Sem empresa no perfil, o ranking é da turma. Com empresa, é da empresa.</p><div class="v4-toggle"><button type="button" data-rank="turma"'+(mode==='turma'?' class="on"':'')+'>Turma</button><button type="button" data-rank="empresa"'+(mode==='empresa'?' class="on"':'')+'>Empresa</button></div>':'')+'</div>';
 }
 function paintSheet(){
  const el=document.getElementById('v4-cracha-body');if(!el)return;
@@ -585,7 +598,7 @@ function stopCele(){clearInterval(celeTimer);celeTimer=null}
 function tick(){
  const el=celeBox();const line=el.querySelector('.v4-auto');
  if(line)line.textContent='Seguindo sozinho em '+celeLeft+' s · Pausar';
- if(celeLeft<=0){goNext(); /* sem tela de ofensiva (Brandbook) */return}
+ if(celeLeft<=0){goNext(); /* sem tela de constância (Brandbook) */return}
  celeLeft--;
 }
 function showCele(step){
@@ -624,7 +637,7 @@ function showStreak(){
  const labels=['D','S','T','Q','Q','S','S'];
  const today=new Date().getDay();
  el.innerHTML='<div class="v4-cele-bg" style="background-image:url('+BASE+'cidade-poster.jpg)"></div><div class="v4-sparks"></div><div class="v4-flame" aria-hidden="true">🔥</div><img class="face" alt="" src="'+BASE+'chars/erick.webp" style="position:absolute;top:72px;right:28px;width:64px;height:64px"><div class="kicker">OFENSIVA</div><h2>'+streak()+' dias seguidos.</h2><p class="sub">Uma etapa por dia e o hábito se forma. Amanhã tem mais.</p><div class="v4-days">'+labels.map((d,i)=>'<i class="'+(i<=today?'on':'')+'">'+d+'</i>').join('')+'</div><button type="button" class="btn primary" data-cele="go">Continuar</button><button type="button" class="v4-auto" data-cele="pause">Seguindo sozinho em 4 s · Pausar</button>'+(DEMO?'<button type="button" class="v4-skip" data-cele="go">Pular</button>':'');
- const share=document.createElement('button');share.type='button';share.className='v4-share';share.dataset.cele='share';share.dataset.share=streak()+' dias de ofensiva. Exemplo fictício.';share.textContent='Compartilhar na Squad';
+ const share=document.createElement('button');share.type='button';share.className='v4-share';share.dataset.cele='share';share.dataset.share=streak()+' dias de constância. Exemplo fictício.';share.textContent='Compartilhar na Squad';
  const go=el.querySelector('.btn.primary');if(go)go.before(share);
  stopCele();celeTimer=setInterval(tick,1000);
 }
@@ -796,9 +809,9 @@ function paintLista(){
 }
 function promiseNote(){
  const d=document.createElement('details');d.className='v4-promise';
- const s=document.createElement('summary');s.textContent='Como funciona, e o que não prometemos';
- const a=document.createElement('p');a.textContent='O protótipo demonstra a experiência de estudo. Conversação com IA depende da configuração do serviço e das permissões do navegador. Progresso requer prática e avaliação. Não há garantia de fluência, prazo ou nota.';
- const b=document.createElement('p');b.textContent='Referências de pesquisa não significam participação, parceria ou acreditação de instituições. As empresas, placares e conquistas ilustrativos estão marcados como exemplo.';
+ const s=document.createElement('summary');s.textContent='Como funciona';
+ const a=document.createElement('p');a.textContent='O protótipo demonstra a experiência de estudo. A conversa com IA depende da configuração do serviço e das permissões do navegador. Seu progresso aparece em tarefas e evidências de prática.';
+ const b=document.createElement('p');b.textContent='As empresas, placares e conquistas ilustrativos estão marcados como exemplo.';
  d.append(s,a,b);return d;
 }
 function placePromises(){

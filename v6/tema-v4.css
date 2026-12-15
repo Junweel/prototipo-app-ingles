@@ -491,3 +491,18 @@ body.m-desk .dside .pvfoot p{background:#0E1730;color:#C5CDDC}
 .qtabs{background:var(--v4-soft)}
 .qtabs button{color:#C5CDDC}
 .qtabs button.on{background:var(--v4-surface-2);color:#F3EBDD}
+/* Metodologia (#base): Método Voz em Movimento, famílias e selo de status por método (#257) */
+#base .v4-mk{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC24A;font-weight:750;margin:0 0 6px}
+#base .v4-fam{margin-top:16px}
+#base .v4-fam h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#A9B4C9;margin:0 0 6px}
+#base .v4-fam ul{list-style:none;margin:0;padding:0;background:#17254A;border:1px solid rgba(255,255,255,.09);border-radius:14px}
+#base .v4-fam li{display:flex;align-items:center;gap:10px;padding:10px 12px}
+#base .v4-fam li+li{border-top:1px solid rgba(255,255,255,.08)}
+#base .v4-fam .cod{font-size:11px;color:#97A3BB;font-variant-numeric:tabular-nums;flex:none;width:28px}
+#base .v4-fam .nm{flex:1;font-size:14px;color:#fff}
+#base .selo{flex:none;font-size:11px;font-weight:750;border-radius:999px;padding:3px 8px;white-space:nowrap}
+#base .selo.ok{background:#FFC24A;color:#0B1119}
+#base .selo.pil{background:#BFE3D0;color:#0B1119}
+#base .selo.obra{background:transparent;color:#D7DDE7;border:1px solid rgba(215,221,231,.45)}
+#base .v4-autores p{margin:6px 0 0;font-size:13px;color:#D7DDE7}
+#base .v4-ass{margin:18px 0 8px;text-align:center;font-weight:750;color:#FFC24A}

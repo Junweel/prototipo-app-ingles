@@ -303,7 +303,7 @@ function finish(nome,email){
  put('spla_onboarded_v1',{completed:true,via:'primeira',at:st.feito});
  evento('conquista','Entrada concluída: começa a trilha no '+((st.nivel&&st.nivel.medido)||'nível a definir'));
  /* recarrega já na Hoje: assim o nível medido vira o ponto de partida, e não uma falsa
-  * "promoção" de A2 para B1 no Bônus SPLA (o motor compara com o nível da abertura da página) */
+  * "promoção" de A2 para B1 na VOZ (o motor compara com o nível da abertura da página) */
  history.replaceState(null,'','#home');location.reload();
 }
 
@@ -324,7 +324,7 @@ function paintHome(){
  box.innerHTML=ponto+
   `<button type="button" class="fx-lnk" data-go="rota"><span><b>Rota até a Paulista</b><small>Onde você está e qual é a próxima parada</small></span>${ICO.go}</button>`+
   `<button type="button" class="fx-lnk" data-go="sophia~livre"><span><b>Ligar para a Marie</b><small>Treino livre, quando quiser</small></span>${ICO.go}</button>`+
-  `<button type="button" class="fx-lnk" data-go="community"><span><b>Squad e liga da empresa</b><small>Ranking semanal de exemplo</small></span>${ICO.go}</button>`;
+  `<button type="button" class="fx-lnk" data-go="community"><span><b>Squad e liga da empresa</b><small>Desafio semanal de exemplo</small></span>${ICO.go}</button>`;
 }
 
 /* ---------- "Pronto, Joël" corrigido ---------- */
