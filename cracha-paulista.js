@@ -30,7 +30,7 @@ function clip(){
 function printNode(co,size){
  const print=document.createElement('span');print.className='cracha-print';
  if(co.logo){const im=document.createElement('img');im.src=co.logo;im.alt='';print.append(im)}
- const text=document.createElement('span');text.className='cracha-print-name';text.textContent=co.name;text.style.fontSize=size;print.append(text);
+ const text=document.createElement('span');text.className='cracha-print-name';text.textContent=Array(5).fill(co.name).join('   ·   ');text.style.fontSize=size;print.append(text);
  return print;
 }
 function decorate(host){
