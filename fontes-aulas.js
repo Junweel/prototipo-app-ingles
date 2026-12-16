@@ -248,7 +248,7 @@ const CATALOG={
         "motivation"
       ],
       "application": "O fechamento convida você a rever o que conseguiu fazer, identificar o próximo passo e manter autonomia. A revisão e o planejamento apoiam a continuidade do estudo.",
-      "limit": "A escala de autoavaliação e o Bônus SPLA são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
+      "limit": "A escala de autoavaliação e a VOZ são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
     },
     "summary": {
       "refs": [
@@ -256,7 +256,7 @@ const CATALOG={
         "motivation"
       ],
       "application": "O fechamento convida você a rever o que conseguiu fazer, identificar o próximo passo e manter autonomia. A revisão e o planejamento apoiam a continuidade do estudo.",
-      "limit": "A escala de autoavaliação e o Bônus SPLA são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
+      "limit": "A escala de autoavaliação e a VOZ são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
     },
     "d-close": {
       "refs": [
@@ -264,7 +264,7 @@ const CATALOG={
         "motivation"
       ],
       "application": "O fechamento convida você a rever o que conseguiu fazer, identificar o próximo passo e manter autonomia. A revisão e o planejamento apoiam a continuidade do estudo.",
-      "limit": "A escala de autoavaliação e o Bônus SPLA são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
+      "limit": "A escala de autoavaliação e a VOZ são regras internas. Não substituem avaliação independente, não medem proficiência e não garantem motivação ou resultado."
     },
     "progress": {
       "refs": [
@@ -411,7 +411,7 @@ const CATALOG={
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function note(id,item){
  const el=document.createElement('details');el.className='lesson-source';el.dataset.lessonSource=id;
- el.innerHTML='<summary>De onde vem esta aula?</summary><div class="lesson-source-body"><p>'+esc(item.application)+'</p><p class="lesson-source-label">Referências bibliográficas</p><ul>'+item.refs.map(k=>{const r=CATALOG.references[k];return '<li>'+esc(r.text)+' <a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">Consultar a referência ↗</a></li>'}).join('')+'</ul><p>'+esc(item.limit)+'</p><p class="lesson-source-disclaimer">Aplicação pedagógica da SPLA. A citação não significa endosso, parceria ou participação dos autores em uma banca da escola. Editoras e periódicos são referências bibliográficas, não acreditadores da SPLA.</p></div>';
+ el.innerHTML='<summary>De onde vem esta aula?</summary><div class="lesson-source-body"><p>'+esc(item.application)+'</p><p class="lesson-source-label">Referências bibliográficas</p><ul>'+item.refs.map(k=>{const r=CATALOG.references[k];return '<li>'+esc(r.text)+' <a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">Consultar a referência ↗</a></li>'}).join('')+'</ul><p>'+esc(item.limit)+'</p><p class="lesson-source-disclaimer">Aplicação pedagógica da SPLA, com base nos autores abaixo.</p></div>';
  return el;
 }
 function ensure(){

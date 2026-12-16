@@ -6,7 +6,7 @@ const VOZ=new URL('assets/voz/',document.currentScript.src).href;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q=[
  {id:'objetivo',title:'Para que você quer inglês?',sophia:'Por que o inglês importa para você agora? Pode marcar mais de um.',voz:'q-objetivo',type:'multi',options:['Reuniões e calls','E-mails e tickets','Apresentações','Entrevista','Viagem a trabalho','Conversar no dia a dia com mais confiança']},
- {id:'area',title:'Sua área',sophia:'Sua área ajuda a escolher o vocabulário das primeiras sessões.',voz:'q-area',type:'single',options:['SAP','TI e Cloud','Finanças','Bancos','Indústria','Logística','Saúde','Educação','Outra']},
+ {id:'area',title:'Seu setor',sophia:'Sua área ajuda a escolher o vocabulário das primeiras sessões.',voz:'q-area',type:'single',options:['Tech','Finance','Supply Chain','Sales','People','Marketing','Legal','Health','Engineering','Outro']},
  {id:'nivel',title:'Como você descreveria seu inglês hoje?',sophia:'Como você descreveria seu inglês hoje? Depois a gente mede de verdade no teste de nível. Isto aqui só ajuda a calibrar a primeira semana.',voz:'q-nivel',type:'single',hint:'Isso não é um nível CEFR e não vai para o Crachá como nível medido.',options:['Ainda estou começando','Me viro no básico, com apoio','Dou conta em situações conhecidas','Me comunico bem, com algumas travas','Já uso com naturalidade no trabalho, e quero mais segurança']},
  {id:'trava',title:'O que mais te trava na hora de falar?',sophia:'O que mais te trava na hora de falar? Marque o que for verdade. Não tem resposta errada.',voz:'q-trava',type:'multi',options:['Travo na hora de falar','Entendo, mas não consigo responder','Não acho as palavras com rapidez','Tenho vergonha do sotaque','Tenho medo de errar na frente dos outros','Me falta tempo para praticar','Outra razão']},
  {id:'situacoes',title:'Em quais situações a tensão aparece?',sophia:'Em quais situações a tensão aparece? Assim a primeira semana treina o que você realmente vai viver.',voz:'q-situacoes',type:'multi',hint:'Se quase não trava, escolha as situações em que você quer mais segurança.',options:['Reunião ou call','Apresentação para um grupo','Entrevista','Conversar com nativos','Ligação ou telefone','Conversa informal (small talk)','Pedir a palavra ou interromper com educação','Também trava na escrita']},
@@ -30,7 +30,7 @@ function speak(file){if(!file)return;try{window.SplaDialogueAudio&&window.SplaDi
 function go(hash){if(location.hash==='#'+hash){window.show&&window.show(hash)}else location.hash=hash}
 function reviewOn(){try{sessionStorage.setItem('spla_review','1')}catch(_){}}
 function sample(){
- answers={objetivo:['Reuniões e calls','Entrevista'],area:'SAP',nivel:'Dou conta em situações conhecidas',trava:['Travo na hora de falar','Não acho as palavras com rapidez','Tenho medo de errar na frente dos outros'],situacoes:['Reunião ou call','Entrevista'],tempo:'25 minutos',momentos:['No deslocamento','À noite, em casa'],interesses:['Situações reais do meu trabalho','São Paulo e cultura da cidade'],experiencia:'Apps por conta própria',confianca:'2'};
+ answers={objetivo:['Reuniões e calls','Entrevista'],area:'Tech',nivel:'Dou conta em situações conhecidas',trava:['Travo na hora de falar','Não acho as palavras com rapidez','Tenho medo de errar na frente dos outros'],situacoes:['Reunião ou call','Entrevista'],tempo:'25 minutos',momentos:['No deslocamento','À noite, em casa'],interesses:['Situações reais do meu trabalho','São Paulo e cultura da cidade'],experiencia:'Apps por conta própria',confianca:'2'};
  persist();
 }
 function canDo(p){
@@ -45,7 +45,7 @@ function canDo(p){
 }
 function plan(){
  const obj=selected('objetivo'),trava=selected('trava'),sit=selected('situacoes'),int=selected('interesses'),mom=selected('momentos');
- const conf=Number(answers.confianca||'3'),area=answers.area||'sua área',tempo=answers.tempo||'25 minutos',exp=answers.experiencia||'';
+ const conf=Number(answers.confianca||'3'),area=(answers.area&&answers.area!=='Outro')?answers.area:'sua área',tempo=answers.tempo||'25 minutos',exp=answers.experiencia||'';
  const focos=[],principios=[];
  const low=conf<=3||trava.some(t=>['Travo na hora de falar','Tenho medo de errar na frente dos outros','Tenho vergonha do sotaque'].includes(t));
  if(low){focos.push('Confiança na fala: prática segura. Errar faz parte, e a Marie corrige só os alvos do dia, com a pista antes da resposta.');principios.push(['Ansiedade em língua estrangeira','Horwitz, Horwitz e Cope, 1986','porque a trava na fala é o que você pediu para cuidar.'])}
@@ -68,11 +68,11 @@ function badge(p,who){
   <div class="avatar-wrap"><div class="frame"><span class="quiz-initial">${esc(initial(who))}</span></div></div>
   <div class="name">${esc(who||'Seu nome')}</div>
   <div class="quiz-facts">
-   <div><span>Área</span><b>${esc(p.area)}</b></div>
+   <div><span>Setor</span><b>${esc(p.area)}</b></div>
    <div><span>Objetivo</span><b>${esc(obj)}</b></div>
    <div><span>Ritmo</span><b>${esc(p.tempo)}/dia</b></div>
    <div><span>Nível</span><b>A medir no teste</b></div>
-   <div><span>Bônus SPLA</span><b>0</b></div>
+   <div><span>VOZ</span><b>0</b></div>
   </div>
   <div class="company"><div class="meta"><div class="co">Sua empresa</div><div class="sub">A logo entra depois, em Vista a camisa</div></div></div>
   <p class="quiz-badge-note">Cargo do jogo no Crachá fica em branco até o teste de nível. Não indica cargo na empresa.</p>
@@ -94,7 +94,7 @@ phone.insertBefore(shell('quiz','dark',`
   <div class="say" style="margin-top:8px"><div class="char">${face}</div><div class="bub"><div class="who">Marie</div>Oi! Eu sou a Marie. Vamos cuidar da sua confiança para falar inglês no trabalho?<button type="button" class="qhear" data-voz="q-intro">Ouvir a Marie</button></div></div>
   <h1 class="h1">Um plano da primeira semana, feito a partir do que te trava na hora de falar.</h1>
   <p class="lead">São 10 perguntas, uns 3 minutos. Depois você faz o teste de nível, que mede o ponto de partida de verdade. Sem promessa milagrosa: o resultado vem da prática constante.</p>
-  <div class="note" style="margin-top:18px"><span>O método da SPLA é baseado nos estudos de 48 pesquisadores e em mais de 80 métodos, com 150+ publicações com DOI. A banca científica está em formação.</span></div>
+  <div class="note" style="margin-top:18px"><span>Método Voz em Movimento, da SPLA: 300+ autores citados e 150+ publicações com DOI na bibliografia.</span></div>
  </div>
  <div class="foot">
   <button class="btn primary" type="button" id="quiz-start">Começar o quiz</button>
@@ -189,8 +189,8 @@ function renderResult(){
   <div class="eyebrow" style="margin:14px 0 8px">O que vem por aí</div>
   <div class="card"><p style="margin:0 0 8px"><b>Hoje:</b> 1ª sessão, “${esc(p.canDo)}”</p><p style="margin:0 0 8px"><b>Em 7 dias:</b> checagem de memória das expressões, um número real, sem porcentagem prometida.</p><p style="margin:0"><b>Em 30 dias:</b> sua transcrição de hoje ao lado da nova. Só texto, sem áudio.</p></div>
   <div class="eyebrow" style="margin:14px 0 8px">Por que este plano é assim</div>
-  <div class="card"><p style="margin:0 0 8px">No seu caso, entram estes princípios, com literatura atrás. Não é endosso de instituição:</p><ul style="margin:0;padding-left:18px">${p.principios.map(x=>`<li style="margin:0 0 8px"><b>${esc(x[0])}</b> (${esc(x[1])}), ${esc(x[2])}</li>`).join('')}</ul><p style="margin:10px 0 0">Não prometemos fluência em um número de semanas. Mostramos o que você consegue fazer e o que ainda lembra depois de 7 e 30 dias. Se você cumprir o plano e não sentir evolução em 8 semanas, refazemos o plano com você, sem custo.</p></div>
-  <div class="note"><span>O método da SPLA é baseado nos estudos de 48 pesquisadores e em mais de 80 métodos, com 150+ publicações com DOI. A banca científica está em formação.</span></div>`;
+  <div class="card"><p style="margin:0 0 8px">No seu caso, entram estes princípios, com os autores que os estudaram:</p><ul style="margin:0;padding-left:18px">${p.principios.map(x=>`<li style="margin:0 0 8px"><b>${esc(x[0])}</b> (${esc(x[1])}), ${esc(x[2])}</li>`).join('')}</ul><p style="margin:10px 0 0">Seu progresso aparece em tarefas: o que você consegue fazer e o que ainda lembra depois de 7 e 30 dias. No checkpoint da semana, a Kath mostra o que volta para treino.</p></div>
+  <div class="note"><span>Método Voz em Movimento, da SPLA: 300+ autores citados e 150+ publicações com DOI na bibliografia.</span></div>`;
 }
 function jaTenho(){
  let perfil=null;try{perfil=JSON.parse(localStorage.getItem('perfil')||'null')}catch(_){}
