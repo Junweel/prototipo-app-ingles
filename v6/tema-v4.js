@@ -34,14 +34,28 @@ const TABS=[
 ];
 const CO='../cartao-paulista/assets/';
 const PEERS=[
- {id:'marina',first:'Marina',photo:CO+'marina-circle.png',nivel:'B1',empresa:'Nexa Logística',logo:CO+'logo-nexa.png',area:'Finanças',turma:'Turma B1',bonus:'120',streak:'12',conquista:'Missão: explicar um atraso no fechamento'},
- {id:'rafael',first:'Rafael',photo:CO+'rafael-circle.png',nivel:'A2',empresa:'Órbitas Tech',logo:CO+'logo-orbitas.png',area:'TI e Cloud',turma:'Turma A2',bonus:'90',streak:'8',conquista:'Can-do: abrir um incidente por e-mail'},
- {id:'patricia',first:'Patrícia',photo:CO+'bia-circle.png',nivel:'B2',empresa:'Atlasul Bank',logo:CO+'logo-atlasul.png',area:'Mercado Financeiro',turma:'Turma B2',bonus:'150',streak:'15',conquista:'Checkpoint semanal, 4 semanas'}
+ {id:'marina',first:'Marina',photo:CO+'marina-circle.png',nivel:'B1',empresa:'Nexa Logística',logo:CO+'logo-nexa.png',area:'Finance',turma:'Turma B1',bonus:'120',streak:'12',conquista:'Missão: explicar um atraso no fechamento'},
+ {id:'rafael',first:'Rafael',photo:CO+'rafael-circle.png',nivel:'A2',empresa:'Órbitas Tech',logo:CO+'logo-orbitas.png',area:'Tech',turma:'Turma A2',bonus:'90',streak:'8',conquista:'Can-do: abrir um incidente por e-mail'},
+ {id:'patricia',first:'Patrícia',photo:CO+'bia-circle.png',nivel:'B2',empresa:'Atlasul Bank',logo:CO+'logo-atlasul.png',area:'Finance',turma:'Turma B2',bonus:'150',streak:'15',conquista:'Checkpoint semanal, 4 semanas'}
 ];
 let routeArg='';
 function read(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null}}
 function nome(){const p=read('perfil'),c=read('cartaoPaulista');return (c&&c.name)||(p&&p.nome)||'você'}
 function level(){const pm=read('perfil');if(pm&&pm.nivelMedido&&pm.nivelMedido.medido)return pm.nivelMedido.medido;if(typeof meLabel==='function')return meLabel();const p=read('perfil');return p&&p.fromQuiz?'A medir no teste':'A2+'}
+// Regra de setores (WR 01, 15/12 22:47): o crachá mostra o setor; a especialização é opcional e não aparece aqui.
+const SETORES=['Tech','Finance','Supply Chain','Sales','People','Marketing','Legal','Health','Engineering'];
+const SETOR_ANTIGO={'SAP':'Tech','TI e Cloud':'Tech','Finanças':'Finance','Bancos':'Finance','Mercado Financeiro':'Finance','Logística':'Supply Chain','Indústria':'Engineering','Saúde':'Health'};
+function setor(){const p=read('perfil'),a=p&&p.area;if(!a)return 'Tech';if(SETORES.includes(a))return a;return SETOR_ANTIGO[a]||''}
+const ESPECS={'Tech':['ERP & Sistemas (SAP, TOTVS, Oracle, Salesforce)','Software Dev','Data & AI','Cloud & Infra','Cybersecurity'],'Finance':['Banking','Insurance','Fintech','Investments'],'Supply Chain':['Logistics','Procurement','Operations'],'Sales':['B2B Sales','Retail','Customer Success'],'People':['Recruiting','Learning & Development','HR Business Partner'],'Marketing':['Digital','Brand','Growth'],'Legal':['Corporate','Compliance','Contracts'],'Health':['Hospitals','Pharma','Healthtech'],'Engineering':['Manufacturing','Construction','Energy']};
+function especs(){const v=read('spla_especializacoes');const s=setor(),list=ESPECS[s]||[];const e=Array.isArray(v)?v.filter(x=>list.includes(x)).slice(0,2):null;return e||(s==='Tech'?[list[0]]:[])}
+function setorCardHtml(){
+ const s=setor(),list=ESPECS[s]||[],on=especs();
+ return '<div class="card" id="v4-setor"><div class="row between"><b>Setor e especializações</b><span class="tag">troque quando quiser</span></div>'
+  +'<div class="v4-setor-linha"><span>Setor</span><b>'+esc(s||'A definir')+'</b><small>aparece no crachá</small></div>'
+  +(list.length?'<div class="small muted">Especializações em '+esc(s)+' (até 2)</div><div class="row wrap v4-especs" data-max="2" role="group" aria-label="Especializações (até 2)">'+list.map(x=>'<button type="button" class="chip'+(on.includes(x)?' on':'')+'">'+esc(x)+'</button>').join('')+'</div>':'')
+  +'<div class="tiny muted">A especialização só troca o vocabulário e as cenas das suas sessões. Nível, cor e pontuação são os mesmos em todos os setores.</div></div>';
+}
+document.addEventListener('click',e=>{const c=e.target.closest('#v4-setor .chip');if(!c)return;setTimeout(()=>{const v=[...document.querySelectorAll('#v4-setor .chip.on')].map(x=>x.textContent);try{localStorage.setItem('spla_especializacoes',JSON.stringify(v))}catch(_){}},0)});
 function companyName(){
  const c=read('cartaoPaulista');
  if(!c)return '';
@@ -364,7 +378,7 @@ function paintBatalhas(){
  el.replaceChildren();
  const note=document.createElement('p');note.className='v4-rh';note.textContent='Placar de exemplo. Moderado pelo RH da empresa.';
  el.appendChild(note);
- [['Squad × squad','Nexa Logística','Órbitas Tech','4.128','3.994',true],['Departamento × departamento','TI','Finanças','1.240','1.086',true],['Empresa × empresa','Nexa Logística','Atlasul Bank','389','402',false]].forEach(([title,a,b,sa,sb,live])=>{
+ [['Squad × squad','Nexa Logística','Órbitas Tech','4.128','3.994',true],['Setor × setor','Tech','Finance','1.240','1.086',true],['Empresa × empresa','Nexa Logística','Atlasul Bank','389','402',false]].forEach(([title,a,b,sa,sb,live])=>{
   const h=document.createElement('h3');h.textContent=title;el.appendChild(h);
   const line=document.createElement('div');line.className='v4-battleline'+(live?' live':'');
   const left=document.createElement('div');const lb=document.createElement('b');lb.textContent=a;const ls=document.createElement('span');ls.textContent=sa;left.append(lb,ls);
@@ -445,7 +459,7 @@ function paintGroups(){
  const sc=document.querySelector('#c-groups>.scroll');if(!sc||sc.querySelector('.v4-gcovers'))return;
  const seg=sc.querySelector('.cseg');
  const box=document.createElement('div');box.className='v4-gcovers';
- box.innerHTML=[{href:'#c-groups',logo:CO+'logo-nexa.png',name:'Nexa Logística',sub:'Grupo da empresa · 37 colegas'},{href:'#c-groups',logo:CO+'logo-orbitas.png',name:'Órbitas Tech',sub:'TI e Cloud · 638 colegas'},{href:'#leagues',logo:CO+'logo-atlasul.png',name:'Atlasul Bank',sub:'Liga de empresas'},{href:'#c-rooms',logo:CO+'logo-vertice.png',name:'Vértice Cloud',sub:'Salas de texto · Etapa 2'},{href:'#c-groups',logo:CO+'logo-calhau.png',name:'Calhau Indústria',sub:'Indústria e supply · 221 colegas'}].map(g=>'<a class="cover" href="'+g.href+'"><img src="'+g.logo+'" alt=""><b>'+g.name+'</b><small>'+g.sub+'</small></a>').join('');
+ box.innerHTML=[{href:'#c-groups',logo:CO+'logo-nexa.png',name:'Nexa Logística',sub:'Grupo da empresa · 37 colegas'},{href:'#c-groups',logo:CO+'logo-orbitas.png',name:'Órbitas Tech',sub:'Tech · 638 colegas'},{href:'#leagues',logo:CO+'logo-atlasul.png',name:'Atlasul Bank',sub:'Liga de empresas'},{href:'#c-rooms',logo:CO+'logo-vertice.png',name:'Vértice Cloud',sub:'Salas de texto · Etapa 2'},{href:'#c-groups',logo:CO+'logo-calhau.png',name:'Calhau Indústria',sub:'Engineering · 221 colegas'}].map(g=>'<a class="cover" href="'+g.href+'"><img src="'+g.logo+'" alt=""><b>'+g.name+'</b><small>'+g.sub+'</small></a>').join('');
  if(seg)seg.after(box);else sc.prepend(box);
 }
 function commas(root){
@@ -561,8 +575,8 @@ function badgeHtml(kind){
  const p=person(),ready=!!(p.logo&&p.company);
  const face=p.photo?'<img src="'+esc(p.photo)+'" alt="Retrato de '+esc(p.name)+'">':'<span class="quiz-initial">'+esc((p.name||'S').slice(0,1).toUpperCase())+'</span>';
  const logo=p.logo?'<img src="'+esc(p.logo)+'" alt="Logo '+esc(p.company)+'">':'';
- if(kind==='compact')return '<section class="cpi-hero" data-company-ready="'+ready+'"><div class="cpi-kicker"><span>Crachá SPLA</span></div><div class="cpi-idbody"><span class="cpi-avatarwrap"><span class="cpi-avatar">'+face+'</span></span><div><b>'+esc(p.name)+'</b><div class="tiny">'+esc(p.level||level())+'</div></div></div><div class="cpi-company">'+logo+'<div><b>'+esc(p.company||'Sua empresa')+'</b></div></div></section>';
- return '<div class="v4-full"><div class="hero" data-company-ready="'+ready+'"><div class="avatar-wrap"><div class="frame">'+face+'</div></div><div class="name">'+esc(p.name)+'</div><div class="lvl">'+esc((p.level||level()).split('·')[0].trim())+'</div><div class="company">'+logo+'<div class="co">'+esc(p.company||'Sua empresa')+'</div><div class="sub">'+(ready?'No cordão':'A logo entra no cordão')+'</div></div></div></div>';
+ if(kind==='compact')return '<section class="cpi-hero" data-company-ready="'+ready+'"><div class="cpi-kicker"><span>Crachá SPLA</span></div><div class="cpi-idbody"><span class="cpi-avatarwrap"><span class="cpi-avatar">'+face+'</span></span><div><b>'+esc(p.name)+'</b><div class="tiny">'+esc([p.level||level(),setor()].filter(Boolean).join(' · '))+'</div></div></div><div class="cpi-company">'+logo+'<div><b>'+esc(p.company||'Sua empresa')+'</b></div></div></section>';
+ return '<div class="v4-full"><div class="hero" data-company-ready="'+ready+'"><div class="avatar-wrap"><div class="frame">'+face+'</div></div><div class="name">'+esc(p.name)+'</div><div class="lvl">'+esc([(p.level||level()).split('·')[0].trim(),setor()].filter(Boolean).join(' · '))+'</div><div class="company">'+logo+'<div class="co">'+esc(p.company||'Sua empresa')+'</div><div class="sub">'+(ready?'No cordão':'A logo entra no cordão')+'</div></div></div></div>';
 }
 function statsHtml(){
  const g=progress(),mode=rankMode();
@@ -583,7 +597,7 @@ function paintProfile(){
  const sc=document.querySelector('#profile>.scroll');if(!sc)return;
  let host=document.getElementById('v4-profile-badge');
  if(!host){host=document.createElement('div');host.id='v4-profile-badge';sc.prepend(host)}
- host.innerHTML=badgeHtml('full')+'<p class="v4-seen">Assim os colegas veem você na Comunidade.</p>'+hubLinks()+statsHtml();
+ host.innerHTML=badgeHtml('full')+'<p class="v4-seen">Assim os colegas veem você na Comunidade.</p>'+hubLinks()+setorCardHtml()+statsHtml();
 }
 let celeTimer=null, celeLeft=0, celeNext='', celePhase='';
 function celeBox(){

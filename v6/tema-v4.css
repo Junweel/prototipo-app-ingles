@@ -506,3 +506,12 @@ body.m-desk .dside .pvfoot p{background:#0E1730;color:#C5CDDC}
 #base .selo.obra{background:transparent;color:#D7DDE7;border:1px solid rgba(215,221,231,.45)}
 #base .v4-autores p{margin:6px 0 0;font-size:13px;color:#D7DDE7}
 #base .v4-ass{margin:18px 0 8px;text-align:center;font-weight:750;color:#FFC24A}
+
+/* Setor e especializações no Perfil (regra WR 01, 15/12 22:47) */
+#v4-setor{display:grid;gap:10px;padding:16px;margin:14px 0}
+#v4-setor .v4-setor-linha{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#v4-setor .v4-setor-linha b{color:#F5C518;font-size:18px}
+#v4-setor .v4-especs{gap:8px}
+#v4-setor .chip{white-space:normal;text-align:left;background:#1C2C52;color:#F3EBDD;border-color:rgba(243,235,221,.28)}
+#v4-setor .chip.on{background:#F5C518;color:#0B1119;border-color:#F5C518}
+#v4-setor .chip.on::before{color:#0B1119}

@@ -6,7 +6,7 @@ const VOZ=new URL('assets/voz/',document.currentScript.src).href;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q=[
  {id:'objetivo',title:'Para que você quer inglês?',sophia:'Por que o inglês importa para você agora? Pode marcar mais de um.',voz:'q-objetivo',type:'multi',options:['Reuniões e calls','E-mails e tickets','Apresentações','Entrevista','Viagem a trabalho','Conversar no dia a dia com mais confiança']},
- {id:'area',title:'Sua área',sophia:'Sua área ajuda a escolher o vocabulário das primeiras sessões.',voz:'q-area',type:'single',options:['SAP','TI e Cloud','Finanças','Bancos','Indústria','Logística','Saúde','Educação','Outra']},
+ {id:'area',title:'Seu setor',sophia:'Sua área ajuda a escolher o vocabulário das primeiras sessões.',voz:'q-area',type:'single',options:['Tech','Finance','Supply Chain','Sales','People','Marketing','Legal','Health','Engineering','Outro']},
  {id:'nivel',title:'Como você descreveria seu inglês hoje?',sophia:'Como você descreveria seu inglês hoje? Depois a gente mede de verdade no teste de nível. Isto aqui só ajuda a calibrar a primeira semana.',voz:'q-nivel',type:'single',hint:'Isso não é um nível CEFR e não vai para o Crachá como nível medido.',options:['Ainda estou começando','Me viro no básico, com apoio','Dou conta em situações conhecidas','Me comunico bem, com algumas travas','Já uso com naturalidade no trabalho, e quero mais segurança']},
  {id:'trava',title:'O que mais te trava na hora de falar?',sophia:'O que mais te trava na hora de falar? Marque o que for verdade. Não tem resposta errada.',voz:'q-trava',type:'multi',options:['Travo na hora de falar','Entendo, mas não consigo responder','Não acho as palavras com rapidez','Tenho vergonha do sotaque','Tenho medo de errar na frente dos outros','Me falta tempo para praticar','Outra razão']},
  {id:'situacoes',title:'Em quais situações a tensão aparece?',sophia:'Em quais situações a tensão aparece? Assim a primeira semana treina o que você realmente vai viver.',voz:'q-situacoes',type:'multi',hint:'Se quase não trava, escolha as situações em que você quer mais segurança.',options:['Reunião ou call','Apresentação para um grupo','Entrevista','Conversar com nativos','Ligação ou telefone','Conversa informal (small talk)','Pedir a palavra ou interromper com educação','Também trava na escrita']},
@@ -30,7 +30,7 @@ function speak(file){if(!file)return;try{window.SplaDialogueAudio&&window.SplaDi
 function go(hash){if(location.hash==='#'+hash){window.show&&window.show(hash)}else location.hash=hash}
 function reviewOn(){try{sessionStorage.setItem('spla_review','1')}catch(_){}}
 function sample(){
- answers={objetivo:['Reuniões e calls','Entrevista'],area:'SAP',nivel:'Dou conta em situações conhecidas',trava:['Travo na hora de falar','Não acho as palavras com rapidez','Tenho medo de errar na frente dos outros'],situacoes:['Reunião ou call','Entrevista'],tempo:'25 minutos',momentos:['No deslocamento','À noite, em casa'],interesses:['Situações reais do meu trabalho','São Paulo e cultura da cidade'],experiencia:'Apps por conta própria',confianca:'2'};
+ answers={objetivo:['Reuniões e calls','Entrevista'],area:'Tech',nivel:'Dou conta em situações conhecidas',trava:['Travo na hora de falar','Não acho as palavras com rapidez','Tenho medo de errar na frente dos outros'],situacoes:['Reunião ou call','Entrevista'],tempo:'25 minutos',momentos:['No deslocamento','À noite, em casa'],interesses:['Situações reais do meu trabalho','São Paulo e cultura da cidade'],experiencia:'Apps por conta própria',confianca:'2'};
  persist();
 }
 function canDo(p){
@@ -45,7 +45,7 @@ function canDo(p){
 }
 function plan(){
  const obj=selected('objetivo'),trava=selected('trava'),sit=selected('situacoes'),int=selected('interesses'),mom=selected('momentos');
- const conf=Number(answers.confianca||'3'),area=answers.area||'sua área',tempo=answers.tempo||'25 minutos',exp=answers.experiencia||'';
+ const conf=Number(answers.confianca||'3'),area=(answers.area&&answers.area!=='Outro')?answers.area:'sua área',tempo=answers.tempo||'25 minutos',exp=answers.experiencia||'';
  const focos=[],principios=[];
  const low=conf<=3||trava.some(t=>['Travo na hora de falar','Tenho medo de errar na frente dos outros','Tenho vergonha do sotaque'].includes(t));
  if(low){focos.push('Confiança na fala: prática segura. Errar faz parte, e a Marie corrige só os alvos do dia, com a pista antes da resposta.');principios.push(['Ansiedade em língua estrangeira','Horwitz, Horwitz e Cope, 1986','porque a trava na fala é o que você pediu para cuidar.'])}
@@ -68,7 +68,7 @@ function badge(p,who){
   <div class="avatar-wrap"><div class="frame"><span class="quiz-initial">${esc(initial(who))}</span></div></div>
   <div class="name">${esc(who||'Seu nome')}</div>
   <div class="quiz-facts">
-   <div><span>Área</span><b>${esc(p.area)}</b></div>
+   <div><span>Setor</span><b>${esc(p.area)}</b></div>
    <div><span>Objetivo</span><b>${esc(obj)}</b></div>
    <div><span>Ritmo</span><b>${esc(p.tempo)}/dia</b></div>
    <div><span>Nível</span><b>A medir no teste</b></div>

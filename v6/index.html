@@ -1049,10 +1049,11 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
       <div class="row wrap" style="gap:8px">
         <button class="chip on">Reuniões e calls</button><button class="chip on">E-mails e tickets</button><button class="chip">Apresentações</button><button class="chip">Entrevista</button><button class="chip">Viagem a trabalho</button>
       </div>
-      <div class="sec">Sua área</div>
-      <div class="row wrap" style="gap:8px">
-        <button class="chip on">SAP</button><button class="chip">TI &amp; Cloud</button><button class="chip">Finanças</button><button class="chip">Bancos</button><button class="chip">Indústria</button><button class="chip">Logística</button><button class="chip">Outra</button>
+      <div class="sec">Seu setor</div>
+      <div class="row wrap" style="gap:8px" data-one="1" role="group" aria-label="Seu setor (escolha 1)">
+        <button class="chip on">Tech</button><button class="chip">Finance</button><button class="chip">Supply Chain</button><button class="chip">Sales</button><button class="chip">People</button><button class="chip">Marketing</button><button class="chip">Legal</button><button class="chip">Health</button><button class="chip">Engineering</button><button class="chip">Outro</button>
       </div>
+      <div class="tiny muted" style="margin:6px 2px 0">As especializações (até 2, como ERP &amp; Sistemas, Banking ou Logistics) você escolhe depois, no Perfil.</div>
       <div class="sec">Quanto tempo por dia, de verdade?</div>
       <div class="tabs2"><button>15 min</button><button class="on">25 min</button><button>30 min</button></div>
       <div class="sec">Como você se sente falando inglês?</div>
@@ -1108,7 +1109,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
       <div style="text-align:center"><div class="char" data-who="lili" data-size="88"></div>
       <h2 class="h2" style="margin-top:10px">Pronto<span data-nome-virgula></span>. Seu plano está feito.</h2></div>
       <div class="card">
-        <div class="row between" style="margin-bottom:10px"><span class="muted small">Objetivo</span><b>Reuniões + e-mails · SAP</b></div>
+        <div class="row between" style="margin-bottom:10px"><span class="muted small">Objetivo</span><b>Reuniões + e-mails · Tech</b></div>
         <div class="row between" style="margin-bottom:10px"><span class="muted small">Ritmo</span><b>25–30 min por dia</b></div>
         <div class="row between"><span class="muted small">Ponto de partida <span class="tag y">provisório</span></span><b style="white-space:nowrap">Fala A2 · Escuta B1</b></div>
       </div>
@@ -1135,7 +1136,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
         <button class="story" data-go="d-call"><span class="ring"><span class="char" data-who="sophia" data-size="58" data-plain="1"></span></span>Bate-papo</button>
         <button class="story" data-go="d-warm"><span class="ring k"><span class="char" data-who="erick" data-size="58" data-plain="1"></span></span>Aquecimento</button>
         <button class="story" data-go="progress"><span class="ring r"><span class="char" data-who="lili" data-size="58" data-plain="1"></span></span>Relatório</button>
-        <button class="story" data-go="c-groups"><span class="ring seen"><span class="grpav">FI/CO</span></span>Grupo SAP</button>
+        <button class="story" data-go="c-groups"><span class="ring seen"><span class="grpav">Tech</span></span>Grupo Tech</button>
         <button class="story" data-go="c-challenge"><span class="ring seen"><span class="grpav" style="background:var(--yellow);color:var(--on-y,#0B1119)"><svg class="i " aria-hidden="true"><use href="#i-flag"/></svg></span></span>Desafio</button>
       </div>
       <div class="cols">
@@ -1171,10 +1172,10 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
             <span style="flex:1"><b>3 cards vencem hoje</b><span class="small muted" style="display:block">~2 min · entram no aquecimento com o Alan</span></span><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg>
           </button>
           <div class="stat3"><div><b>74</b>min nesta semana</div><div><b>5</b>can-dos</div><div><b>41/48</b>lembradas em 7 dias</div></div>
-          <button class="match homematch" data-go="leagues" aria-label="Liga da semana: SAP 412 contra TI e Cloud 398. Sua contribuição: 360 VOZ">
+          <button class="match homematch" data-go="leagues" aria-label="Liga da semana: Tech 412 contra Sales 398. Sua contribuição: 360 VOZ">
             <span class="row between" style="width:100%"><span class="eyebrow" style="color:var(--yellow)">Liga · semana 2 de 4</span><span class="tiny" style="color:var(--muted-dk)">exemplo fictício</span></span>
-            <span class="score2 sm"><span class="tm me"><span class="tmark">SAP</span><b>412</b></span><span class="vs2">×</span><span class="tm"><span class="tmark">TI</span><b>398</b></span></span>
-            <span class="tiny" style="color:var(--muted-dk);display:block;text-align:center">SAP 2ª na Série A · média por membro ativo</span>
+            <span class="score2 sm"><span class="tm me"><span class="tmark">Tech</span><b>412</b></span><span class="vs2">×</span><span class="tm"><span class="tmark">Sales</span><b>398</b></span></span>
+            <span class="tiny" style="color:var(--muted-dk);display:block;text-align:center">Tech em 2º na Série A · média por membro ativo</span>
             <span class="contrib"><span>Sua contribuição</span><b>360 VOZ</b><span class="tiny">esta semana · hoje +120</span></span>
           </button>
         </div>
@@ -1357,7 +1358,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
       </div>
       <div class="card">
         <div class="row between" style="margin-bottom:4px"><b>O que você praticou</b><span class="tag">18 min</span></div>
-        <div class="capline"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg> <b>+40 VOZ</b> para a SAP · missão concluída</div>
+        <div class="capline"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg> <b>+40 VOZ</b> para a equipe Tech · missão concluída</div>
         <div class="prow"><span class="row"><span class="ck"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg></span>12 cards lembrados</span></div>
         <div class="prow"><span class="row"><span class="ck"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg></span>Revisões em dia</span></div>
         <div class="prow"><span class="row"><span class="ck"><svg class="i sm" aria-hidden="true"><use href="#i-check"/></svg></span>Autocorreção depois da pista</span></div>
@@ -1420,19 +1421,19 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
         <div class="c-main">
           <!-- ÁREA -->
           <div data-lgp="area">
-            <div class="match" aria-label="Confronto da semana: SAP 412 contra TI e Cloud 398">
+            <div class="match" aria-label="Confronto da semana: Tech 412 contra Sales 398">
               <div class="row between"><span class="eyebrow" style="color:var(--yellow)">Confronto da semana · Série A</span><span class="tag" style="background:rgba(243,235,221,.14);color:var(--cream)">faltam 3 dias</span></div>
-              <div class="mtitle">SAP × TI &amp; Cloud — semana 2</div>
+              <div class="mtitle">Tech × Sales, semana 2</div>
               <div class="score2">
-                <div class="tm me"><span class="tmark">SAP</span><b>412</b><span>38 ativos</span></div>
+                <div class="tm me"><span class="tmark">Tech</span><b>412</b><span>38 ativos</span></div>
                 <div class="vs2">×</div>
-                <div class="tm"><span class="tmark">TI</span><b>398</b><span>52 ativos</span></div>
+                <div class="tm"><span class="tmark">Sales</span><b>398</b><span>52 ativos</span></div>
               </div>
               <div class="mbar" aria-hidden="true"><i style="width:51%"></i></div>
               <div class="tiny" style="color:var(--muted-dk);text-align:center;margin-top:8px">Média de VOZ por membro ativo nesta semana · justo para equipes de qualquer tamanho</div>
             </div>
             <div class="card mycontrib">
-              <div class="row between"><b>Sua contribuição para a SAP</b><span class="tag y">só você vê</span></div>
+              <div class="row between"><b>Sua contribuição para a equipe Tech</b><span class="tag y">só você vê</span></div>
               <div class="row" style="gap:16px;margin-top:10px;align-items:flex-end"><div><div class="big">360</div><div class="tiny muted">VOZ nesta semana</div></div><div class="small muted" style="flex:1">3 sessões completas · 2 dias de revisões em dia · 1 can-do. A média da equipe sobe com cada sessão sua.</div></div>
               <div class="bar" style="margin-top:12px"><i style="width:60%"></i></div><div class="tiny muted" style="margin-top:6px">Teto diário: 200 VOZ · hoje: 120 de 200</div>
             </div>
@@ -1441,12 +1442,12 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
               <table class="ltab">
                 <thead><tr><th>#</th><th>Equipe</th><th title="pontos de confronto">Pts</th><th title="média de VOZ por membro ativo">Média</th></tr></thead>
                 <tbody>
-                  <tr><td>1</td><td><b>Faria Limers</b><small>Investment Banking · 21 ativos</small></td><td>3</td><td>431</td></tr>
-                  <tr class="me"><td>2</td><td><b>SAP</b><small>sua equipe · 38 ativos</small></td><td>3</td><td>412</td></tr>
-                  <tr><td>3</td><td><b>TI &amp; Cloud</b><small>52 ativos</small></td><td>1</td><td>398</td></tr>
-                  <tr><td>4</td><td><b>Mercado Financeiro/Bancos</b><small>33 ativos</small></td><td>1</td><td>377</td></tr>
-                  <tr class="dn"><td>5</td><td><b>Logística</b><small>19 ativos</small></td><td>0</td><td>352</td></tr>
-                  <tr class="dn"><td>6</td><td><b>Indústria</b><small>24 ativos</small></td><td>0</td><td>340</td></tr>
+                  <tr><td>1</td><td><b>Finance</b><small>squad Faria Limers · 21 ativos</small></td><td>3</td><td>431</td></tr>
+                  <tr class="me"><td>2</td><td><b>Tech</b><small>sua equipe · 38 ativos</small></td><td>3</td><td>412</td></tr>
+                  <tr><td>3</td><td><b>Sales</b><small>52 ativos</small></td><td>1</td><td>398</td></tr>
+                  <tr><td>4</td><td><b>People</b><small>33 ativos</small></td><td>1</td><td>377</td></tr>
+                  <tr class="dn"><td>5</td><td><b>Supply Chain</b><small>19 ativos</small></td><td>0</td><td>352</td></tr>
+                  <tr class="dn"><td>6</td><td><b>Engineering</b><small>24 ativos</small></td><td>0</td><td>340</td></tr>
                 </tbody>
               </table>
               <div class="ltleg"><span><i class="k"></i>Campeã da temporada</span><span><i class="r"></i>Os 2 últimos caem para a Série B</span></div>
@@ -1485,12 +1486,12 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
           <div class="note"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg><span><b>O desafio é da equipe.</b> No piloto, a competição é coletiva e opcional, sem posição de pessoas. O total de VOZ fica só com você. Erros nunca tiram VOZ.</span></div>
           <button class="card row" style="gap:12px;width:100%;text-align:left" data-go="season-end">
             <span class="badge-mini" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Selo de reconhecimento"><circle cx="50" cy="50" r="48" fill="url(#pv-y)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#0B1119" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="#0B1119"/><circle cx="50" cy="50" r="29" fill="none" stroke="#F5C518" stroke-width="1.2"/><text x="50" y="47" text-anchor="middle" font-family="SPLA Sans,sans-serif" font-weight="800" font-size="17" fill="#F3EBDD">T2</text><text x="50" y="62" text-anchor="middle" font-family="SPLA Sans,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1" fill="#F5C518">CONSTANTE</text></svg></span>
-            <span style="flex:1"><b>Fim da temporada 2</b><span class="small muted" style="display:block">SAP 2º lugar · sua contribuição e seu reconhecimento</span></span><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg>
+            <span style="flex:1"><b>Fim da temporada 2</b><span class="small muted" style="display:block">Tech em 2º lugar · sua contribuição e seu reconhecimento</span></span><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg>
           </button>
           <div class="say k"><div class="char" data-who="erick" data-size="48"></div><div class="bub"><div class="who">Alan</div>A conta é simples: média por membro ativo. Uma sessão completa sua vale o mesmo que a de qualquer colega, em qualquer nível.</div></div>
           <div class="card">
             <div class="row" style="gap:10px;margin-bottom:10px"><span class="av y">J</span><span class="muted" style="font-weight:700">+</span><span class="av">R</span><div style="flex:1"><b>Você + Rafa</b><div class="small muted">exercícios em dupla: 300 cards juntos</div></div><span class="tag">coop</span></div>
-            <div class="bar"><i style="width:70%"></i></div><div class="tiny muted" style="margin-top:6px">210 de 300 · a VOZ da dupla conta para a SAP</div>
+            <div class="bar"><i style="width:70%"></i></div><div class="tiny muted" style="margin-top:6px">210 de 300 · a VOZ da dupla conta para a equipe Tech</div>
           </div>
           <div class="card">
             <div class="row between"><b>Squad Finanças · Nexa</b><span class="small muted">12 pessoas</span></div>
@@ -1543,9 +1544,9 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
       <div class="exb">Equipes e números fictícios · dados de exemplo</div>
       <div class="match" style="text-align:center">
         <span class="eyebrow" style="color:var(--yellow)">Resultado da equipe · Série A</span>
-        <div class="mtitle" style="font-size:26px">SAP terminou em 2º lugar</div>
+        <div class="mtitle" style="font-size:26px">Tech terminou em 2º lugar</div>
         <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><span class="tag y">10 pts em 4 confrontos</span><span class="tag" style="background:rgba(243,235,221,.14);color:var(--cream)">permanece na Série A</span></div>
-        <div class="tiny" style="color:var(--muted-dk);margin-top:10px">Campeã: Faria Limers · Caem para a Série B: Logística e Indústria</div>
+        <div class="tiny" style="color:var(--muted-dk);margin-top:10px">Campeã: Finance (squad Faria Limers) · Caem para a Série B: Supply Chain e Engineering</div>
       </div>
       <div class="card" style="text-align:center">
         <div class="badge-big" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Selo de reconhecimento"><circle cx="50" cy="50" r="48" fill="url(#pv-y)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#0B1119" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="#0B1119"/><circle cx="50" cy="50" r="29" fill="none" stroke="#F5C518" stroke-width="1.2"/><text x="50" y="47" text-anchor="middle" font-family="SPLA Sans,sans-serif" font-weight="800" font-size="17" fill="#F3EBDD">T2</text><text x="50" y="62" text-anchor="middle" font-family="SPLA Sans,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1" fill="#F5C518">CONSTANTE</text></svg></div>
@@ -1553,7 +1554,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
         <div class="small muted">Reconhecimento da temporada 2 · praticou em 4 de 4 semanas</div>
       </div>
       <div class="card">
-        <div class="sec" style="margin-top:0">Sua contribuição para a SAP <span class="tag y">só você vê</span></div>
+        <div class="sec" style="margin-top:0">Sua contribuição para a equipe Tech <span class="tag y">só você vê</span></div>
         <div class="stat3"><div><b>1.480</b>VOZ na temporada</div><div><b>16</b>sessões completas</div><div><b>4</b>can-dos novos</div></div>
         <div class="small muted">Você foi membro ativo nas 4 semanas. Sem comparação com colegas: aqui só aparece o que <b>você</b> fez.</div>
       </div>
@@ -1614,11 +1615,11 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
       <div id="oRotaHero"></div>
       <div class="row" style="gap:14px;margin:8px 0 16px">
         <div class="av y" style="width:68px;height:68px;font-size:26px;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)">J</div>
-        <div><h2 style="font-size:23px">Joël</h2><div class="small muted">A2+/B1 medido · SAP FI/CO · 25–30 min por dia</div></div>
+        <div><h2 style="font-size:23px">Joël</h2><div class="small muted">A2+/B1 medido · Tech · 25–30 min por dia</div></div>
       </div>
       <button class="card capcard" data-go="capital">
         <span class="row between" style="width:100%"><span class="eyebrow" style="color:var(--yellow)">Sua VOZ · temporada 3</span><span class="tag" style="background:rgba(243,235,221,.14);color:var(--cream)">só você vê</span></span>
-        <span class="row" style="gap:18px;align-items:flex-end;margin-top:6px"><span class="big" style="color:var(--cream)">640</span><span class="small" style="color:var(--muted-dk);flex:1">para a equipe <b style="color:var(--cream)">SAP</b> · Série A · 2º lugar<br>Esta semana: 360 · hoje: +120</span></span>
+        <span class="row" style="gap:18px;align-items:flex-end;margin-top:6px"><span class="big" style="color:var(--cream)">640</span><span class="small" style="color:var(--muted-dk);flex:1">para a equipe <b style="color:var(--cream)">Tech</b> · Série A · 2º lugar<br>Esta semana: 360 · hoje: +120</span></span>
         <span class="small" style="color:var(--yellow);text-decoration:underline;text-underline-offset:3px;margin-top:8px;display:block">Como funciona a VOZ ›</span>
       </button>
       <div id="oOfensiva"></div>
@@ -1753,7 +1754,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
     <div class="dhead"><button class="ib" data-go="home" aria-label="Fechar sessão"><svg class="i " aria-hidden="true"><use href="#i-x"/></svg></button><span class="ttl">Sessão diária · 27 min</span><span class="tag k">Etapa 4 de 4</span></div>
     <div class="dflow" data-step="4" data-p="60%"></div>
     <div class="scroll">
-      <div class="say r" style="margin-top:4px"><div class="char" data-who="lili" data-size="60"></div><div class="bub"><div class="who">Fechamento com a Kath</div><span class="tiny muted" style="display:block">exemplo abaixo; seu resumo real vem primeiro</span>Bom trabalho hoje, Joël: <b>+120 VOZ para a SAP</b>. Abaixo, o que aconteceu na sessão, sem enfeite.</div></div>
+      <div class="say r" style="margin-top:4px"><div class="char" data-who="lili" data-size="60"></div><div class="bub"><div class="who">Fechamento com a Kath</div><span class="tiny muted" style="display:block">exemplo abaixo; seu resumo real vem primeiro</span>Bom trabalho hoje, Joël: <b>+120 VOZ para a equipe Tech</b>. Abaixo, o que aconteceu na sessão, sem enfeite.</div></div>
       <div class="cols">
         <div class="c-main">
           <div id="oReal"></div>
@@ -1765,7 +1766,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
           </div>
           <div class="capsum" aria-label="VOZ da sessão">
             <div class="row between"><span class="eyebrow">VOZ da sessão</span><button class="lnk" data-go="capital" style="font-size:13px">como funciona</button></div>
-            <div class="capbig">+120 VOZ para a SAP</div>
+            <div class="capbig">+120 VOZ para a equipe Tech</div>
             <div class="caprow"><span>Sessão diária completa</span><b>+80</b></div>
             <div class="caprow"><span>Conversa com a Marie concluída</span><b>+20</b></div>
             <div class="caprow"><span>Revisões no dia do vencimento</span><b>+20</b></div>
@@ -1820,7 +1821,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
         <div class="rxs"><button class="rx">👏 Parabéns <b>9</b></button><button class="rx">💪 Boa! <b>4</b></button><a class="rx" href="#c-challenge" style="margin-left:auto">Responder ›</a></div>
       </div>
       <div class="post">
-        <div class="row" style="gap:10px"><span class="av">M</span><div style="flex:1"><b>Marina C.</b> <span class="tiny muted">(exemplo)</span><div class="meta">SAP FI/CO · B1 · há 2 h</div></div></div>
+        <div class="row" style="gap:10px"><span class="av">M</span><div style="flex:1"><b>Marina C.</b> <span class="tiny muted">(exemplo)</span><div class="meta">Tech · ERP &amp; Sistemas · B1 · há 2 h</div></div></div>
         <div class="bd">Concluiu a missão <b>"Explicar um atraso no fechamento mensal"</b></div>
         <div class="rxs"><button class="rx on">👏 Parabéns <b>15</b></button><button class="rx">💪 Boa! <b>6</b></button><button class="rx">🎯 Mandou bem <b>3</b></button></div>
       </div>
@@ -1854,13 +1855,13 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
         <div class="bar" style="background:rgba(243,235,221,.16)"><i style="width:64%"></i></div>
         <div class="tiny" style="color:var(--muted-dk);margin-top:6px">Meta da semana: 64 de 100 sessões completas</div>
       </div>
-      <div class="sec">Grupos por área</div>
+      <div class="sec">Grupos por setor</div>
       <div class="card" style="padding:2px 14px">
-        <div class="grp"><div class="ico">FI</div><div style="flex:1"><b>SAP FI/CO</b><div class="small muted">412 membros · 1.240 cards esta semana</div></div><button class="jb in">Participando</button></div>
-        <div class="grp"><div class="ico">TI</div><div style="flex:1"><b>TI &amp; Cloud</b><div class="small muted">638 membros · 2.015 cards esta semana</div></div><button class="jb">Participar</button></div>
-        <div class="grp"><div class="ico">MF</div><div style="flex:1"><b>Mercado Financeiro</b><div class="small muted">295 membros · 870 cards esta semana</div></div><button class="jb">Participar</button></div>
-        <div class="grp"><div class="ico">BC</div><div style="flex:1"><b>Bancos &amp; Compliance</b><div class="small muted">184 membros · 512 cards esta semana</div></div><button class="jb">Participar</button></div>
-        <div class="grp"><div class="ico">IN</div><div style="flex:1"><b>Indústria &amp; Supply Chain</b><div class="small muted">221 membros · 640 cards esta semana</div></div><button class="jb">Participar</button></div>
+        <div class="grp"><div class="ico">TE</div><div style="flex:1"><b>Tech</b><div class="small muted">1.050 membros · 1.240 cards esta semana</div></div><button class="jb in">Participando</button></div>
+        <div class="grp"><div class="ico">SA</div><div style="flex:1"><b>Sales</b><div class="small muted">638 membros · 2.015 cards esta semana</div></div><button class="jb">Participar</button></div>
+        <div class="grp"><div class="ico">FI</div><div style="flex:1"><b>Finance</b><div class="small muted">479 membros · 870 cards esta semana</div></div><button class="jb">Participar</button></div>
+        <div class="grp"><div class="ico">PE</div><div style="flex:1"><b>People</b><div class="small muted">184 membros · 512 cards esta semana</div></div><button class="jb">Participar</button></div>
+        <div class="grp"><div class="ico">SC</div><div style="flex:1"><b>Supply Chain</b><div class="small muted">221 membros · 640 cards esta semana</div></div><button class="jb">Participar</button></div>
       </div>
       <div class="say k"><div class="char" data-who="erick" data-size="44"></div><div class="bub"><div class="who">Alan</div>Nos grupos a gente soma esforço. No desafio, a squad soma pela média de VOZ da equipe, sem expor o total nem a posição de cada pessoa.</div></div>
       </div>
@@ -1885,7 +1886,7 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
       </div>
       <div class="sec">Respostas do seu grupo <span class="tiny muted" style="font-weight:500">exemplos fictícios</span></div>
       <div id="chlist">
-        <div class="post"><div class="row" style="gap:10px"><span class="av">M</span><div><b>Marina C.</b><div class="meta">SAP FI/CO · B1</div></div></div><div class="bd">"We're running behind on the month-end close. We're waiting for two bank statements. I'll send the report by Thursday."</div><div class="rxs"><button class="rx">👏 Parabéns <b>7</b></button><button class="rx">💪 Boa! <b>5</b></button></div></div>
+        <div class="post"><div class="row" style="gap:10px"><span class="av">M</span><div><b>Marina C.</b><div class="meta">Tech · ERP &amp; Sistemas · B1</div></div></div><div class="bd">"We're running behind on the month-end close. We're waiting for two bank statements. I'll send the report by Thursday."</div><div class="rxs"><button class="rx">👏 Parabéns <b>7</b></button><button class="rx">💪 Boa! <b>5</b></button></div></div>
         <div class="post"><div class="row" style="gap:10px"><span class="av y">R</span><div><b>Rafael T.</b><div class="meta">TI &amp; Cloud · A2</div></div></div><div class="bd">"Sorry, the server was down yesterday. Could you give me one more day?"</div><div class="rxs"><button class="rx">👏 Parabéns <b>4</b></button><button class="rx">💪 Boa! <b>6</b></button></div></div>
       </div>
       <div class="note"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg><span>Ninguém é corrigido em público. Respostas com dados pessoais ou de clientes são bloqueadas antes de publicar.</span></div>
@@ -1904,10 +1905,10 @@ body.m-frame{background-color:var(--s-cream,var(--cream));background-image:var(-
       <div class="sec">Salas de texto por nível e área</div>
       <div class="card" style="padding:2px 14px">
         <div class="grp"><div class="ico">A2</div><div style="flex:1"><b>TI &amp; Cloud</b><div class="small muted">12 online · só texto, em inglês</div></div><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg></div>
-        <div class="grp"><div class="ico" style="background:var(--yellow)">B1</div><div style="flex:1"><b>SAP FI/CO</b><div class="small muted">18 online · aberta abaixo</div></div><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg></div>
+        <div class="grp"><div class="ico" style="background:var(--yellow)">B1</div><div style="flex:1"><b>Tech · ERP &amp; Sistemas</b><div class="small muted">18 online · aberta abaixo</div></div><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg></div>
         <div class="grp"><div class="ico">B1</div><div style="flex:1"><b>Mercado Financeiro</b><div class="small muted">9 online</div></div><svg class="i " aria-hidden="true"><use href="#i-chev"/></svg></div>
       </div>
-      <div class="sec">Prévia · Sala B1 · SAP FI/CO <span class="tiny muted" style="font-weight:500">exemplo</span></div>
+      <div class="sec">Prévia · Sala B1 · Tech · ERP &amp; Sistemas <span class="tiny muted" style="font-weight:500">exemplo</span></div>
       <div class="rm"><div class="char" data-who="sophia" data-size="36"></div><div class="bb"><div class="n"><span>Marie · IA · puxa conversa</span></div>What's the trickiest SAP term to explain in English to a non-SAP colleague?</div></div>
       <div class="rm"><span class="av">M</span><div class="bb"><div class="n"><span>Marina C. (exemplo)</span><button class="repb"><svg class="i sm" aria-hidden="true"><use href="#i-flag"/></svg> Denunciar</button></div>For me it's "cost center". I usually say it's like a budget bucket for a team.</div></div>
       <div class="rm"><span class="av r">L</span><div class="bb"><div class="n"><span>Lucas A. (exemplo)</span><button class="repb"><svg class="i sm" aria-hidden="true"><use href="#i-flag"/></svg> Denunciar</button></div>"Posting period"! People think it's about social media.</div></div>
@@ -1953,11 +1954,11 @@ section.cp-mock .tabbar{display:none!important}
 @media(min-width:759px) and (max-width:1023px){section.cp-mock{margin-top:0;top:0;max-width:700px;border:1px solid var(--line)}}
 @media(min-width:1024px){section.cp-mock{left:calc(50% - 259px)}.cp-phone section.cp-mock{left:0}}
 </style>
-<section class="screen cp-mock" id="cartao-paulista" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cartao-paulista.html?v=20261215-vitrine" title="Crachá SPLA" style="width:1080px;height:2340px;border:0"></iframe></div></section>
-<section class="screen cp-mock" id="cp-status-picker" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-status-picker.html?v=20261215-vitrine" title="cp-status-picker" style="width:1080px;height:2340px;border:0"></iframe></div></section>
-<section class="screen cp-mock" id="cp-divisions" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-divisions.html?v=20261215-vitrine" title="cp-divisions" style="width:1080px;height:2340px;border:0"></iframe></div></section>
-<section class="screen cp-mock" id="cp-liga" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-liga.html?v=20261215-vitrine" title="cp-liga" style="width:1080px;height:2340px;border:0"></iframe></div></section>
-<section class="screen cp-mock" id="cp-edit" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-edit.html?v=20261215-vitrine" title="cp-edit" style="width:1080px;height:2340px;border:0"></iframe></div></section>
+<section class="screen cp-mock" id="cartao-paulista" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cartao-paulista.html?v=20261216-setores2" title="Crachá SPLA" style="width:1080px;height:2340px;border:0"></iframe></div></section>
+<section class="screen cp-mock" id="cp-status-picker" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-status-picker.html?v=20261216-setores2" title="cp-status-picker" style="width:1080px;height:2340px;border:0"></iframe></div></section>
+<section class="screen cp-mock" id="cp-divisions" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-divisions.html?v=20261216-setores2" title="cp-divisions" style="width:1080px;height:2340px;border:0"></iframe></div></section>
+<section class="screen cp-mock" id="cp-liga" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-liga.html?v=20261216-setores2" title="cp-liga" style="width:1080px;height:2340px;border:0"></iframe></div></section>
+<section class="screen cp-mock" id="cp-edit" data-tab="profile"><div class="cp-stage"><iframe src="../cartao-paulista/cp-edit.html?v=20261216-setores2" title="cp-edit" style="width:1080px;height:2340px;border:0"></iframe></div></section>
 
   <!-- SOBRE (marca, créditos) -->
     <!-- ===================== v6 · CICLO MEMÓRIA → USO → AVALIAÇÃO ===================== -->
@@ -2148,7 +2149,7 @@ section.cp-mock .tabbar{display:none!important}
     <div class="shead"><button class="ib" data-go="home" aria-label="Voltar"><svg class="i " aria-hidden="true"><use href="#i-back"/></svg></button><span class="ttl">Sobre</span></div>
     <div class="scroll">
       <div class="narrow">
-      <div class="about-hero"><span class="logo on-dark" style="font-size:26px;gap:.7em" role="img" aria-label="São Paulo Languages Academy"><svg class="mk" style="width:2.05em;height:2.05em;fill:#FBF8F1" aria-hidden="true"><use href="#mk8"/></svg><span class="wm" aria-hidden="true"><b>São Paulo</b><span>Languages Academy</span></span></span><p style="margin-top:16px;color:var(--muted-dk);font-size:15px;padding-bottom:22px">Inglês profissional para quem trabalha em São Paulo e no Brasil: TI/SAP, bancos, finanças, indústria e escritórios. SPLA.</p></div>
+      <div class="about-hero"><span class="logo on-dark" style="font-size:26px;gap:.7em" role="img" aria-label="São Paulo Languages Academy"><svg class="mk" style="width:2.05em;height:2.05em;fill:#FBF8F1" aria-hidden="true"><use href="#mk8"/></svg><span class="wm" aria-hidden="true"><b>São Paulo</b><span>Languages Academy</span></span></span><p style="margin-top:16px;color:var(--muted-dk);font-size:15px;padding-bottom:22px">Inglês profissional para quem trabalha em São Paulo e no Brasil, em 9 setores: Tech, Finance, Supply Chain, Sales, People, Marketing, Legal, Health e Engineering. Dentro do setor, você escolhe até 2 especializações, como ERP &amp; Sistemas (SAP, TOTVS, Oracle, Salesforce). SPLA.</p></div>
       <div class="card">
         <div class="sec" style="margin-top:0">Como funciona</div>
         <div class="spla-cmt" style="margin-top:0"><b>Sua voz em movimento.</b> Inglês para falar no trabalho, na viagem e na vida, cena a cena. Começa na call. Não termina nela. O Método Voz em Movimento, da SPLA, transforma a pesquisa publicada sobre aprendizagem de línguas em prática curta, todos os dias.</div>
@@ -2515,8 +2516,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#repdim')||e.target.closest('#repsend')){const sent=!!e.target.closest('#repsend');document.getElementById('repdim').style.display='none';document.getElementById('repsheet').style.display='none';if(sent){const reason=(document.querySelector('#repsheet .rsn.on')||{}).textContent||'';try{const log=JSON.parse(localStorage.getItem('spla_reports')||'[]');log.push({reason:reason,at:Date.now()});localStorage.setItem('spla_reports',JSON.stringify(log.slice(-20)));toast('Denúncia anotada neste navegador. Este protótipo não envia a denúncia para fora.');}catch(err){toast('Não deu para anotar a denúncia neste navegador.')}}return;}
   if(e.target.closest('#chsend')){const v=document.getElementById('chans').value.trim();if(!v)return;
     const d=document.createElement('div');d.className='post mine';
-    d.innerHTML=`<div class="row" style="gap:10px"><span class="av y">J</span><div><b>Você</b><div class="meta">SAP FI/CO · A2+ · agora · visível ao seu grupo</div></div></div><div class="bd"></div><div class="tiny muted">Feedback privado da Marie: disponível só para você em Praticar.</div>`;
-    d.querySelector('.bd').textContent='"'+v+'"';document.getElementById('chlist').prepend(d);document.getElementById('chans').value='';toast('Resposta publicada no grupo SAP FI/CO.');return;}
+    d.innerHTML=`<div class="row" style="gap:10px"><span class="av y">J</span><div><b>Você</b><div class="meta">Tech · ERP &amp; Sistemas · A2+ · agora · visível ao seu grupo</div></div></div><div class="bd"></div><div class="tiny muted">Feedback privado da Marie: disponível só para você em Praticar.</div>`;
+    d.querySelector('.bd').textContent='"'+v+'"';document.getElementById('chlist').prepend(d);document.getElementById('chans').value='';toast('Resposta publicada no grupo Tech.');return;}
   const sy=e.target.closest('[data-say]'); if(sy){speakEN(sy.dataset.say,+sy.dataset.rate||1,sy.dataset.speaker||'E');return;}
   const tt=e.target.closest('[data-toast]'); if(tt){toast(tt.dataset.toast);return;}
   if(e.target.closest('#pronagain')){toast('Pode falar: a análise é feita na hora (simulado). Nada é gravado.');return;}
@@ -2569,7 +2570,10 @@ document.addEventListener('click',e=>{
   const chip=e.target.closest('.chip,.tabs2 button,.conf button,.lvl,.tog');
   if(chip){
     if(chip.classList.contains('tog')){chip.classList.toggle('on');chip.setAttribute('aria-pressed',chip.classList.contains('on'));return;}
-    if(chip.classList.contains('chip')){chip.classList.toggle('on');return;}
+    if(chip.classList.contains('chip')){const g=chip.parentElement;
+      if(g.dataset.one){[...g.children].forEach(c=>c.classList.toggle('on',c===chip));return;}
+      if(g.dataset.max&&!chip.classList.contains('on')&&g.querySelectorAll('.chip.on').length>=+g.dataset.max){toast('Até '+g.dataset.max+' especializações. Desmarque uma para trocar.');return;}
+      chip.classList.toggle('on');return;}
     [...chip.parentElement.children].forEach(c=>c.classList.remove('on')); chip.classList.add('on');
     if(chip.dataset.lg){document.querySelectorAll('[data-lgp]').forEach(p=>p.hidden=p.dataset.lgp!==chip.dataset.lg);[...chip.parentElement.children].forEach(c=>c.setAttribute('aria-selected',c===chip));}
   }
@@ -2720,7 +2724,7 @@ const EPS=[
    {pt:"Você pode repetir, por favor?",en:"Could you say that again, please?",x:["saying","it"],hint:"Repetir = say that again."},
    {pt:"Você pode me mandar o relatório?",en:"Could you send me the report?",hint:"Could you + send + me + the report."},
    {pt:"Você pode falar mais devagar?",en:"Could you speak more slowly?",hint:"Mais devagar = more slowly."}]}},
-{id:'ep3',unit:'TR-TI',sub:'B1.1',unitT:'Trilha TI e SAP · go-live',n:3,t:'Go-live na sexta (SAP)',en:'The go-live is on Friday',lv:'B1',th:['SAP','reunião'],color:'#C8102E',
+{id:'ep3',unit:'TR-TI',sub:'B1.1',unitT:'Trilha Tech · ERP & Sistemas · go-live',n:3,t:'Go-live na sexta (SAP)',en:'The go-live is on Friday',lv:'B1',th:['SAP','reunião'],color:'#C8102E',
  guest:{name:'Marcus',v:'en-US-DavisNeural',g:'m'},tema:'an SAP go-live that is running late',temaPt:'o go-live do SAP',
  lines:[['E',"Hey, it's Erick. Today we're talking SAP with Marcus, who works in IT."],['G',"Hey Erick. Thanks for having me."],
   ['E',"So, you're in the middle of a big rollout, right?"],['G',"Yeah, we're going live with the new finance module on Friday."],['E',"Friday? Are you ready?"],
@@ -3173,7 +3177,7 @@ function renderClose(){const el=$('oReal');if(!el)return;const d=today(),s=d.ste
   <div class="rw" style="border:none"><span><b>Total de hoje</b> · teto 200</span><b>${cap.total}${coreOK&&!isDone('lili',d)?' → '+Math.min(200,cap.raw+80):''}</b></div>
   <p class="o-sm o-mut">Errar ou usar pista nunca tira VOZ. Cartões: ${created} ${created===1?'novo':'novos'} hoje · ${tom} para amanhã.</p></div>`;
  $('oSelf').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;d.self=+b.dataset.v;save();renderClose()}}
-function closeSession(){const d=today();if(hasReal(d)||true){stepDone('lili',{self:d.self||null})}const c=capitalOf(today());say_toast(c.total?`Sessão registrada: +${c.total} VOZ hoje para a SAP. Até amanhã! (Kath)`:'Até amanhã! (Kath)')}
+function closeSession(){const d=today();if(hasReal(d)||true){stepDone('lili',{self:d.self||null})}const c=capitalOf(today());say_toast(c.total?`Sessão registrada: +${c.total} VOZ hoje para a equipe Tech. Até amanhã! (Kath)`:'Até amanhã! (Kath)')}
 
 /* ---- Checkpoint semanal real ---- */
 function renderWeek(){const el=$('oWeek');if(!el)return;const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const days=[];for(let i=0;i<5;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);days.push(x)}
@@ -3201,14 +3205,14 @@ function renderHome(){const d=today(),bl=document.querySelectorAll('#home .today
   const v6=document.querySelector('#home .v6home .trio6');if(v6)v6.insertAdjacentHTML('beforeend',`<span class="tag o-realcap" style="background:var(--s-ink,var(--ink));color:var(--cream)">${t}</span>`);
   const hm=document.querySelector('#home .homematch .contrib');if(hm)hm.insertAdjacentHTML('beforeend',`<span class="o-realtag o-realcap">+${cap} hoje neste navegador (real)</span>`)}}
 function renderLeagues(){document.querySelectorAll('#leagues .o-realcap').forEach(e=>e.remove());const cap=capitalOf().total,wk=capitalWeek();
- const t=[...document.querySelectorAll('#leagues *')].find(e=>e.children.length<4&&/Sua contribuição para a SAP/.test(e.textContent)&&e.closest('.card,.capcard,div'));
- const host=t&&(t.closest('.card,.capcard')||t.parentElement);if(host)host.insertAdjacentHTML('beforeend',`<div class="o-realcap o-sm" style="margin-top:8px;padding:8px 10px;border-radius:3px;background:var(--yellow-l);color:var(--ink)"><b>Neste navegador (real):</b> +${cap} hoje · ${wk} nesta semana. Entra na média da SAP pelas mesmas regras: média por membro ativo, teto 200/dia.</div>`)}
+ const t=[...document.querySelectorAll('#leagues *')].find(e=>e.children.length<4&&/Sua contribuição para a equipe Tech/.test(e.textContent)&&e.closest('.card,.capcard,div'));
+ const host=t&&(t.closest('.card,.capcard')||t.parentElement);if(host)host.insertAdjacentHTML('beforeend',`<div class="o-realcap o-sm" style="margin-top:8px;padding:8px 10px;border-radius:3px;background:var(--yellow-l);color:var(--ink)"><b>Neste navegador (real):</b> +${cap} hoje · ${wk} nesta semana. Entra na média da equipe Tech pelas mesmas regras: média por membro ativo, teto 200/dia.</div>`)}
 
 /* ---- Trilha completa Pre-A1 → C1 (currículo v0.1) aplicada à sessão ---- */
 const LADDER=[['Pre-A1','Primeiro dia no trabalho','~30–40 h'],['A1.1','Meu trabalho e minha empresa','~30 h'],['A1.2','Minha rotina e minha agenda','~30 h'],['A2.1','Ontem, hoje e amanhã no trabalho','~50 h'],['A2.2','Daily e trocas curtas de trabalho (≈ A2+)','~40–50 h'],['B1.1','Resolver o previsível','~70–90 h'],['B1.2','Lidar com o não rotineiro (≈ B1+)','~80–100 h'],['B2.1','Discutir e negociar na minha área','~80–100 h'],['B2.2','Conduzir reuniões e apresentar (≈ B2+)','~70–100 h'],['C1.1','Precisão, registro e o abstrato','~100 h'],['C1.2','Persuadir e mediar','~100 h']];
 function renderTrilha(){const el=$('oTrilha');if(!el)return;const cur=4,se=sessEp(),d=today();
  el.innerHTML=`${rotaHero(true)}<div class="o-card o-pv"><span class="o-tag y">Nível medido · fala A2+ · escuta B1</span><p class="o-big">Sua trilha: do zero (Pre-A1) ao C1</p><p class="o-sm">A trilha usa a régua do Quadro Europeu Comum de Referência (CEFR), do Pre-A1 ao C1, como mapa. Seu ponto de partida é medido por habilidade, fala e escuta, e cada etapa mostra o que você já consegue fazer em inglês e qual é a próxima tarefa.</p><p class="o-sm o-mut">11 subníveis do CEFR (Companion Volume 2020). Cada subnível tem unidades com 3–5 can-dos; cada unidade tem ~5 sessões de 25 min. Horas são estimativas, não promessas.</p></div>
- <ol class="o-ladder">${LADDER.map((l,i)=>`<li class="${i<cur?'done':i===cur?'cur':''}"><span class="lc">${l[0]}</span><span><b>${esc(l[1])}</b><span>${i===cur?'você está aqui · Trilha Trabalho':i<cur?'concluído no nivelamento':i===cur+1?'próximo · abre a trilha setorial TI e SAP':''}</span></span><em>${l[2]}</em></li>`).join('')}</ol>
+ <ol class="o-ladder">${LADDER.map((l,i)=>`<li class="${i<cur?'done':i===cur?'cur':''}"><span class="lc">${l[0]}</span><span><b>${esc(l[1])}</b><span>${i===cur?'você está aqui · Trilha Trabalho':i<cur?'concluído no nivelamento':i===cur+1?'próximo · abre a trilha setorial Tech (ERP &amp; Sistemas)':''}</span></span><em>${l[2]}</em></li>`).join('')}</ol>
  <div class="o-card"><span class="o-tag k">Unidade atual · A2.2</span><p class="o-big">Daily e update curto: o que fiz, o que vou fazer e o que me bloqueia</p>
   <ul><li>✓ Apresentar-se numa call com o time global</li><li>✓ Abrir um ticket SAP por e-mail</li><li><b>▶ Hoje: dar status numa reunião semanal</b> (Missão 3)</li><li>Responder ao cliente sobre um atraso</li><li>Missão final da unidade + checkpoint</li></ul>
   <p class="o-sm o-mut" style="margin-top:6px">Alvos de hoje: ${esc(SESSION.alvos)} · pronúncia: -ed e sem vogal extra no fim.</p></div>
@@ -3496,7 +3500,7 @@ function longToast(m,ms){const t=$('toast');if(!t)return;try{clearTimeout(_tt)}c
 function extraCapMsg(d,info){if(info.revisao)return 'Você já tinha concluído este episódio. Ouvir de novo não soma VOZ, mas conta como revisão: os cartões de escuta voltam no seu aquecimento.';
  if(!info.novo)return 'Episódio extra registrado. Para valer VOZ, responda as 2 perguntas de compreensão.';
  const n=(d.extra||[]).filter(x=>x.novo).length;
- return n<=EX_MAX?`+${EX_CAP} VOZ para a SAP: episódio novo, com as perguntas respondidas (${n} de ${EX_MAX} episódios extras que valem VOZ hoje).`
+ return n<=EX_MAX?`+${EX_CAP} VOZ para a equipe Tech: episódio novo, com as perguntas respondidas (${n} de ${EX_MAX} episódios extras que valem VOZ hoje).`
   :`Episódio novo concluído ✓. Os episódios extras de hoje já chegaram ao limite de VOZ (${EX_CAP*EX_MAX}). Os cartões de escuta entram na sua revisão do mesmo jeito.`}
 function extraMsg(){return EF&&EF.capMsg?esc(EF.capMsg):'Episódio extra: episódio novo com as 2 perguntas respondidas vale +10 VOZ (até 2 por dia). Repetir um episódio já feito conta como revisão.'}
 /* ---- chamadas fora da trilha (sophia-ao-vivo grava sophiaPraticaCall) ---- */
@@ -3512,7 +3516,7 @@ function missionEval(x){const m=ST.missions[x.mk];if(m&&m.state==='ok')return {s
  if(x.secs<MS_FAST){if(!m)ST.missions[x.mk]={state:'pendente',t:MISS[x.mk],day:dk(),at:Date.now(),sid:x.sid,rich:x.rich,secs:x.secs,motivo:`${x.rich} falas em ${x.secs} s, rápido demais para uma conversa real`};return {state:'pendente'}}
  ST.missions[x.mk]={state:'ok',t:MISS[x.mk],day:dk(),at:Date.now(),sid:x.sid,rich:x.rich,secs:x.secs,auto:true};return {state:'ok'}}
 function xcallToast(r){const x=r.x,mr=r.mres;let m='';
- if(mr&&mr.state==='ok')m=`🎯 Missão concluída: “${MISS[x.mk]}”. +${MS_CAP} VOZ para a SAP, na hora.`;
+ if(mr&&mr.state==='ok')m=`🎯 Missão concluída: “${MISS[x.mk]}”. +${MS_CAP} VOZ para a equipe Tech, na hora.`;
  else if(mr&&mr.state==='pendente')m=`⏳ Missão “${MISS[x.mk]}” pendente de revisão: ${x.rich} falas em ${x.secs} s é rápido demais para uma conversa real. O bônus entra se a revisão aprovar.`;
  else if(mr&&mr.state==='ja')m=`Você já recebeu o bônus desta missão.`;
  if(x.ok&&!r.wasOk)m+=(m?' ':'')+(r.pos<=XC_MAX?`📞 Chamada registrada: ${x.rich} falas com conteúdo · +${XC_CAP} VOZ.`:`📞 Chamada registrada (${x.rich} falas). As chamadas extras de hoje já chegaram ao limite de VOZ (${XC_CAP*XC_MAX}).`);
@@ -3581,7 +3585,7 @@ function teamStreak(){const tk=dk(),realKeys=Object.keys(ST.days).filter(k=>stud
 function renderTeamStreak(id){const host=document.querySelector(id==='community'?'#community .exb':'#leagues .scroll .exb, #leagues .scroll h2');if(!host)return;
  document.querySelectorAll('#'+id+' .o-team').forEach(e=>e.remove());const t=teamStreak(),T=t.today;
  host.insertAdjacentHTML('afterend',`<div class="o-card o-team"><div class="row between"><b>🔥 Constância da equipe · ${t.n} dias</b><span class="o-tag">colegas simulados</span></div>
-  <div class="small" style="margin:6px 0">Você e mais 3 colegas da SAP. A constância da equipe só avança nos dias em que <b>todo mundo</b> estudou.</div>
+  <div class="small" style="margin:6px 0">Você e mais 3 colegas da equipe Tech. A constância da equipe só avança nos dias em que <b>todo mundo</b> estudou.</div>
   <div class="row" style="gap:6px;align-items:center"><span class="o-dots">${[0,1,2,3].map(i=>`<i class="${i<T.count?'on':''}"></i>`).join('')}</span><span class="small"><b>Hoje: ${T.count} de 4 já estudaram.</b> ${T.count===4?'Hoje conta para a equipe ✓':T.me?'Falta pouco, o dia ainda não acabou.':'Falta você: qualquer etapa de hoje já conta.'}</span></div>
   <div class="o-week">${t.last.map(x=>`<span class="${x.isT?(x.count===4?'on':'hj'):(x.all?'on':'off')}" title="${fmtD(x.k)}">${fmtD(x.k).slice(0,2)}</span>`).join('')}</div>
   <div class="tiny o-mut">Ninguém é exposto: aparece só quantos estudaram, nunca quem faltou. Dia sem a equipe completa não zera, só não avança.</div></div>`)}
@@ -3647,14 +3651,14 @@ try{window.speechSynthesis?.getVoices()}catch(_){}
 })();
 
 </script>
-<link rel="stylesheet" href="../cartao-identidade.css?v=discreto-20261108-1"><script src="../cartao-identidade.js?v=20261215-vitrine"></script>
-<link rel="stylesheet" href="../primeiro-acesso.css?v=20261107"><script src="../primeiro-acesso.js?v=20261215-vitrine"></script>
-<link rel="stylesheet" href="../transferencia-linguistica.css?v=20261107-2"><script src="../transferencia-linguistica.js?v=20261215-vitrine"></script>
-<link rel="stylesheet" href="../fontes-aulas.css?v=20261127"><script src="../fontes-aulas.js?v=20261215-vitrine"></script>
+<link rel="stylesheet" href="../cartao-identidade.css?v=discreto-20261108-1"><script src="../cartao-identidade.js?v=20261216-setores2"></script>
+<link rel="stylesheet" href="../primeiro-acesso.css?v=20261107"><script src="../primeiro-acesso.js?v=20261216-setores2"></script>
+<link rel="stylesheet" href="../transferencia-linguistica.css?v=20261107-2"><script src="../transferencia-linguistica.js?v=20261216-setores2"></script>
+<link rel="stylesheet" href="../fontes-aulas.css?v=20261127"><script src="../fontes-aulas.js?v=20261216-setores2"></script>
 <link rel="stylesheet" href="../cracha-paulista.css?v=clip-v-20261206-v7"><script src="../cracha-paulista.js?v=clip-v-20261206-v7"></script>
-<link rel="stylesheet" href="../bonus-paulista.css?v=20261108-2"><script src="../bonus-paulista-engine.js?v=20261108-2"></script><script src="../bonus-paulista.js?v=20261215-vitrine"></script>
-<link rel="stylesheet" href="foco.css?v=20261207-ux3"><script defer src="foco.js?v=20261215-vitrine"></script>
-<link rel="stylesheet" href="quiz.css?v=20261206-v7"><script src="quiz.js?v=20261215-vitrine"></script><script src="resume.js?v=20261122-2"></script>
-<link rel="stylesheet" href="tema-v4.css?v=20261215-vitrine"><script src="tema-v4.js?v=20261215-vitrine"></script><link rel="stylesheet" href="tema-v7.css?v=20261207-v7">
+<link rel="stylesheet" href="../bonus-paulista.css?v=20261108-2"><script src="../bonus-paulista-engine.js?v=20261108-2"></script><script src="../bonus-paulista.js?v=20261216-setores2"></script>
+<link rel="stylesheet" href="foco.css?v=20261207-ux3"><script defer src="foco.js?v=20261216-setores2"></script>
+<link rel="stylesheet" href="quiz.css?v=20261206-v7"><script src="quiz.js?v=20261216-setores2"></script><script src="resume.js?v=20261122-2"></script>
+<link rel="stylesheet" href="tema-v4.css?v=20261216-setores2"><script src="tema-v4.js?v=20261216-setores2"></script><link rel="stylesheet" href="tema-v7.css?v=20261207-v7">
 </body>
 </html>
