@@ -45,17 +45,21 @@ function level(){const pm=read('perfil');if(pm&&pm.nivelMedido&&pm.nivelMedido.m
 // Regra de setores (WR 01, 15/12 22:47): o crachá mostra o setor; a especialização é opcional e não aparece aqui.
 const SETORES=['Tech','Finance','Supply Chain','Sales','People','Marketing','Legal','Health','Engineering'];
 const SETOR_ANTIGO={'SAP':'Tech','TI e Cloud':'Tech','Finanças':'Finance','Bancos':'Finance','Mercado Financeiro':'Finance','Logística':'Supply Chain','Indústria':'Engineering','Saúde':'Health'};
-function setor(){const p=read('perfil'),a=p&&p.area;if(!a)return 'Tech';if(SETORES.includes(a))return a;return SETOR_ANTIGO[a]||''}
+// Sem setor escolhido, fica vazio: nada de supor Tech (achado do Codex no PR #22).
+function setor(){const v=read('spla_setor');if(SETORES.includes(v))return v;const p=read('perfil'),a=p&&p.area;if(!a)return '';if(SETORES.includes(a))return a;return SETOR_ANTIGO[a]||''}
 const ESPECS={'Tech':['ERP & Sistemas (SAP, TOTVS, Oracle, Salesforce)','Software Dev','Data & AI','Cloud & Infra','Cybersecurity'],'Finance':['Banking','Insurance','Fintech','Investments'],'Supply Chain':['Logistics','Procurement','Operations'],'Sales':['B2B Sales','Retail','Customer Success'],'People':['Recruiting','Learning & Development','HR Business Partner'],'Marketing':['Digital','Brand','Growth'],'Legal':['Corporate','Compliance','Contracts'],'Health':['Hospitals','Pharma','Healthtech'],'Engineering':['Manufacturing','Construction','Energy']};
-function especs(){const v=read('spla_especializacoes');const s=setor(),list=ESPECS[s]||[];const e=Array.isArray(v)?v.filter(x=>list.includes(x)).slice(0,2):null;return e||(s==='Tech'?[list[0]]:[])}
+function especs(){const v=read('spla_especializacoes'),list=ESPECS[setor()]||[];return Array.isArray(v)?v.filter(x=>list.includes(x)).slice(0,2):[]}
 function setorCardHtml(){
  const s=setor(),list=ESPECS[s]||[],on=especs();
  return '<div class="card" id="v4-setor"><div class="row between"><b>Setor e especializações</b><span class="tag">troque quando quiser</span></div>'
-  +'<div class="v4-setor-linha"><span>Setor</span><b>'+esc(s||'A definir')+'</b><small>aparece no crachá</small></div>'
-  +(list.length?'<div class="small muted">Especializações em '+esc(s)+' (até 2)</div><div class="row wrap v4-especs" data-max="2" role="group" aria-label="Especializações (até 2)">'+list.map(x=>'<button type="button" class="chip'+(on.includes(x)?' on':'')+'">'+esc(x)+'</button>').join('')+'</div>':'')
+  +'<div class="small muted">'+(s?'Seu setor (aparece no crachá)':'Escolha seu setor. Ele aparece no crachá.')+'</div>'
+  +'<div class="row wrap v4-setores" data-one="1" role="group" aria-label="Seu setor (escolha 1)">'+SETORES.map(x=>'<button type="button" class="chip'+(x===s?' on':'')+'" data-setor="'+x+'">'+x+'</button>').join('')+'</div>'
+  +(list.length?'<div class="small muted">Especializações em '+esc(s)+' (até 2, opcional)</div><div class="row wrap v4-especs" data-max="2" role="group" aria-label="Especializações (até 2)">'+list.map(x=>'<button type="button" class="chip'+(on.includes(x)?' on':'')+'">'+esc(x)+'</button>').join('')+'</div>':'')
   +'<div class="tiny muted">A especialização só troca o vocabulário e as cenas das suas sessões. Nível, cor e pontuação são os mesmos em todos os setores.</div></div>';
 }
-document.addEventListener('click',e=>{const c=e.target.closest('#v4-setor .chip');if(!c)return;setTimeout(()=>{const v=[...document.querySelectorAll('#v4-setor .chip.on')].map(x=>x.textContent);try{localStorage.setItem('spla_especializacoes',JSON.stringify(v))}catch(_){}},0)});
+document.addEventListener('click',e=>{const c=e.target.closest('#v4-setor .chip');if(!c)return;setTimeout(()=>{try{
+ if(c.dataset.setor){if(read('spla_setor')!==c.dataset.setor){localStorage.setItem('spla_setor',JSON.stringify(c.dataset.setor));localStorage.removeItem('spla_especializacoes')}paintProfile();return}
+ localStorage.setItem('spla_especializacoes',JSON.stringify([...document.querySelectorAll('#v4-setor .v4-especs .chip.on')].map(x=>x.textContent)))}catch(_){}},0)});
 function companyName(){
  const c=read('cartaoPaulista');
  if(!c)return '';
