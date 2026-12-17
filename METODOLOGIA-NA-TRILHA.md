@@ -64,4 +64,4 @@ As 37 telas de aprendizagem de cada variante, os sete episódios em seus modos, 
 ## Bônus SPLA · fechamento informativo (08/11/2026)
 P/M/G/GG e acolhida com a Kath são uma camada aditiva de feedback, não um método de aquisição de línguas independente. A nota “De onde vem essa aula” da celebração cita bibliograficamente Hattie & Timperley (2007), Ryan & Deci (2000) e Schultz, Dayan & Montague (1997). Todas as 37 notas originais e os 298 MP3 permanecem intactos.
 
-A contagem atual comunica **300+ autores citados / 150+ publicações com DOI**. Não é número de métodos, membros de banca ou validações SPLA. Critérios, 156 DOIs e 19 obras acrescentadas: [Referências e contagem](docs/bonus-paulista/REFERENCIAS-E-CONTAGEM.md). Nomes somente nas referências, sem participação ou endosso.
+A contagem atual comunica **baseado nos estudos de 48 pesquisadores / 150+ publicações com DOI**. Não é número de métodos, membros de banca ou validações SPLA. Critérios, 156 DOIs e 19 obras acrescentadas: [Referências e contagem](docs/bonus-paulista/REFERENCIAS-E-CONTAGEM.md). Nomes somente nas referências, sem participação ou endosso.

@@ -174,7 +174,7 @@ Estimativa: 1 sessão de executor para 1–6; 7–10 na sequência.
 
 ## Contagem auditável · 08/11/2026 · t352u
 
-A comunicação atual usa **300+ autores citados** e **150+ publicações com DOI na bibliografia**. São limites inferiores conservadores, não uma banca, parceiros, endossantes ou autores que tenham validado a SPLA. Nomes aparecem somente nas referências.
+A comunicação atual usa **baseado nos estudos de 48 pesquisadores** e **150+ publicações com DOI na bibliografia**. São limites inferiores conservadores, não uma banca, parceiros, endossantes ou autores que tenham validado a SPLA. Nomes aparecem somente nas referências.
 
 A antiga comunicação de **48 pesquisadores / 80+ métodos** misturava uma seleção de pessoas com repertório pedagógico. Não se somam autores a esse 48 nem se chamam publicações de métodos. O catálogo inteiro agora contém **156 DOIs distintos** (137 anteriores + 19 novos), verificados em Crossref. A auditoria de nomes normalizados encontrou 249 chaves anteriores e 79 novas, total 328; as variantes de iniciais/nomes são documentadas e a comunicação arredonda para baixo. Uma publicação conta uma vez, independentemente do número de estudos que sua meta-análise inclui. Relatórios/blogs empresariais e leis não entram nesses 156. A obra em arXiv e a versão publicada do mesmo estudo contam uma vez.
 
