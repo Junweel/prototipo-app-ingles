@@ -1,20 +1,39 @@
-# Proxy da conversa ao vivo da Marie 3D
+# Proxy da conversa ao vivo da Marie (SPLA)
 
-A página `sophia-ao-vivo/marie-3d/` nunca guarda chave. Ela fala com este proxy, que guarda a chave da OpenAI no servidor.
+As chaves de IA ficam **somente no servidor** (variáveis de ambiente ou Vault do Supabase). O navegador fala apenas com este proxy via `X-SPLA-Token`.
 
-Rotas: `GET /health`, `POST /api/stt` (áudio -> texto, `gpt-transcribe`), `POST /api/reply` (texto -> resposta curta em JSON, `gpt-6-luna`), `POST /api/tts` (texto -> mp3, `gpt-4o-mini-tts` voz `marin`, instruções "profissional").
-Proteções: código de acesso no cabeçalho `X-SPLA-Token`, CORS restrito, limite por hora e por dia, tamanho máximo de áudio e texto.
+## Proteção de cota global, teto de gasto e duração (D22 / #179 / #278)
 
-- `server.mjs`: Node 18+, sem dependências. `OPENAI_API_KEY=... MARIE_TOKEN=... PORT=8797 node server.mjs`
-  - trocar modelos: `MARIE_STT`, `MARIE_LLM`, `MARIE_TTS`; trocar a voz por Kokoro auto-hospedado: `MARIE_TTS_PROV=kokoro KOKORO_URL=...`
-  - `gpt-4o-mini-tts` sai do ar em 06/01/2027: por isso o provedor de voz é trocável.
-- `supabase-edge.ts`: mesma API para Supabase Edge Functions (precisa do OK do Joël para publicar e dos segredos no painel).
+Todas as **4 rotas pagas** passam por um portão único (`cota.mjs`) **antes** de qualquer chamada à OpenAI ou provedor pago, com normalização de caminhos alternativos (barras duplicadas, barra final, caixa alta):
 
-Na página: `config.js` (`modo`, `api`) ou pela URL `?modo=demo`, `?api=https://...`, `#t=codigo`.
+- `POST /api/stt`
+- `POST /api/turno`
+- `POST /api/reply`
+- `POST /api/tts`
 
-## Etapa 13 (08/12/2026): versão de produção
-- O prompt da Marie fica em `marie-prompt.mjs` (fonte única, usada pelo servidor local e pela função do Supabase).
-- Nova rota `/api/turno`: recebe o áudio (base64) + histórico + nível e devolve transcrição, resposta, humor (feliz / corrigindo / neutro) e cartão de correção com dica em português, num só pedido.
-- Publicado no Supabase: projeto **spla-app-teste** (`plfvazseezorfjjcvejt`), função **marie-proxy**, endereço `https://plfvazseezorfjjcvejt.supabase.co/functions/v1/marie-proxy` (código em `supabase/functions/marie-proxy/`).
-- Segredos: `OPENAI_API_KEY` (Edge Functions > Secrets, ou Vault com o nome `openai_api_key`) e `MARIE_TOKEN` (já está no Vault como `marie_token`). A função SQL `public.marie_segredo` lê o Vault e só o service_role pode chamá-la.
-- Testes: `/workspace/marie/etapa13/conversas-teste.md`.
+### Limites configuráveis no servidor (variáveis de ambiente)
+
+| Variável | Padrão | Regra |
+| --- | --- | --- |
+| `MARIE_LIM_HORA` | `120` | Limite global de chamadas/hora somando as 4 rotas |
+| `MARIE_LIM_DIA` | `300` | Limite global de chamadas/dia somando as 4 rotas |
+| `MARIE_TETO_USD_DIA` | `5.00` | Teto global de gasto estimado/dia (USD) |
+| `MARIE_TETO_USD_MES` | `50.00` | Teto global de gasto estimado/mês (USD) |
+| `MARIE_MAX_SESSAO_SEG` | `300` | Duração máxima da sessão no servidor (5 min, #179) |
+| `MARIE_MAX_MIN_DIA` | `10` | Teto de minutos/dia por aluno/escopo (5 a 10 min, #278) |
+| `MARIE_MAX_MIN_MES` | `150` | Teto de minutos/mês por aluno/escopo (150 min, #278) |
+| `MARIE_COTA_MODO` | `compartilhado` (Edge) | `compartilhado` (RPC Postgres, fail-closed `503`) ou `memoria` (apenas teste) |
+
+Quando qualquer teto é atingido, o servidor devolve **HTTP 429** com `Retry-After`, `X-SPLA-Cota-Motivo` e JSON claro (`erro`, `motivo`, `rota`, `uso`, `limites`), sem chamar a OpenAI.
+
+### Contador compartilhado no Supabase (SEM DEPLOY)
+
+A migração SQL atômica está em `supabase/migrations/20261217190000_marie_proxy_cota.sql` (tabela `public.marie_proxy_uso` + RPC `public.marie_consumir_cota` restrita a `service_role`).
+
+> **Importante (D22):** não fazer deploy nem aplicar migração em produção sem autorização explícita do Joël.
+
+## Testes automatizados (sem gasto pago)
+
+```bash
+node --test tools/marie-proxy/cota.test.mjs
+```
