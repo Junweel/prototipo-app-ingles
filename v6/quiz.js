@@ -11,7 +11,7 @@ const Q=[
  {id:'trava',title:'O que mais te trava na hora de falar?',sophia:'O que mais te trava na hora de falar? Marque o que for verdade. Não tem resposta errada.',voz:'q-trava',type:'multi',options:['Travo na hora de falar','Entendo, mas não consigo responder','Não acho as palavras com rapidez','Tenho vergonha do sotaque','Tenho medo de errar na frente dos outros','Me falta tempo para praticar','Outra razão']},
  {id:'situacoes',title:'Em quais situações a tensão aparece?',sophia:'Em quais situações a tensão aparece? Assim a primeira semana treina o que você realmente vai viver.',voz:'q-situacoes',type:'multi',hint:'Se quase não trava, escolha as situações em que você quer mais segurança.',options:['Reunião ou call','Apresentação para um grupo','Entrevista','Conversar com nativos','Ligação ou telefone','Conversa informal (small talk)','Pedir a palavra ou interromper com educação','Também trava na escrita']},
  {id:'tempo',title:'Quanto tempo por dia, de verdade?',sophia:'Quanto tempo por dia, de verdade? Constância conta mais do que maratona.',voz:'q-tempo',type:'tabs',options:['10 minutos','15 minutos','25 minutos','30 minutos']},
- {id:'momentos',title:'Quando é mais fácil encaixar a sessão?',sophia:'Quando é mais fácil encaixar a sessão? Pode marcar mais de um. A Kath só lembra se faltar a meta do dia, sem chantagem de sequência.',voz:'q-momentos',type:'multi',options:['De manhã, antes do expediente','No deslocamento','No horário de almoço','No fim da tarde','À noite, em casa','Quando der, sem horário fixo']},
+ {id:'momentos',title:'Quando é mais fácil encaixar a sessão?',sophia:'Quando é mais fácil encaixar a sessão? Pode marcar mais de um. A Kath só lembra se faltar a meta do dia, sem chantagem de sequência.',type:'multi',options:['De manhã, antes do expediente','No deslocamento','No horário de almoço','No fim da tarde','À noite, em casa','Quando der, sem horário fixo']},
  {id:'interesses',title:'O que você gostaria de ouvir e ler?',sophia:'O que você gostaria de ouvir e ler no seu nível? Isso deixa o input mais gostoso de sustentar.',voz:'q-interesses',type:'multi',options:['Situações reais do meu trabalho','Viagem e cotidiano','São Paulo e cultura da cidade','Tecnologia','Atualidades','Cinema e séries','Música','Esporte']},
  {id:'experiencia',title:'O que você já tentou?',sophia:'O que você já tentou? Ajuda a não repetir o que já cansou e a aproveitar o que já existe.',voz:'q-experiencia',type:'single',options:['Nunca estudei de verdade','Escola ou cursinho, há bastante tempo','Apps por conta própria','Aulas particulares ou curso recente','Já uso inglês no trabalho, mas ainda travo','Já fiz intercâmbio ou morei fora']},
  {id:'confianca',title:'E hoje, como você se sente falando inglês?',sophia:'E hoje, como você se sente falando inglês?',voz:'q-confianca',type:'scale',left:'Travo muito',right:'Super à vontade',options:['1','2','3','4','5']}
@@ -91,10 +91,10 @@ const toast=document.getElementById('toast');
 phone.insertBefore(shell('quiz','dark',`
  <div style="position:relative;padding:18px 18px 0;flex:none"><span class="logo on-dark" style="gap:.7em" role="img" aria-label="São Paulo Languages Academy"><svg class="mk" style="width:2.05em;height:2.05em;fill:#FBF8F1" aria-hidden="true"><use href="#mk8"/></svg><span class="wm" aria-hidden="true"><b>São Paulo</b><span>Languages Academy</span></span></span></div>
  <div class="scroll">
-  <div class="say" style="margin-top:8px"><div class="char">${face}</div><div class="bub"><div class="who">Marie</div>Oi! Eu sou a Marie. Vamos cuidar da sua confiança para falar inglês no trabalho?<button type="button" class="qhear" data-voz="q-intro">Ouvir a Marie</button></div></div>
+  <div class="say" style="margin-top:8px"><div class="char">${face}</div><div class="bub"><div class="who">Marie</div>Oi! Eu sou a Marie. Vamos cuidar da sua confiança para falar inglês no trabalho?</div></div>
   <h1 class="h1">Um plano da primeira semana, feito a partir do que te trava na hora de falar.</h1>
   <p class="lead">São 10 perguntas, uns 3 minutos. Depois você faz o teste de nível, que mede o ponto de partida de verdade. Sem promessa milagrosa: o resultado vem da prática constante.</p>
-  <div class="note" style="margin-top:18px"><span>Método Voz em Movimento, da SPLA: 300+ autores citados e 150+ publicações com DOI na bibliografia.</span></div>
+  <div class="note" style="margin-top:18px"><span>Método Voz em Movimento, da SPLA: baseado nos estudos de 48 pesquisadores, mais de 80 métodos, 150+ publicações com DOI e 18 autorizações formais de citação (banca em formação).</span></div>
  </div>
  <div class="foot">
   <button class="btn primary" type="button" id="quiz-start">Começar o quiz</button>
@@ -190,7 +190,7 @@ function renderResult(){
   <div class="card"><p style="margin:0 0 8px"><b>Hoje:</b> 1ª sessão, “${esc(p.canDo)}”</p><p style="margin:0 0 8px"><b>Em 7 dias:</b> checagem de memória das expressões, um número real, sem porcentagem prometida.</p><p style="margin:0"><b>Em 30 dias:</b> sua transcrição de hoje ao lado da nova. Só texto, sem áudio.</p></div>
   <div class="eyebrow" style="margin:14px 0 8px">Por que este plano é assim</div>
   <div class="card"><p style="margin:0 0 8px">No seu caso, entram estes princípios, com os autores que os estudaram:</p><ul style="margin:0;padding-left:18px">${p.principios.map(x=>`<li style="margin:0 0 8px"><b>${esc(x[0])}</b> (${esc(x[1])}), ${esc(x[2])}</li>`).join('')}</ul><p style="margin:10px 0 0">Seu progresso aparece em tarefas: o que você consegue fazer e o que ainda lembra depois de 7 e 30 dias. No checkpoint da semana, a Kath mostra o que volta para treino.</p></div>
-  <div class="note"><span>Método Voz em Movimento, da SPLA: 300+ autores citados e 150+ publicações com DOI na bibliografia.</span></div>`;
+  <div class="note"><span>Método Voz em Movimento, da SPLA: baseado nos estudos de 48 pesquisadores, mais de 80 métodos, 150+ publicações com DOI e 18 autorizações formais de citação (banca em formação).</span></div>`;
 }
 function jaTenho(){
  let perfil=null;try{perfil=JSON.parse(localStorage.getItem('perfil')||'null')}catch(_){}
@@ -199,7 +199,7 @@ function jaTenho(){
 }
 function skipAll(){sample();renderResult();speak('q-plano');go('quiz-plano')}
 function paint(id){
- if(id==='quiz')speak('q-intro');
+ // q-intro desativado na quarentena M5/D19 ate gravacao com nome Marie
  if(id==='quiz-q'){renderQ();const q=Q[qi];if(q)speak(q.voz)}
  if(id==='quiz-plano'){renderResult();speak('q-plano')}
 }

@@ -1097,51 +1097,6 @@
     "status": "verified_crossref"
   },
   {
-    "doi": "10.1017/s0272263109990520",
-    "title": "ORAL FEEDBACK IN CLASSROOM SLA",
-    "authors": [
-      {
-        "given": "Roy",
-        "family": "Lyster",
-        "sequence": "first",
-        "affiliation": [],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      },
-      {
-        "given": "Kazuya",
-        "family": "Saito",
-        "sequence": "additional",
-        "affiliation": [],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      }
-    ],
-    "published": {
-      "date-parts": [
-        [
-          2010,
-          4,
-          23
-        ]
-      ]
-    },
-    "type": "journal-article",
-    "container": [
-      "Studies in Second Language Acquisition"
-    ],
-    "url": "https://doi.org/10.1017/s0272263109990520",
-    "status": "verified_crossref"
-  },
-  {
     "doi": "10.1017/s0272263113000399",
     "title": "STUDY QUALITY IN SLA",
     "authors": [
@@ -3683,59 +3638,6 @@
     "status": "verified_crossref"
   },
   {
-    "doi": "10.1111/j.1467-9280.2006.01693.x",
-    "title": "Test-Enhanced Learning",
-    "authors": [
-      {
-        "suffix": "III",
-        "given": "Henry L.",
-        "family": "Roediger",
-        "sequence": "first",
-        "affiliation": [
-          {
-            "name": "Washington University in St. Louis"
-          }
-        ],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      },
-      {
-        "given": "Jeffrey D.",
-        "family": "Karpicke",
-        "sequence": "additional",
-        "affiliation": [
-          {
-            "name": "Washington University in St. Louis"
-          }
-        ],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      }
-    ],
-    "published": {
-      "date-parts": [
-        [
-          2006,
-          3
-        ]
-      ]
-    },
-    "type": "journal-article",
-    "container": [
-      "Psychological Science"
-    ],
-    "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
-    "status": "verified_crossref"
-  },
-  {
     "doi": "10.1111/j.1467-9280.2007.01845.x",
     "title": "Sleep-Associated Changes in the Mental Representation of Spoken Words",
     "authors": [
@@ -4395,61 +4297,6 @@
     "status": "verified_crossref"
   },
   {
-    "doi": "10.1111/lang.12345",
-    "title": "Effects of Second Language Pronunciation Teaching Revisited: A Proposed Measurement Framework and Meta‐Analysis",
-    "authors": [
-      {
-        "ORCID": "https://orcid.org/0000-0002-4718-2943",
-        "authenticated-orcid": false,
-        "given": "Kazuya",
-        "family": "Saito",
-        "sequence": "first",
-        "affiliation": [
-          {
-            "name": "University College London"
-          }
-        ],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      },
-      {
-        "given": "Luke",
-        "family": "Plonsky",
-        "sequence": "additional",
-        "affiliation": [
-          {
-            "name": "Northern Arizona University"
-          }
-        ],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      }
-    ],
-    "published": {
-      "date-parts": [
-        [
-          2019,
-          4,
-          30
-        ]
-      ]
-    },
-    "type": "journal-article",
-    "container": [
-      "Language Learning"
-    ],
-    "url": "https://doi.org/10.1111/lang.12345",
-    "status": "verified_crossref"
-  },
-  {
     "doi": "10.1111/lang.12479",
     "title": "The Effects of Spaced Practice on Second Language Learning: A Meta‐Analysis",
     "authors": [
@@ -4942,66 +4789,6 @@
       "The Journal of the Acoustical Society of America"
     ],
     "url": "https://doi.org/10.1121/1.4903918",
-    "status": "verified_crossref"
-  },
-  {
-    "doi": "10.1126/science.1152408",
-    "title": "The Critical Importance of Retrieval for Learning",
-    "authors": [
-      {
-        "given": "Jeffrey D.",
-        "family": "Karpicke",
-        "sequence": "first",
-        "affiliation": [
-          {
-            "name": "Department of Psychological Sciences, Purdue University, West Lafayette, IN 47907, USA."
-          },
-          {
-            "name": "Department of Psychology, Washington University in St. Louis, St. Louis, MO 63130, USA."
-          }
-        ],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      },
-      {
-        "suffix": "III",
-        "given": "Henry L.",
-        "family": "Roediger",
-        "sequence": "additional",
-        "affiliation": [
-          {
-            "name": "Department of Psychological Sciences, Purdue University, West Lafayette, IN 47907, USA."
-          },
-          {
-            "name": "Department of Psychology, Washington University in St. Louis, St. Louis, MO 63130, USA."
-          }
-        ],
-        "role": [
-          {
-            "vocabulary": "crossref",
-            "role": "author"
-          }
-        ]
-      }
-    ],
-    "published": {
-      "date-parts": [
-        [
-          2008,
-          2,
-          15
-        ]
-      ]
-    },
-    "type": "journal-article",
-    "container": [
-      "Science"
-    ],
-    "url": "https://doi.org/10.1126/science.1152408",
     "status": "verified_crossref"
   },
   {
@@ -6128,42 +5915,6 @@
       "IRAL - International Review of Applied Linguistics in Language Teaching"
     ],
     "url": "https://doi.org/10.1515/iral.1972.10.1-4.209",
-    "status": "verified_crossref"
-  },
-  {
-    "doi": "10.1590/s0103-18132012000100002",
-    "title": "PL2 production of english word-final consonants: the role of orthography and learner profile variables",
-    "authors": [
-      {
-        "given": "Rosane",
-        "family": "Silveira",
-        "sequence": "first",
-        "affiliation": [
-          {
-            "name": "UFSC, Brasil"
-          }
-        ],
-        "role": [
-          {
-            "role": "author",
-            "vocabulary": "crossref"
-          }
-        ]
-      }
-    ],
-    "published": {
-      "date-parts": [
-        [
-          2012,
-          6
-        ]
-      ]
-    },
-    "type": "journal-article",
-    "container": [
-      "Trabalhos em Linguística Aplicada"
-    ],
-    "url": "https://doi.org/10.1590/s0103-18132012000100002",
     "status": "verified_crossref"
   },
   {

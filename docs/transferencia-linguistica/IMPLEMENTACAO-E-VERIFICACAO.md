@@ -48,4 +48,4 @@ Backups remotos anteriores: `before-transferencia-odlin-9afd282` (protótipo) e 
 É suficiente reabrir o link com query nova ou recarregar a aba para receber o módulo versionado. **Não limpar localStorage/cadastro/progresso.**
 
 
-> Atualização de contagem (t352u, 08/11/2026): a comunicação vigente usa **300+ autores citados / 150+ publicações com DOI**. É o tamanho conservador da bibliografia (156 DOIs), não número de métodos, integrantes de banca ou estudos de validação SPLA. O antigo 48/80+ é histórico. Ver `docs/bonus-paulista/REFERENCIAS-E-CONTAGEM.md` (protótipo) e o adendo do dossiê 01. Nomes somente em referências bibliográficas, sem participação ou endosso.
+> Atualização de contagem (t352u, 08/11/2026): a comunicação vigente usa **baseado nos estudos de 48 pesquisadores / 150+ publicações com DOI**. É o tamanho conservador da bibliografia (156 DOIs), não número de métodos, integrantes de banca ou estudos de validação SPLA. O antigo 48/80+ é histórico. Ver `docs/bonus-paulista/REFERENCIAS-E-CONTAGEM.md` (protótipo) e o adendo do dossiê 01. Nomes somente em referências bibliográficas, sem participação ou endosso.
