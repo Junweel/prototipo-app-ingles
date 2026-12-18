@@ -17,6 +17,1129 @@
     "mark": "en-US-ChristopherNeural"
   },
   "dialogues": {
+    "ep0": {
+      "id": "ep0",
+      "title": "Status da semana: atrasado ou no prazo?",
+      "file": "ep0.mp3",
+      "duration": 53.26,
+      "sha256": "3f5a0fbb770e38c296abd47692052b9d53849657441f9d7f0dd5271346c9eb8b",
+      "lines": [
+        {
+          "speaker": "erick",
+          "text": "Welcome to Ouvir com o Erick. Today: the weekly status meeting. My guest is Ana, a project manager.",
+          "spokenText": "Welcome to Ouvir com o Erick. Today: the weekly status meeting. My guest is Ana, a project manager.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-45dc5d7e199e1a6e.mp3",
+          "sha256": "7fa55045347fad3ea45fd56fcb3572ceacf0eeff975688cc13cc6e9addd38f65",
+          "start": 0.2,
+          "end": 6.77
+        },
+        {
+          "speaker": "ana",
+          "text": "Hi Erick! Status meetings are my life.",
+          "spokenText": "Hi Erick! Status meetings are my life.",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-4cbbacfc40ec4394.mp3",
+          "sha256": "7265168197121c4e33b25e223b2cb42a7f8aaa72110c53e5bad8491e712f4d69",
+          "start": 7.03,
+          "end": 10.41
+        },
+        {
+          "speaker": "erick",
+          "text": "So, Ana, what do people say when a project is late?",
+          "spokenText": "So, Ana, what do people say when a project is late?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-1dcfb3bcc60e784f.mp3",
+          "sha256": "7ec8064bb4b43b84d7603e3ebe42c0a08ad5368e8af9b2d05d325ce1cf2a7677",
+          "start": 10.67,
+          "end": 14.06
+        },
+        {
+          "speaker": "ana",
+          "text": "The easy one is: we're running behind.",
+          "spokenText": "The easy one is: we're running behind.",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-87425f0f1b70784d.mp3",
+          "sha256": "f8ebbbe73bb75db0d2c3bfde940fe394f8eb2b8ae008a59a864161fd2529fdb5",
+          "start": 14.32,
+          "end": 16.6
+        },
+        {
+          "speaker": "ana",
+          "text": "For example: we're running behind on the data migration.",
+          "spokenText": "For example: we're running behind on the data migration.",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-1d3c563135a71977.mp3",
+          "sha256": "9e346797a19c4c56eaccb122461825106839b9aabc389d15da26af03eb2fe801",
+          "start": 16.76,
+          "end": 20.04
+        },
+        {
+          "speaker": "erick",
+          "text": "And when everything is fine?",
+          "spokenText": "And when everything is fine?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-853751104c1cb5ab.mp3",
+          "sha256": "a56aebe65b2110fecd78865d7e5b99c09365fc4c9525435d1deebddcea7e57ca",
+          "start": 20.3,
+          "end": 21.51
+        },
+        {
+          "speaker": "ana",
+          "text": "Then you say: we're on track. We're on track for Friday.",
+          "spokenText": "Then you say: we're on track. We're on track for Friday.",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-6de9f0a1721aead9.mp3",
+          "sha256": "09746d672c488c87d288485bb6ebf3037f78fbe746a7a97522d0f120bab1f1f2",
+          "start": 21.77,
+          "end": 25.91
+        },
+        {
+          "speaker": "erick",
+          "text": "What if you're blocked?",
+          "spokenText": "What if you're blocked?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-d38f6c0086549666.mp3",
+          "sha256": "e0abacfb13226cf93199ffdaa82101404e62ec8d28b960a209334b23ee500dfc",
+          "start": 26.17,
+          "end": 27.0
+        },
+        {
+          "speaker": "ana",
+          "text": "Say why. We're still waiting for access to the test system.",
+          "spokenText": "Say why. We're still waiting for access to the test system.",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-a4ae9c86b7c2519d.mp3",
+          "sha256": "01deaadecfb74b9bfe491bd9904ad2ba867e8e25414b8a511f4ab6c99a941032",
+          "start": 27.26,
+          "end": 31.55
+        },
+        {
+          "speaker": "erick",
+          "text": "Nice. And how do you ask for help?",
+          "spokenText": "Nice. And how do you ask for help?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-de77c871fc2cdb93.mp3",
+          "sha256": "9f1a7f827892c4b72fe4a59223f67c37d05363223fc42eadaf5891a72c206844",
+          "start": 31.81,
+          "end": 33.82
+        },
+        {
+          "speaker": "ana",
+          "text": "Could you talk to the Basis team? Could you send me the logs?",
+          "spokenText": "Could you talk to the Basis team? Could you send me the logs?",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-eeb03cd5d951f6af.mp3",
+          "sha256": "a2ab58f4d8ee34f3f63aaba26042db7165f83c70b5c2a6cb055f8234b3a434d2",
+          "start": 34.08,
+          "end": 37.79
+        },
+        {
+          "speaker": "erick",
+          "text": "Could you sounds like cúdja, right?",
+          "spokenText": "Could you sounds like cúdja, right?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-27d49b4ff72d883f.mp3",
+          "sha256": "2e520c6f9295e8dbf3cda8cd530baec85ceb988cf3c1c63bea8b787f57c3a82a",
+          "start": 38.05,
+          "end": 39.71
+        },
+        {
+          "speaker": "ana",
+          "text": "Exactly. Nobody says could, you, slowly.",
+          "spokenText": "Exactly. Nobody says could, you, slowly.",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-efff49b67f957066.mp3",
+          "sha256": "dd3b394cc841034e8a264a3f6e81fdf503b02276b04c038c02cc17740df94535",
+          "start": 39.97,
+          "end": 43.96
+        },
+        {
+          "speaker": "erick",
+          "text": "Last question: how do you end the update?",
+          "spokenText": "Last question: how do you end the update?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-c3da2f0cb39d0edf.mp3",
+          "sha256": "f799cfca3f00e78bbc4fd98366657d40203290ca16051f7f622424b05dfe98ef",
+          "start": 44.22,
+          "end": 46.29
+        },
+        {
+          "speaker": "ana",
+          "text": "Keep it short: I'll keep you posted.",
+          "spokenText": "Keep it short: I'll keep you posted.",
+          "voice": "en-US-JennyNeural",
+          "file": "lines/ana-3ef96bc87599a5fc.mp3",
+          "sha256": "5a55de7b39bba994d9208748f41b0d4d31cc621c66880e3a31358438e0ac3e0e",
+          "start": 46.55,
+          "end": 48.62
+        },
+        {
+          "speaker": "erick",
+          "text": "Thanks, Ana! Now it's your turn. Sophia is waiting for your update.",
+          "spokenText": "Thanks, Ana! Now it's your turn. Sophia is waiting for your update.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-9f8debb0b04f0fc7.mp3",
+          "sha256": "a81fd587a863f626eb70cca82dc8b389c593bc5352bcefc434f6ad9ac465a8a6",
+          "start": 48.88,
+          "end": 52.91
+        }
+      ]
+    },
+    "ep1": {
+      "id": "ep1",
+      "title": "Segunda-feira: café e planos",
+      "file": "ep1.mp3",
+      "duration": 42.41,
+      "sha256": "645fcc377daa7a27897fb748fd6eb98631ded9de8a70577ce8d99257f490d7e5",
+      "lines": [
+        {
+          "speaker": "erick",
+          "text": "Hey, welcome to Ouvir com o Erick. I'm Erick, and today my friend Kate is here.",
+          "spokenText": "Hey, welcome to Ouvir com o Erick. I'm Erick, and today my friend Kate is here.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-aa282799554c5134.mp3",
+          "sha256": "bd4ac3464d5849d4f957a542b278b419dbd221ce78fffee904fef147bc40cec0",
+          "start": 0.2,
+          "end": 5.21
+        },
+        {
+          "speaker": "kate",
+          "text": "Hi Erick! Happy Monday.",
+          "spokenText": "Hi Erick! Happy Monday.",
+          "voice": "en-US-AvaNeural",
+          "file": "lines/kate-c2bdce009fad6dd9.mp3",
+          "sha256": "14bab762663d3d1e70c7655d8afca30c41942edb7bde2ea6d152cd9d0455912b",
+          "start": 5.47,
+          "end": 7.45
+        },
+        {
+          "speaker": "erick",
+          "text": "Happy Monday! So, how was your weekend?",
+          "spokenText": "Happy Monday! So, how was your weekend?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-310784831cf4698d.mp3",
+          "sha256": "63f238a49613966028aaa846370079741d0df9b28291b940ab4bde504bf8a1af",
+          "start": 7.71,
+          "end": 9.77
+        },
+        {
+          "speaker": "erick",
+          "text": "Did you do anything fun?",
+          "spokenText": "Did you do anything fun?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-14eed840ec34f2e3.mp3",
+          "sha256": "a59396101208fa80856d25185bc594d4e5d9554bef3a8ad96d3ca43001ea4687",
+          "start": 9.93,
+          "end": 11.15
+        },
+        {
+          "speaker": "kate",
+          "text": "Not much, to be honest. I stayed home and watched a couple of movies.",
+          "spokenText": "Not much, to be honest. I stayed home and watched a couple of movies.",
+          "voice": "en-US-AvaNeural",
+          "file": "lines/kate-53a4feefcef3546a.mp3",
+          "sha256": "1b0d7de884abf73ed2dd0e184cb9a61db7011d09afcb6d170f8bcafba9cf078f",
+          "start": 11.41,
+          "end": 16.24
+        },
+        {
+          "speaker": "erick",
+          "text": "That sounds nice. I went to the beach with my sister.",
+          "spokenText": "That sounds nice. I went to the beach with my sister.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-babac6bc667eaa86.mp3",
+          "sha256": "72246cd8d968df46cd13c7dad69aa77f91660856104193ecc7bccca8b3c82281",
+          "start": 16.5,
+          "end": 19.17
+        },
+        {
+          "speaker": "kate",
+          "text": "Lucky you! Was it crowded?",
+          "spokenText": "Lucky you! Was it crowded?",
+          "voice": "en-US-AvaNeural",
+          "file": "lines/kate-52ef2cce385c748a.mp3",
+          "sha256": "c531deffc154d10560662d8f6dc7e5d781f010605cdfc87b3be424134f4b017b",
+          "start": 19.43,
+          "end": 21.34
+        },
+        {
+          "speaker": "erick",
+          "text": "Super crowded. But the water was great.",
+          "spokenText": "Super crowded. But the water was great.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-e0214a2377155aa1.mp3",
+          "sha256": "985f125921faea8a2906ba2141da39590fafe09cd9672fd6be907daeb2b09217",
+          "start": 21.6,
+          "end": 23.78
+        },
+        {
+          "speaker": "kate",
+          "text": "What are you gonna do this week?",
+          "spokenText": "What are you gonna do this week?",
+          "voice": "en-US-AvaNeural",
+          "file": "lines/kate-a7787404f7e86845.mp3",
+          "sha256": "6191ab027fcb04b98c88b57fcb4730067f40e017eac0c213aa96d1335176e0bc",
+          "start": 24.04,
+          "end": 25.35
+        },
+        {
+          "speaker": "erick",
+          "text": "I'm gonna work a lot.",
+          "spokenText": "I'm gonna work a lot.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-ffd5ea894f3f0723.mp3",
+          "sha256": "83d71a98b6b23349f6e6648f752dcce11a3726d1e7e357870859a771ba368214",
+          "start": 25.61,
+          "end": 26.61
+        },
+        {
+          "speaker": "erick",
+          "text": "We've got a big presentation on Thursday.",
+          "spokenText": "We've got a big presentation on Thursday.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-abaa3af8635f9b3c.mp3",
+          "sha256": "9bdf5c0fd5036868e0e0aa78c2bd48382bcf03f14530fbee2965457aac4d7764",
+          "start": 26.77,
+          "end": 28.78
+        },
+        {
+          "speaker": "kate",
+          "text": "Oh, are you nervous?",
+          "spokenText": "Oh, are you nervous?",
+          "voice": "en-US-AvaNeural",
+          "file": "lines/kate-38e198a3364a74d4.mp3",
+          "sha256": "d2394815946d2eaa17a125dee609a6ac1fa6c6f14f04acfb1245dce958612896",
+          "start": 29.04,
+          "end": 30.24
+        },
+        {
+          "speaker": "erick",
+          "text": "A little. I'm gonna practice tonight.",
+          "spokenText": "A little. I'm gonna practice tonight.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-a6c95445b4a4673c.mp3",
+          "sha256": "c29cd8ffe0c3a44e5e7011b9b2499edc8f8807186c9f76054af873713141e48e",
+          "start": 30.5,
+          "end": 32.42
+        },
+        {
+          "speaker": "kate",
+          "text": "You'll be fine. Hey, do you wanna grab a coffee before the meeting?",
+          "spokenText": "You'll be fine. Hey, do you wanna grab a coffee before the meeting?",
+          "voice": "en-US-AvaNeural",
+          "file": "lines/kate-f1adeb1bbd6e8d9c.mp3",
+          "sha256": "d166837cbd78d808f9e77329831043383865da7d86ba7760e62b403cc341730c",
+          "start": 32.68,
+          "end": 36.77
+        },
+        {
+          "speaker": "erick",
+          "text": "Sure! Let me finish this email first.",
+          "spokenText": "Sure! Let me finish this email first.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-91c12d058a0c85dd.mp3",
+          "sha256": "baa5bd5b1336c0b624d3fabb5e22ba972d5b401c5b15f89760cfb3ee4f75334c",
+          "start": 37.03,
+          "end": 39.37
+        },
+        {
+          "speaker": "kate",
+          "text": "No rush. See you in ten minutes.",
+          "spokenText": "No rush. See you in ten minutes.",
+          "voice": "en-US-AvaNeural",
+          "file": "lines/kate-72cd9632524f5a01.mp3",
+          "sha256": "466005e99f70c7a19a17d537c1f93207a8faedef2e24a48c373511948292e39a",
+          "start": 39.63,
+          "end": 42.06
+        }
+      ]
+    },
+    "ep2": {
+      "id": "ep2",
+      "title": "Está me ouvindo? A reunião online",
+      "file": "ep2.mp3",
+      "duration": 47.19,
+      "sha256": "ab73cdb255f8f48f3ed0fb09a9536e62780bbfe8b46aa888feb957e906952f1f",
+      "lines": [
+        {
+          "speaker": "erick",
+          "text": "Welcome back! Today, the classic online meeting. My guest is Priya, a project manager.",
+          "spokenText": "Welcome back! Today, the classic online meeting. My guest is Priya, a project manager.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-c12211d6882067dd.mp3",
+          "sha256": "2fc845ec29d786466f28b5b6f54e9c1032b8850878ed0b98814795b3fac7fc6d",
+          "start": 0.2,
+          "end": 5.8
+        },
+        {
+          "speaker": "priya",
+          "text": "Hi everyone. Erick, can you hear me okay?",
+          "spokenText": "Hi everyone. Erick, can you hear me okay?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/priya-d4352038ef0e97d6.mp3",
+          "sha256": "455904d46e387aa66c2459e70b14ef54c839106433e39b03aceda2cb31b9c580",
+          "start": 6.06,
+          "end": 9.66
+        },
+        {
+          "speaker": "erick",
+          "text": "Yeah, I can hear you. But your video is frozen.",
+          "spokenText": "Yeah, I can hear you. But your video is frozen.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-af99944d61eb502f.mp3",
+          "sha256": "05c5b8790a24918f9428944a23dbbb18765e18004562099dbb00dd6a1b0707c3",
+          "start": 9.92,
+          "end": 12.79
+        },
+        {
+          "speaker": "priya",
+          "text": "Oh no. Let me turn my camera off and on again.",
+          "spokenText": "Oh no. Let me turn my camera off and on again.",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/priya-eab3c52c5f7085b2.mp3",
+          "sha256": "b393dd810ea34d8b4e83630e44fb1e80f777f5a80ca61998f236cf0f312d3b62",
+          "start": 13.05,
+          "end": 16.91
+        },
+        {
+          "speaker": "erick",
+          "text": "Okay, you're back!",
+          "spokenText": "Okay, you're back!",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-2916e29536978b2c.mp3",
+          "sha256": "41dfab08bf0f83f86f8fcdfa4358a3e2f0d2ae60fcc27ad4dd58a97b10c9bb33",
+          "start": 17.17,
+          "end": 17.98
+        },
+        {
+          "speaker": "priya",
+          "text": "Great. So, could you share your screen for a sec?",
+          "spokenText": "Great. So, could you share your screen for a sec?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/priya-098cf6c84f8a9f68.mp3",
+          "sha256": "201526c5b25641343d28ace037c3ddaa32714478178ee97ada646ad888f96905",
+          "start": 18.24,
+          "end": 22.05
+        },
+        {
+          "speaker": "erick",
+          "text": "Sure. Can you see the dashboard now?",
+          "spokenText": "Sure. Can you see the dashboard now?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-5d47559e942bd467.mp3",
+          "sha256": "aab2d7d1409fbed93b22a9db5d06ec906bd73845fcbc2dade85ca0c7e518637a",
+          "start": 22.31,
+          "end": 24.4
+        },
+        {
+          "speaker": "priya",
+          "text": "Yes. Sorry, you're breaking up a little.",
+          "spokenText": "Yes. Sorry, you're breaking up a little.",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/priya-29cb37ff95d17754.mp3",
+          "sha256": "ed4d11fa96e4aa724c02554b8d782e42a1b46b8cd7a08f70b28d051b5253224d",
+          "start": 24.66,
+          "end": 28.07
+        },
+        {
+          "speaker": "erick",
+          "text": "Is it better now?",
+          "spokenText": "Is it better now?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-eead8066242b936e.mp3",
+          "sha256": "d51f38fe91e1d50eb7d879aafd8c3a4fe6efebdfacc3539e8987d1de94d0e70f",
+          "start": 28.33,
+          "end": 29.21
+        },
+        {
+          "speaker": "priya",
+          "text": "Much better. What do you think about the new numbers?",
+          "spokenText": "Much better. What do you think about the new numbers?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/priya-64c766f545c6fd21.mp3",
+          "sha256": "ed458ae84876f2ebe417b3581d98af4b5d67755589665224e943cddc06657769",
+          "start": 29.47,
+          "end": 32.97
+        },
+        {
+          "speaker": "erick",
+          "text": "They look good, but sales went down in March.",
+          "spokenText": "They look good, but sales went down in March.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-713c018e03bf6b24.mp3",
+          "sha256": "dcb8743394c4dedbdd49851a2e813b60d02512b5c5071aba286f845b73652ece",
+          "start": 33.23,
+          "end": 35.77
+        },
+        {
+          "speaker": "priya",
+          "text": "I didn't get that. Can you say that again?",
+          "spokenText": "I didn't get that. Can you say that again?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/priya-30a0f582b2ba9b96.mp3",
+          "sha256": "961f2e978c941e6dfa58d8aec231e67c762012afd681348c0f779e2d3bb97c1a",
+          "start": 36.03,
+          "end": 39.15
+        },
+        {
+          "speaker": "erick",
+          "text": "Sales went down in March. I'll send you the report after the call.",
+          "spokenText": "Sales went down in March. I'll send you the report after the call.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-722c7cfeb5925861.mp3",
+          "sha256": "6a85d6f4e81d0038258cc0aca28b45505f4025b8c0678f47c49871d69998d23b",
+          "start": 39.41,
+          "end": 42.8
+        },
+        {
+          "speaker": "priya",
+          "text": "Perfect. Let's wrap this up, we're out of time.",
+          "spokenText": "Perfect. Let's wrap this up, we're out of time.",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/priya-6f58314af3262ddf.mp3",
+          "sha256": "9deb0b8710adcbc2b21d246567da94f791249623c373b324f63a5d7dc57e0413",
+          "start": 43.06,
+          "end": 46.84
+        }
+      ]
+    },
+    "ep3": {
+      "id": "ep3",
+      "title": "Go-live na sexta (SAP)",
+      "file": "ep3.mp3",
+      "duration": 40.64,
+      "sha256": "470f6fe8e21c7db23fad43764dcb7240b73b678ae80baf04792f798e1a83c224",
+      "lines": [
+        {
+          "speaker": "erick",
+          "text": "Hey, it's Erick. Today we're talking SAP with Marcus, who works in IT.",
+          "spokenText": "Hey, it's Erick. Today we're talking SAP with Marcus, who works in IT.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-0304dd775987db37.mp3",
+          "sha256": "b56a42ad5f019a28db746395150f5d582a9b3dfdbb96335032ecf7eb3c087759",
+          "start": 0.2,
+          "end": 4.63
+        },
+        {
+          "speaker": "marcus",
+          "text": "Hey Erick. Thanks for having me.",
+          "spokenText": "Hey Erick. Thanks for having me.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-cecdac80ecfbc81a.mp3",
+          "sha256": "f58bd1b33f4f1fd1de694b6fc0a7979878ef837167f39596c68bd1d7f1efb318",
+          "start": 4.89,
+          "end": 7.22
+        },
+        {
+          "speaker": "erick",
+          "text": "So, you're in the middle of a big rollout, right?",
+          "spokenText": "So, you're in the middle of a big rollout, right?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-bf7a0d611ee712fb.mp3",
+          "sha256": "ee2f281bb7af371ca5ff648813695974600578459c9e79faf5e911811e2fbc5e",
+          "start": 7.48,
+          "end": 10.14
+        },
+        {
+          "speaker": "marcus",
+          "text": "Yeah, we're going live with the new finance module on Friday.",
+          "spokenText": "Yeah, we're going live with the new finance module on Friday.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-21c6e7c307b92f11.mp3",
+          "sha256": "b07e7e76cecd469e36ee7f344230a654cb21c1ce5b37eb52a126d9d8785d38d6",
+          "start": 10.4,
+          "end": 13.81
+        },
+        {
+          "speaker": "erick",
+          "text": "Friday? Are you ready?",
+          "spokenText": "Friday? Are you ready?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-10877894f5039191.mp3",
+          "sha256": "77d9854793057ecb947f7e0d200db57aa40b67b75adf90ea92556e73f46da154",
+          "start": 14.07,
+          "end": 15.43
+        },
+        {
+          "speaker": "marcus",
+          "text": "Honestly, we're running a bit late.",
+          "spokenText": "Honestly, we're running a bit late.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-7ec77a13303b57d7.mp3",
+          "sha256": "2468bb9249856e9098b97020a584478c97478af835829545537698a3d5fae73e",
+          "start": 15.69,
+          "end": 17.57
+        },
+        {
+          "speaker": "marcus",
+          "text": "We found some bugs in testing.",
+          "spokenText": "We found some bugs in testing.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-de51d7e190341980.mp3",
+          "sha256": "44876bb359a42b9050637a29d8811a256ed54b0a4e74849808c78b5d06871f4b",
+          "start": 17.73,
+          "end": 19.57
+        },
+        {
+          "speaker": "erick",
+          "text": "What kind of bugs?",
+          "spokenText": "What kind of bugs?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-62948a42ba59ab41.mp3",
+          "sha256": "5f4c3610b980e5a54da4b43713ca8bd7a296e836ac7c75927b8a8673d46d7ceb",
+          "start": 19.83,
+          "end": 20.8
+        },
+        {
+          "speaker": "marcus",
+          "text": "The payment run didn't work for two suppliers.",
+          "spokenText": "The payment run didn't work for two suppliers.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-a209d7891b97784a.mp3",
+          "sha256": "acc58a9cb25aef1089f856bdc289a74469c69bbd68bb5435d0458bc78ea57bec",
+          "start": 21.06,
+          "end": 23.61
+        },
+        {
+          "speaker": "erick",
+          "text": "Ouch. Did you fix it?",
+          "spokenText": "Ouch. Did you fix it?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-075063d30c42f9cd.mp3",
+          "sha256": "8ff5f980f4753d5d78ca629d203a242100d4331c5ccfce7c5826513a46747215",
+          "start": 23.87,
+          "end": 25.28
+        },
+        {
+          "speaker": "marcus",
+          "text": "We fixed one. We're still working on the other.",
+          "spokenText": "We fixed one. We're still working on the other.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-c1e0675cec196a4c.mp3",
+          "sha256": "845c5dc64cb41aaa41f09f9f4ccc0e6c38d36f867b6a316b2053c13e68f17b47",
+          "start": 25.54,
+          "end": 28.4
+        },
+        {
+          "speaker": "erick",
+          "text": "Are you gonna move the go-live?",
+          "spokenText": "Are you gonna move the go-live?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-3cce640204f45378.mp3",
+          "sha256": "6b504416b3614bd4dc249a7b9ba379381c64fff92705cf0700f38f038a6d8941",
+          "start": 28.66,
+          "end": 29.94
+        },
+        {
+          "speaker": "marcus",
+          "text": "I don't know yet.",
+          "spokenText": "I don't know yet.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-0f29f311ab698850.mp3",
+          "sha256": "869b3e2ddc378b1534a0ce9fcf28c6a7ddc50d145d48096e19ef42b661faf926",
+          "start": 30.2,
+          "end": 31.01
+        },
+        {
+          "speaker": "marcus",
+          "text": "We're supposed to get approval from the director first.",
+          "spokenText": "We're supposed to get approval from the director first.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-dea3fa57ab59cc9f.mp3",
+          "sha256": "abad96599c523ab61f1924fd026ba8e3267cf87e79f0fa06248c7ac574d50c5e",
+          "start": 31.17,
+          "end": 34.02
+        },
+        {
+          "speaker": "erick",
+          "text": "What would you do differently?",
+          "spokenText": "What would you do differently?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-786a4a6c3569fe73.mp3",
+          "sha256": "acc3afc1f713a158d1f44aa90d07c6950f1ed7f938a696218bc32402d30b58f6",
+          "start": 34.28,
+          "end": 35.38
+        },
+        {
+          "speaker": "marcus",
+          "text": "We should've tested it with real data before.",
+          "spokenText": "We should've tested it with real data before.",
+          "voice": "en-US-BrianNeural",
+          "file": "lines/marcus-6bc2b8af27199791.mp3",
+          "sha256": "a4274825474d2b11075d0b20cdedac3ebb222a6d2e04227fe4c29e72bea935fc",
+          "start": 35.64,
+          "end": 38.15
+        },
+        {
+          "speaker": "erick",
+          "text": "Good lesson. Good luck on Friday!",
+          "spokenText": "Good lesson. Good luck on Friday!",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-dadfba1ac48a2c59.mp3",
+          "sha256": "75160fa9d6d62640fa10cc4a5cea96f81d3e1929720a1dced5fde5a8257d3090",
+          "start": 38.41,
+          "end": 40.29
+        }
+      ]
+    },
+    "ep4": {
+      "id": "ep4",
+      "title": "Fechando o mês",
+      "file": "ep4.mp3",
+      "duration": 39.01,
+      "sha256": "3ab7e77c9551d9ec5daf70a969ca2449b496b40a04608eb4894afd85650e08bc",
+      "lines": [
+        {
+          "speaker": "erick",
+          "text": "Welcome to another episode. Laura works in finance, and it's the end of the month.",
+          "spokenText": "Welcome to another episode. Laura works in finance, and it's the end of the month.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-17272a0ee652905d.mp3",
+          "sha256": "f2b8c8fc9dd8929632e58fb85857f1088c83c3f07ac18f0ec9314d8bc836ae51",
+          "start": 0.2,
+          "end": 4.59
+        },
+        {
+          "speaker": "laura",
+          "text": "Yes, the busiest week of my life. Every month!",
+          "spokenText": "Yes, the busiest week of my life. Every month!",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-0161d70b54f1640a.mp3",
+          "sha256": "fdcb45a27d3edc61b748aa2f75430c315f307c9e53d7554db18b25399def3c97",
+          "start": 4.85,
+          "end": 8.12
+        },
+        {
+          "speaker": "erick",
+          "text": "What do you need to do this week?",
+          "spokenText": "What do you need to do this week?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-ea6f67e2fca73a4c.mp3",
+          "sha256": "0c898a0816b37916cb4c54aae6988235dd5178e55084c68662ed4f2132ed441b",
+          "start": 8.38,
+          "end": 9.68
+        },
+        {
+          "speaker": "laura",
+          "text": "We need to close the books by Wednesday.",
+          "spokenText": "We need to close the books by Wednesday.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-e3f9c9fff597cff2.mp3",
+          "sha256": "e5a09c6ac1b1e6e783938eef7d4fb2704ff992cabffb3bf225fbb73a3b4e42ef",
+          "start": 9.94,
+          "end": 12.18
+        },
+        {
+          "speaker": "laura",
+          "text": "And we need to check every invoice.",
+          "spokenText": "And we need to check every invoice.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-a26d38e35ca0c347.mp3",
+          "sha256": "0c8593e3f8a28957f1c00520d7f50e2fd1a1edca02add7985e384898930fffce",
+          "start": 12.34,
+          "end": 14.29
+        },
+        {
+          "speaker": "erick",
+          "text": "Is there a problem?",
+          "spokenText": "Is there a problem?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-0225e2002ab13984.mp3",
+          "sha256": "086dc2e7c4e9cc4cfa8be1efd64ed85e084ef9d1eef538cd327e585d63f523da",
+          "start": 14.55,
+          "end": 15.4
+        },
+        {
+          "speaker": "laura",
+          "text": "There's a problem with three invoices.",
+          "spokenText": "There's a problem with three invoices.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-6aed561cce154777.mp3",
+          "sha256": "616e5b2b72cc5f984e99bd18a73790f8a046cf46d086ced83f77613711d56790",
+          "start": 15.66,
+          "end": 17.63
+        },
+        {
+          "speaker": "laura",
+          "text": "The numbers don't match.",
+          "spokenText": "The numbers don't match.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-a152a2db90bbe1cd.mp3",
+          "sha256": "aed363c79ffdf2fa8560e1cfd75658a18b91ff986b406c07bf5d6bda89bd838d",
+          "start": 17.79,
+          "end": 19.16
+        },
+        {
+          "speaker": "erick",
+          "text": "What are you gonna do?",
+          "spokenText": "What are you gonna do?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-80ce33bc52aacfb9.mp3",
+          "sha256": "6abc93d38e6f03cd684fb390066c801bc9f7d89beb5bd159b0294eae66c38cc9",
+          "start": 19.42,
+          "end": 20.25
+        },
+        {
+          "speaker": "laura",
+          "text": "I'm gonna call the supplier this afternoon.",
+          "spokenText": "I'm gonna call the supplier this afternoon.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-7243c67ec2018545.mp3",
+          "sha256": "625393819bbf11695ecf6ad786d560a0ea7d8c2d77cea68555e67ef72a08f215",
+          "start": 20.51,
+          "end": 22.74
+        },
+        {
+          "speaker": "erick",
+          "text": "And the budget? I heard you need to cut costs.",
+          "spokenText": "And the budget? I heard you need to cut costs.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-10b88600619da274.mp3",
+          "sha256": "4c31f46d99fd10278ab07cf208c03104a8a3210ee108ebf07717c5eefd4034f2",
+          "start": 23.0,
+          "end": 25.47
+        },
+        {
+          "speaker": "laura",
+          "text": "Yeah, we need to cut costs by about ten percent.",
+          "spokenText": "Yeah, we need to cut costs by about ten percent.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-f23b6c7a5583d365.mp3",
+          "sha256": "ee96d8156eb53a737c5e308007ff831b2f0beeebf821ec8ef492110c253084e3",
+          "start": 25.73,
+          "end": 28.38
+        },
+        {
+          "speaker": "erick",
+          "text": "That's a lot. Where are you gonna cut?",
+          "spokenText": "That's a lot. Where are you gonna cut?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-8b2a5d079d11a24f.mp3",
+          "sha256": "159df7b2faafb3399321932443674848a972b3131d55441e53d61e5e1420f641",
+          "start": 28.64,
+          "end": 30.57
+        },
+        {
+          "speaker": "laura",
+          "text": "Travel, mostly. And fewer external consultants.",
+          "spokenText": "Travel, mostly. And fewer external consultants.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-fd53c10924d83aaf.mp3",
+          "sha256": "10df7e833b1622cc292120b89d234fb1ea0d2d4399f23ae1e4872f3a3289e87f",
+          "start": 30.83,
+          "end": 34.17
+        },
+        {
+          "speaker": "erick",
+          "text": "Well, let me know if you need help.",
+          "spokenText": "Well, let me know if you need help.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-58e48a31ee18644e.mp3",
+          "sha256": "cb3b872692d741c062609d481b7dfd5c95c16d0b3ba1d03a0cfcd3c31ee9c2e1",
+          "start": 34.43,
+          "end": 36.14
+        },
+        {
+          "speaker": "laura",
+          "text": "Thanks, Erick. I'll get back to you.",
+          "spokenText": "Thanks, Erick. I'll get back to you.",
+          "voice": "en-US-EmmaNeural",
+          "file": "lines/laura-24c11a75c2de98c7.mp3",
+          "sha256": "2a699f7ffc2d5037a143b11104c0fb444fb0915dd1da08e560187b4a47a64fa5",
+          "start": 36.4,
+          "end": 38.66
+        }
+      ]
+    },
+    "ep5": {
+      "id": "ep5",
+      "title": "A viagem a Chicago",
+      "file": "ep5.mp3",
+      "duration": 42.46,
+      "sha256": "7d45f39d8349d7b29176aaf0eeb418cbe45fe513d388a772c17118191f9eb3ad",
+      "lines": [
+        {
+          "speaker": "erick",
+          "text": "Today my guest is Tom. He just came back from a business trip to Chicago.",
+          "spokenText": "Today my guest is Tom. He just came back from a business trip to Chicago.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-69aa0ac4f47b4b93.mp3",
+          "sha256": "ee7b8c9b17abf88cccf694d53fcf838bf703c8e0bb5c41523cf99b9c167c4df8",
+          "start": 0.2,
+          "end": 4.07
+        },
+        {
+          "speaker": "tom",
+          "text": "Hi Erick. Yeah, I'm still a little tired.",
+          "spokenText": "Hi Erick. Yeah, I'm still a little tired.",
+          "voice": "en-US-EricNeural",
+          "file": "lines/tom-abc7c2d042bd556a.mp3",
+          "sha256": "43a8e1f4a5c3555189651c3a470a25cc3f00f728a1c7e1a252f81beb0454fff0",
+          "start": 4.33,
+          "end": 7.96
+        },
+        {
+          "speaker": "erick",
+          "text": "How was the trip?",
+          "spokenText": "How was the trip?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-2bd239427739427f.mp3",
+          "sha256": "6c47d3e8925efcb554a2f7cb49d6c7893fd8e198a16db928f0bee2b8934eeed6",
+          "start": 8.22,
+          "end": 8.99
+        },
+        {
+          "speaker": "tom",
+          "text": "Good, but the flight was delayed for three hours.",
+          "spokenText": "Good, but the flight was delayed for three hours.",
+          "voice": "en-US-EricNeural",
+          "file": "lines/tom-86fda61fb4f45845.mp3",
+          "sha256": "e172c05e14f5d92a8dca2abab5d0f890c516459a9b16a7718de6b0b1c2bd83e4",
+          "start": 9.25,
+          "end": 12.2
+        },
+        {
+          "speaker": "erick",
+          "text": "Oh no. Did you miss your meeting?",
+          "spokenText": "Oh no. Did you miss your meeting?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-df3619c7a26179a6.mp3",
+          "sha256": "acfaca112345de183b777ce336ef939ad0971e4c820657a527a5ca1e82c1be6f",
+          "start": 12.46,
+          "end": 14.19
+        },
+        {
+          "speaker": "tom",
+          "text": "Almost! I went straight from the airport to the client's office.",
+          "spokenText": "Almost! I went straight from the airport to the client's office.",
+          "voice": "en-US-EricNeural",
+          "file": "lines/tom-5c8a95dba0d7691d.mp3",
+          "sha256": "27abcd46857021f1c5533b462462a82736522b506eeb73491df3d5e2e0502f63",
+          "start": 14.45,
+          "end": 18.74
+        },
+        {
+          "speaker": "erick",
+          "text": "Did you have time to eat?",
+          "spokenText": "Did you have time to eat?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-3b67bd038d7a8352.mp3",
+          "sha256": "893f991d20a3c946618b195b9dac9bad7935b8c0f1b48aaeadc152289faf6b52",
+          "start": 19.0,
+          "end": 19.95
+        },
+        {
+          "speaker": "tom",
+          "text": "Not really. I grabbed a sandwich in the taxi.",
+          "spokenText": "Not really. I grabbed a sandwich in the taxi.",
+          "voice": "en-US-EricNeural",
+          "file": "lines/tom-6c64f53b91d03fb4.mp3",
+          "sha256": "663003d7d3792f04e1af80652eb91b3a589b5654ba0b40e20ef84e4fada4c34a",
+          "start": 20.21,
+          "end": 23.87
+        },
+        {
+          "speaker": "erick",
+          "text": "And how did the meeting go?",
+          "spokenText": "And how did the meeting go?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-5ef186163fb23ccc.mp3",
+          "sha256": "ff6cd7194bbdc0e322e9a51eef203930baadd0e7d8532fc6883cbc70301cd560",
+          "start": 24.13,
+          "end": 25.23
+        },
+        {
+          "speaker": "tom",
+          "text": "Really well. They wanna start the project next month.",
+          "spokenText": "Really well. They wanna start the project next month.",
+          "voice": "en-US-EricNeural",
+          "file": "lines/tom-081efda7634095f4.mp3",
+          "sha256": "3e0dc03e81e09b10207a807fb811dbc7adf60dbf878151555fc916573de8f203",
+          "start": 25.49,
+          "end": 29.28
+        },
+        {
+          "speaker": "erick",
+          "text": "That's great news! Did you get to see the city?",
+          "spokenText": "That's great news! Did you get to see the city?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-4d9a94517a8faaa3.mp3",
+          "sha256": "7d3fed57c191585193829be3b653f43a2f6f39edbb94a52d336bd4960dda4361",
+          "start": 29.54,
+          "end": 31.93
+        },
+        {
+          "speaker": "tom",
+          "text": "A little. I walked by the river on the last night. It was beautiful.",
+          "spokenText": "A little. I walked by the river on the last night. It was beautiful.",
+          "voice": "en-US-EricNeural",
+          "file": "lines/tom-aac56e22069a499f.mp3",
+          "sha256": "8ac1ab921f529ee811829fbd1cc74b7c00fc0d3429101e57b303bf51942e348a",
+          "start": 32.19,
+          "end": 37.56
+        },
+        {
+          "speaker": "erick",
+          "text": "Are you gonna go back?",
+          "spokenText": "Are you gonna go back?",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-4fb5fd0e69cf86ff.mp3",
+          "sha256": "ffca6bfbfad573b69a89192b41356cec3502ae8702beb3f54b71127d4722010f",
+          "start": 37.82,
+          "end": 38.81
+        },
+        {
+          "speaker": "tom",
+          "text": "I hope so. Probably in December.",
+          "spokenText": "I hope so. Probably in December.",
+          "voice": "en-US-EricNeural",
+          "file": "lines/tom-f3d1bc0b81158fda.mp3",
+          "sha256": "bf6b7595557bfbb009cb0831ddf82522e11093307ba26db5fef0fd0dc0108e14",
+          "start": 39.07,
+          "end": 42.11
+        }
+      ]
+    },
+    "ep6": {
+      "id": "ep6",
+      "title": "Notícia ruim, conversa boa",
+      "file": "ep6.mp3",
+      "duration": 45.78,
+      "sha256": "5817b64b94689c3ed4a2f3faad302cb00d9eb83f90361344546ba6fe5bf3c805",
+      "lines": [
+        {
+          "speaker": "erick",
+          "text": "This is Erick, and today it's just me. Let's talk about giving bad news at work.",
+          "spokenText": "This is Erick, and today it's just me. Let's talk about giving bad news at work.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-41b14d25669dae89.mp3",
+          "sha256": "5a5403a5e19435e584d2b4a46d832e4c55914773195fe51721aeccb76c6d442f",
+          "start": 0.2,
+          "end": 4.54
+        },
+        {
+          "speaker": "erick",
+          "text": "Last month, I had to tell my manager that a project was gonna be late.",
+          "spokenText": "Last month, I had to tell my manager that a project was gonna be late.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-e90678f2a7e22cbe.mp3",
+          "sha256": "d682c6b1ed7bac682c7c394de02beb6e752acdbd5a47829773163c3498c022c2",
+          "start": 4.7,
+          "end": 8.18
+        },
+        {
+          "speaker": "erick",
+          "text": "I was gonna send an email, but I decided to call her instead.",
+          "spokenText": "I was gonna send an email, but I decided to call her instead.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-d66ad3b7800d6ada.mp3",
+          "sha256": "b85d1ed23340098378367f18e027e6b3ae70dab993451ffd4658b2ce6394dc54",
+          "start": 8.34,
+          "end": 11.36
+        },
+        {
+          "speaker": "erick",
+          "text": "First, I didn't wait. I told her as soon as I knew.",
+          "spokenText": "First, I didn't wait. I told her as soon as I knew.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-33569bfd7203ac99.mp3",
+          "sha256": "7e3a0f465771101e357ba11522110bc17d7e80c3a6b144d4783ae010dd657917",
+          "start": 11.52,
+          "end": 14.53
+        },
+        {
+          "speaker": "erick",
+          "text": "I said: I've gotta be honest with you, we're about two weeks behind.",
+          "spokenText": "I said: I've gotta be honest with you, we're about two weeks behind.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-ac27baf01ae22680.mp3",
+          "sha256": "6f64fbd78640927cd82e490347ea2b0998fc173900e822627688f600d4335fef",
+          "start": 14.69,
+          "end": 18.29
+        },
+        {
+          "speaker": "erick",
+          "text": "Then I explained why, in one or two sentences, no drama.",
+          "spokenText": "Then I explained why, in one or two sentences, no drama.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-a75d9f106fda3508.mp3",
+          "sha256": "d949f508d29e1e28f50a36ae8339fdb8c53940d16178904912da0c8aa43c611f",
+          "start": 18.45,
+          "end": 22.17
+        },
+        {
+          "speaker": "erick",
+          "text": "And I brought a plan: here's what we can do, and here's what I need from you.",
+          "spokenText": "And I brought a plan: here's what we can do, and here's what I need from you.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-86cf2c09eba1148c.mp3",
+          "sha256": "a216183d7b297447e2f6ddf9f819b9675db78d7580194d1108467b69f9da6ffe",
+          "start": 22.33,
+          "end": 26.56
+        },
+        {
+          "speaker": "erick",
+          "text": "She wasn't happy, but she said: thanks for telling me early.",
+          "spokenText": "She wasn't happy, but she said: thanks for telling me early.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-feb4f1eb21818e36.mp3",
+          "sha256": "de5e8bfad92d249165f9661ab62e79b2da954ba830954823f8a2599913a56f88",
+          "start": 26.72,
+          "end": 30.11
+        },
+        {
+          "speaker": "erick",
+          "text": "The lesson? Bad news doesn't get better with time.",
+          "spokenText": "The lesson? Bad news doesn't get better with time.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-4d78b711a568cfbd.mp3",
+          "sha256": "9c5d210e4041c977a26338858a65599983fabb3f3269e2d119e8ee4ac987e456",
+          "start": 30.27,
+          "end": 33.09
+        },
+        {
+          "speaker": "erick",
+          "text": "If you're gonna be late, say it early, and come with options.",
+          "spokenText": "If you're gonna be late, say it early, and come with options.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-ad7985019582ad62.mp3",
+          "sha256": "d0e846eb3e38be5e66ee98806bee501016ab3ac7b3b12453faca9d9c12333f14",
+          "start": 33.25,
+          "end": 36.42
+        },
+        {
+          "speaker": "erick",
+          "text": "Next time you have a tough conversation in English, try these phrases.",
+          "spokenText": "Next time you have a tough conversation in English, try these phrases.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-690f1e42300cbee9.mp3",
+          "sha256": "464eb7055394b1f33fa181c9579b29cd62cf96e2d859ac080f06a59ef31fb6be",
+          "start": 36.58,
+          "end": 40.11
+        },
+        {
+          "speaker": "erick",
+          "text": "I've gotta be honest. We're running behind. Here's what I suggest.",
+          "spokenText": "I've gotta be honest. We're running behind. Here's what I suggest.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-6dd278ee0168f743.mp3",
+          "sha256": "d8652201e780ef7a5719276a33ffb3c26fb5a409ffdba4aefa285172207e013b",
+          "start": 40.27,
+          "end": 43.95
+        },
+        {
+          "speaker": "erick",
+          "text": "See you in the next episode!",
+          "spokenText": "See you in the next episode!",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/erick-a3949ed7996f7a55.mp3",
+          "sha256": "21735f39e2838e18a97da2216ecdabbc062d0e6519e1c826249db7fe6ab57357",
+          "start": 44.11,
+          "end": 45.43
+        }
+      ]
+    },
     "room512": {
       "id": "room512",
       "title": "Room 512 · hóspede e recepcionista",
@@ -105,6 +1228,204 @@
         }
       ]
     },
+    "daily-call-example": {
+      "id": "daily-call-example",
+      "title": "Sophia e aluno · status do projeto (exemplo)",
+      "file": "daily-call-example.mp3",
+      "duration": 30.51,
+      "sha256": "b6270e45b4dfcd85dc050ea21723468a79db2739cc0f2a6fd1223fe4b3bbb6d8",
+      "lines": [
+        {
+          "speaker": "sophia",
+          "text": "Hi Joël! Thanks for joining. So, how's the SAP rollout going this week?",
+          "spokenText": "Hi! Thanks for joining. So, how's the SAP rollout going this week?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-71bdbce74fac5c6c.mp3",
+          "sha256": "bd58a2dabf136a338014a9505d21eb927660f802c48128d957b376161f0fa9bb",
+          "start": 0.2,
+          "end": 6.33
+        },
+        {
+          "speaker": "learner",
+          "text": "Hi Sophia. We are… running late with the tests.",
+          "spokenText": "Hi Sophia. We are… running late with the tests.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-f16dcd27c8ab8813.mp3",
+          "sha256": "f713aae59483f7843cb81dad1fdfe7e08fd6c65c29b06e46168f29e9805c0ab6",
+          "start": 6.59,
+          "end": 9.54
+        },
+        {
+          "speaker": "sophia",
+          "text": "Running late… or running ___? You practiced it today.",
+          "spokenText": "Running late… or running ___? You practiced it today.",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-8556420c4fb9050c.mp3",
+          "sha256": "9447eabb5fbac44cc79edf00a79962365b2fcccff0c45ff0238b5a699ee97341",
+          "start": 9.8,
+          "end": 15.28
+        },
+        {
+          "speaker": "learner",
+          "text": "Running behind! We're running behind on the integration tests.",
+          "spokenText": "Running behind! We're running behind on the integration tests.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-4e9ad913783ebb1d.mp3",
+          "sha256": "4842d6089682f00af095cf9d6bde935f26ecf8a3a54344943a76059517a657f5",
+          "start": 15.54,
+          "end": 18.94
+        },
+        {
+          "speaker": "sophia",
+          "text": "Got it, thanks. What's blocking you?",
+          "spokenText": "Got it, thanks. What's blocking you?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-df521d04d7668403.mp3",
+          "sha256": "698dac1bb93fbfbc7da5e1710c99bb6cf429d0bdb7720220d19de54632b8c1d5",
+          "start": 19.2,
+          "end": 22.25
+        },
+        {
+          "speaker": "learner",
+          "text": "We still waiting for access to the QA system.",
+          "spokenText": "We still waiting for access to the QA system.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-8c1c2d6f1603d286.mp3",
+          "sha256": "c6a0728f8a858a01a1460a295af47ff979d23f2c76860a3115f15179f3439f4c",
+          "start": 22.51,
+          "end": 24.92
+        },
+        {
+          "speaker": "sophia",
+          "text": "Okay. Is there anything I can do to help?",
+          "spokenText": "Okay. Is there anything I can do to help?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-60da69406719815c.mp3",
+          "sha256": "c24ef226211878de0b1767d17b41acc1e9a764dc7ef3feb8456373586463e20e",
+          "start": 25.18,
+          "end": 28.46
+        },
+        {
+          "speaker": "learner",
+          "text": "Could you talk to the Basis team",
+          "spokenText": "Could you talk to the Basis team",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-02321343535b896d.mp3",
+          "sha256": "234224875501f7d1e6b161964bd8f24ef8d77a7da6de15e8dbe167d48159a408",
+          "start": 28.72,
+          "end": 30.16
+        }
+      ]
+    },
+    "daily-transcript-example": {
+      "id": "daily-transcript-example",
+      "title": "Sophia e aluno · transcrição demonstrativa",
+      "file": "daily-transcript-example.mp3",
+      "duration": 39.77,
+      "sha256": "8ed18ca98ab90fd499d9d3c3fb7bafaaef5db18c2a10e132b4ae2749f6a55d04",
+      "lines": [
+        {
+          "speaker": "sophia",
+          "text": "Hi Joël! Thanks for joining. So, how's the SAP rollout going this week?",
+          "spokenText": "Hi! Thanks for joining. So, how's the SAP rollout going this week?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-71bdbce74fac5c6c.mp3",
+          "sha256": "bd58a2dabf136a338014a9505d21eb927660f802c48128d957b376161f0fa9bb",
+          "start": 0.2,
+          "end": 6.33
+        },
+        {
+          "speaker": "learner",
+          "text": "Hi Sophia. We are… running late with the tests.",
+          "spokenText": "Hi Sophia. We are… running late with the tests.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-f16dcd27c8ab8813.mp3",
+          "sha256": "f713aae59483f7843cb81dad1fdfe7e08fd6c65c29b06e46168f29e9805c0ab6",
+          "start": 6.59,
+          "end": 9.54
+        },
+        {
+          "speaker": "sophia",
+          "text": "Running late… or running ___? You practiced it today.",
+          "spokenText": "Running late… or running ___? You practiced it today.",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-8556420c4fb9050c.mp3",
+          "sha256": "9447eabb5fbac44cc79edf00a79962365b2fcccff0c45ff0238b5a699ee97341",
+          "start": 9.8,
+          "end": 15.28
+        },
+        {
+          "speaker": "learner",
+          "text": "Running behind! We're running behind on the integration tests.",
+          "spokenText": "Running behind! We're running behind on the integration tests.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-4e9ad913783ebb1d.mp3",
+          "sha256": "4842d6089682f00af095cf9d6bde935f26ecf8a3a54344943a76059517a657f5",
+          "start": 15.54,
+          "end": 18.94
+        },
+        {
+          "speaker": "sophia",
+          "text": "Got it, thanks. What's blocking you?",
+          "spokenText": "Got it, thanks. What's blocking you?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-df521d04d7668403.mp3",
+          "sha256": "698dac1bb93fbfbc7da5e1710c99bb6cf429d0bdb7720220d19de54632b8c1d5",
+          "start": 19.2,
+          "end": 22.25
+        },
+        {
+          "speaker": "learner",
+          "text": "We still waiting for access to the QA system.",
+          "spokenText": "We still waiting for access to the QA system.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-8c1c2d6f1603d286.mp3",
+          "sha256": "c6a0728f8a858a01a1460a295af47ff979d23f2c76860a3115f15179f3439f4c",
+          "start": 22.51,
+          "end": 24.92
+        },
+        {
+          "speaker": "sophia",
+          "text": "Okay. Is there anything I can do to help?",
+          "spokenText": "Okay. Is there anything I can do to help?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-60da69406719815c.mp3",
+          "sha256": "c24ef226211878de0b1767d17b41acc1e9a764dc7ef3feb8456373586463e20e",
+          "start": 25.18,
+          "end": 28.46
+        },
+        {
+          "speaker": "learner",
+          "text": "Could you talk to the Basis team? We need access by Wednesday.",
+          "spokenText": "Could you talk to the Basis team? We need access by Wednesday.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-c348db6e6520cab8.mp3",
+          "sha256": "07f58397613bf49acc41e790a54cd9adef81a8f1bbb39918790569a6f6c7b181",
+          "start": 28.72,
+          "end": 31.9
+        },
+        {
+          "speaker": "sophia",
+          "text": "Sure, I'll ping them today. Are you still on track for the go-live?",
+          "spokenText": "Sure, I'll ping them today. Are you still on track for the go-live?",
+          "voice": "en-US-AriaNeural",
+          "file": "lines/sophia-b5f38b4b11ec799a.mp3",
+          "sha256": "c9780e944838baab74908b11b7b58963c4207957818fd52fb34e48e6f4aea087",
+          "start": 32.16,
+          "end": 36.56
+        },
+        {
+          "speaker": "learner",
+          "text": "If we get access, yes, we're on track.",
+          "spokenText": "If we get access, yes, we're on track.",
+          "voice": "en-US-AndrewNeural",
+          "file": "lines/learner-acf6d8432c854b7d.mp3",
+          "sha256": "376a21b10e2808d8821046d847070e70f3f0228e449bee6f7483759f9ffa4d0b",
+          "start": 36.82,
+          "end": 39.42
+        }
+      ]
+    },
     "mark-roleplay": {
       "id": "mark-roleplay",
       "title": "Mark e aluno · atraso na entrega (exemplo)",
@@ -186,6 +1507,15 @@
     }
   },
   "utterances": {
+    "erick|Welcome to Ouvir com o Erick. Today: the weekly status meeting. My guest is Ana, a project manager.": {
+      "speaker": "erick",
+      "text": "Welcome to Ouvir com o Erick. Today: the weekly status meeting. My guest is Ana, a project manager.",
+      "spokenText": "Welcome to Ouvir com o Erick. Today: the weekly status meeting. My guest is Ana, a project manager.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 6.57,
+      "file": "lines/erick-45dc5d7e199e1a6e.mp3",
+      "sha256": "7fa55045347fad3ea45fd56fcb3572ceacf0eeff975688cc13cc6e9addd38f65"
+    },
     "ana|Hi Erick! Status meetings are my life.": {
       "speaker": "ana",
       "text": "Hi Erick! Status meetings are my life.",
@@ -311,6 +1641,24 @@
       "duration": 2.07,
       "file": "lines/ana-3ef96bc87599a5fc.mp3",
       "sha256": "5a55de7b39bba994d9208748f41b0d4d31cc621c66880e3a31358438e0ac3e0e"
+    },
+    "erick|Thanks, Ana! Now it's your turn. Sophia is waiting for your update.": {
+      "speaker": "erick",
+      "text": "Thanks, Ana! Now it's your turn. Sophia is waiting for your update.",
+      "spokenText": "Thanks, Ana! Now it's your turn. Sophia is waiting for your update.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 4.03,
+      "file": "lines/erick-9f8debb0b04f0fc7.mp3",
+      "sha256": "a81fd587a863f626eb70cca82dc8b389c593bc5352bcefc434f6ad9ac465a8a6"
+    },
+    "erick|Hi Erick! Status meetings are my life.": {
+      "speaker": "erick",
+      "text": "Hi Erick! Status meetings are my life.",
+      "spokenText": "Hi Erick! Status meetings are my life.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 2.42,
+      "file": "lines/erick-58b4f82dc3897958.mp3",
+      "sha256": "223e445635d8dbfe57ffa73db9ee276a5c8c49ed4a4dcb252fcfd70578de8010"
     },
     "erick|The easy one is: we're running behind.": {
       "speaker": "erick",
@@ -501,6 +1849,15 @@
       "file": "lines/erick-3aa9795ebc11a54a.mp3",
       "sha256": "41b0932b0af875f53d39575ba895b708e2d59437f5e1fc3d1e50157c493a0549"
     },
+    "erick|Hey, welcome to Ouvir com o Erick. I'm Erick, and today my friend Kate is here.": {
+      "speaker": "erick",
+      "text": "Hey, welcome to Ouvir com o Erick. I'm Erick, and today my friend Kate is here.",
+      "spokenText": "Hey, welcome to Ouvir com o Erick. I'm Erick, and today my friend Kate is here.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 5.01,
+      "file": "lines/erick-aa282799554c5134.mp3",
+      "sha256": "bd4ac3464d5849d4f957a542b278b419dbd221ce78fffee904fef147bc40cec0"
+    },
     "kate|Hi Erick! Happy Monday.": {
       "speaker": "kate",
       "text": "Hi Erick! Happy Monday.",
@@ -635,6 +1992,15 @@
       "duration": 2.43,
       "file": "lines/kate-72cd9632524f5a01.mp3",
       "sha256": "466005e99f70c7a19a17d537c1f93207a8faedef2e24a48c373511948292e39a"
+    },
+    "erick|Hi Erick! Happy Monday.": {
+      "speaker": "erick",
+      "text": "Hi Erick! Happy Monday.",
+      "spokenText": "Hi Erick! Happy Monday.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 1.67,
+      "file": "lines/erick-9bfcbc163a8d45d6.mp3",
+      "sha256": "7a8e741ce4a6a72aef2261e61f13b5d1894a96e4c70aff97c21de2b9af418073"
     },
     "erick|Not much, to be honest. I stayed home and watched a couple of movies.": {
       "speaker": "erick",
@@ -942,6 +2308,15 @@
       "file": "lines/priya-6f58314af3262ddf.mp3",
       "sha256": "9deb0b8710adcbc2b21d246567da94f791249623c373b324f63a5d7dc57e0413"
     },
+    "erick|Hi everyone. Erick, can you hear me okay?": {
+      "speaker": "erick",
+      "text": "Hi everyone. Erick, can you hear me okay?",
+      "spokenText": "Hi everyone. Erick, can you hear me okay?",
+      "voice": "en-US-AndrewNeural",
+      "duration": 2.61,
+      "file": "lines/erick-9e73fd06f1960497.mp3",
+      "sha256": "1cd3eb173df07cc0118eeea9008d8efe783419095edd38481f4287aca0afe2c1"
+    },
     "erick|Oh no. Let me turn my camera off and on again.": {
       "speaker": "erick",
       "text": "Oh no. Let me turn my camera off and on again.",
@@ -1122,6 +2497,15 @@
       "file": "lines/erick-ce7c171798f2f9fa.mp3",
       "sha256": "920794392e0f87ebf50b2d60bfcce4b58f149f43cfae8eaccdd007ca464085d2"
     },
+    "erick|Hey, it's Erick. Today we're talking SAP with Marcus, who works in IT.": {
+      "speaker": "erick",
+      "text": "Hey, it's Erick. Today we're talking SAP with Marcus, who works in IT.",
+      "spokenText": "Hey, it's Erick. Today we're talking SAP with Marcus, who works in IT.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 4.43,
+      "file": "lines/erick-0304dd775987db37.mp3",
+      "sha256": "b56a42ad5f019a28db746395150f5d582a9b3dfdbb96335032ecf7eb3c087759"
+    },
     "marcus|Hey Erick. Thanks for having me.": {
       "speaker": "marcus",
       "text": "Hey Erick. Thanks for having me.",
@@ -1265,6 +2649,15 @@
       "duration": 1.88,
       "file": "lines/erick-dadfba1ac48a2c59.mp3",
       "sha256": "75160fa9d6d62640fa10cc4a5cea96f81d3e1929720a1dced5fde5a8257d3090"
+    },
+    "erick|Hey Erick. Thanks for having me.": {
+      "speaker": "erick",
+      "text": "Hey Erick. Thanks for having me.",
+      "spokenText": "Hey Erick. Thanks for having me.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 1.78,
+      "file": "lines/erick-04fffea5f4a46112.mp3",
+      "sha256": "565ef022ecb23ad3f6bad482086e086edf452d2c4ecf7659cbc05706a02b024e"
     },
     "erick|Yeah, we're going live with the new finance module on Friday.": {
       "speaker": "erick",
@@ -1671,6 +3064,15 @@
       "file": "lines/erick-21eefad218baf5b6.mp3",
       "sha256": "fb3353a1890f5706871255ea048277d031151c6b45261d00c857bbe17219508f"
     },
+    "erick|Thanks, Erick. I'll get back to you.": {
+      "speaker": "erick",
+      "text": "Thanks, Erick. I'll get back to you.",
+      "spokenText": "Thanks, Erick. I'll get back to you.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 2.09,
+      "file": "lines/erick-46fe7efcecb36d23.mp3",
+      "sha256": "08da3876e4fd6d508e26bfea2f0a90d2077536bf8391d6c6c025976dbd4b383d"
+    },
     "erick|What do you": {
       "speaker": "erick",
       "text": "What do you",
@@ -1923,6 +3325,15 @@
       "file": "lines/tom-f3d1bc0b81158fda.mp3",
       "sha256": "bf6b7595557bfbb009cb0831ddf82522e11093307ba26db5fef0fd0dc0108e14"
     },
+    "erick|Hi Erick. Yeah, I'm still a little tired.": {
+      "speaker": "erick",
+      "text": "Hi Erick. Yeah, I'm still a little tired.",
+      "spokenText": "Hi Erick. Yeah, I'm still a little tired.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 2.57,
+      "file": "lines/erick-821c1565ba622fd6.mp3",
+      "sha256": "fcc10d5dafa9f12c7280ccae9c66840fd8d15c75945b4ac6fc0b3debbba15e6a"
+    },
     "erick|Good, but the flight was delayed for three hours.": {
       "speaker": "erick",
       "text": "Good, but the flight was delayed for three hours.",
@@ -2084,6 +3495,15 @@
       "duration": 0.99,
       "file": "lines/erick-c4163473b6ce1ad8.mp3",
       "sha256": "893bfe46e531836b042b2ea8d4b92fa59a0cd2d2546d0925eb2b1d10dcb1bd5d"
+    },
+    "erick|This is Erick, and today it's just me. Let's talk about giving bad news at work.": {
+      "speaker": "erick",
+      "text": "This is Erick, and today it's just me. Let's talk about giving bad news at work.",
+      "spokenText": "This is Erick, and today it's just me. Let's talk about giving bad news at work.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 4.34,
+      "file": "lines/erick-41b14d25669dae89.mp3",
+      "sha256": "5a5403a5e19435e584d2b4a46d832e4c55914773195fe51721aeccb76c6d442f"
     },
     "erick|Last month, I had to tell my manager that a project was gonna be late.": {
       "speaker": "erick",
@@ -2624,7 +4044,40 @@
       "duration": 1.42,
       "file": "lines/erick-bc56a24cf7a195e1.mp3",
       "sha256": "5fd74e1473aad2a1a6155e9263b15e3dbd79535022df5f8268a4fd2068396a41"
+    },
+    "erick|Hello, I am Erick. Let us practice together.": {
+      "speaker": "erick",
+      "text": "Hello, I am Erick. Let us practice together.",
+      "spokenText": "Hello, I am Erick. Let us practice together.",
+      "voice": "en-US-AndrewNeural",
+      "duration": 2.72,
+      "file": "lines/erick-91fe4f81dfe836be.mp3",
+      "sha256": "b0fce1b3eae3faa1cf4011fa5547949916b45ad33e115be93f339ccf521fc62a"
+    },
+    "sophia|Hello, I am Sophia. Let us practice together.": {
+      "speaker": "sophia",
+      "text": "Hello, I am Sophia. Let us practice together.",
+      "spokenText": "Hello, I am Sophia. Let us practice together.",
+      "voice": "en-US-AriaNeural",
+      "duration": 3.9,
+      "file": "lines/sophia-147720b061d2d12f.mp3",
+      "sha256": "64f934dadbe1ef22b0e053bceb14d6df48990c557a06ecfa515f88b45b8beb69"
+    },
+    "lili|Hello, I am Lili. Let us practice together.": {
+      "speaker": "lili",
+      "text": "Hello, I am Lili. Let us practice together.",
+      "spokenText": "Hello, I am Lili. Let us practice together.",
+      "voice": "en-US-AvaNeural",
+      "duration": 3.04,
+      "file": "lines/lili-ac59e4e0112f1af1.mp3",
+      "sha256": "0101e9cc7288f7f65c5219008c2673009bf97888f4d9cd840000e37eb24b28e4"
     }
   },
-  "samples": {}
+  "samples": {
+    "ep0": {
+      "file": "ep0-amostra.mp3",
+      "duration": 10.76,
+      "sha256": "b5b4edc8fc5363c9aa9257cb80ac2aa38aa82af5b97fda4646801fd3b2a9a237"
+    }
+  }
 }

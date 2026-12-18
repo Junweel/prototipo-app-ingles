@@ -3,8 +3,8 @@
 const CATALOG={
   "references": {
     "retrieval": {
-      "text": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380.",
-      "url": "https://doi.org/10.1037/0033-2909.132.3.354"
+      "text": "Rowland, C. A. (2014). The effect of testing versus restudy on retention: A meta-analytic review of the testing effect. Psychological Bulletin.",
+      "url": "https://doi.org/10.1037/a0037559"
     },
     "spacing": {
       "text": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380.",

@@ -10,10 +10,10 @@ Somente `#transferencia-linguistica` tinha o rodapé bibliográfico específico.
 
 | Tela / atividade | Identificação na interface | Bases bibliográficas |
 |---|---|---|
-| `review` | Revisão rápida | Cepeda et al. (2006); Cepeda et al. (2006) |
-| `d-warm` | Aquecimento da sessão | Cepeda et al. (2006); Cepeda et al. (2006) |
-| `m-warm` | Revisão por evocação | Cepeda et al. (2006); Cepeda et al. (2006) |
-| `cartoes` | Seus cartões | Cepeda et al. (2006); Cepeda et al. (2006) |
+| `review` | Revisão rápida | Rowland (2014); Cepeda et al. (2006) |
+| `d-warm` | Aquecimento da sessão | Rowland (2014); Cepeda et al. (2006) |
+| `m-warm` | Revisão por evocação | Rowland (2014); Cepeda et al. (2006) |
+| `cartoes` | Seus cartões | Rowland (2014); Cepeda et al. (2006) |
 | `input` | Ouça a história | van Zeeland & Schmitt (2013); Nation (2013); Montero Perez et al. (2013) |
 | `d-ouvir` | Episódio da sessão | van Zeeland & Schmitt (2013); Nation (2013); Montero Perez et al. (2013) |
 | `ouvir` | Catálogo de episódios | van Zeeland & Schmitt (2013); Nation (2013); Montero Perez et al. (2013) |
@@ -26,10 +26,10 @@ Somente `#transferencia-linguistica` tinha o rodapé bibliográfico específico.
 | `chat` | Missão no hotel · modo texto | Long (1996); Hattie & Timperley (2007) |
 | `d-call` | Conversa da sessão · modo texto | Long (1996); Hattie & Timperley (2007) |
 | `m-talk` | Missão cliente na Alemanha · modo texto | Long (1996); Hattie & Timperley (2007) |
-| `feedback` | Feedback da fala | Hattie & Timperley (2007); Cepeda et al. (2006) |
-| `d-transcript` | Transcrição da sessão | Hattie & Timperley (2007); Cepeda et al. (2006) |
-| `m-report` | Relatório da conversa | Hattie & Timperley (2007); Cepeda et al. (2006) |
-| `m-loop` | Ciclo do erro | Hattie & Timperley (2007); Cepeda et al. (2006) |
+| `feedback` | Feedback da fala | Hattie & Timperley (2007); Rowland (2014) |
+| `d-transcript` | Transcrição da sessão | Hattie & Timperley (2007); Rowland (2014) |
+| `m-report` | Relatório da conversa | Hattie & Timperley (2007); Rowland (2014) |
+| `m-loop` | Ciclo do erro | Hattie & Timperley (2007); Rowland (2014) |
 | `self` | Autoavaliação | Dunlosky et al. (2013); Ryan & Deci (2000) |
 | `summary` | Resumo da missão | Dunlosky et al. (2013); Ryan & Deci (2000) |
 | `d-close` | Fechamento da sessão | Dunlosky et al. (2013); Ryan & Deci (2000) |
@@ -41,7 +41,7 @@ Somente `#transferencia-linguistica` tinha o rodapé bibliográfico específico.
 | `practice` | Praticar · trilha do dia | Nation (2007); Dunlosky et al. (2013) |
 | `trilha` | Trilha curricular | Nation (2007); Dunlosky et al. (2013) |
 | `m-cycle` | Ciclo de hoje | Nation (2007); Dunlosky et al. (2013) |
-| `m-phrases` | Progresso por frase | Nation (2013); Cepeda et al. (2006) |
+| `m-phrases` | Progresso por frase | Nation (2013); Rowland (2014) |
 | `m-accents` | Sotaques de clientes | Thomson (2018); Munro & Derwing (1995) |
 | `m-meeting` | Modo reunião real | Long (2005); Long (1996) |
 | `m-material` | Praticar com seu material | Long (2005); Long (1996) |
@@ -50,7 +50,7 @@ Somente `#transferencia-linguistica` tinha o rodapé bibliográfico específico.
 
 ### Conversação incorporada
 
-`#sophia` incorpora a página real `sophia-ao-vivo/` (ou `teste/sophia-ao-vivo/`). A nota está **dentro dela**, abaixo dos controles. Interação e feedback: Long (1996), Hattie & Timperley (2007). Na revisão: Hattie & Timperley (2007), Cepeda et al. (2006). No Treino de ouvido: van Zeeland & Schmitt (2013), Nation (2013), Munro & Derwing (1995). Os painéis reconstruídos recuperam a nota sem alterar áudio ou eventos da atividade.
+`#sophia` incorpora a página real `sophia-ao-vivo/` (ou `teste/sophia-ao-vivo/`). A nota está **dentro dela**, abaixo dos controles. Interação e feedback: Long (1996), Hattie & Timperley (2007). Na revisão: Hattie & Timperley (2007), Rowland (2014). No Treino de ouvido: van Zeeland & Schmitt (2013), Nation (2013), Munro & Derwing (1995). Os painéis reconstruídos recuperam a nota sem alterar áudio ou eventos da atividade.
 
 ## Fontes e limites
 
