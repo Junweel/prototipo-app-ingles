@@ -699,6 +699,8 @@ const S={state:'IDLE',t:0,running:false,
  energy:0, noise:.004, voiced:false, voicedSince:0, lastVoice:0, speechStart:0, pitch:0, pitchHist:[], lowPitchUntil:0,
  sileroSpeaking:false, finalTxt:'', interim:'', lastSTT:0, hesitation:0, bargeStart:0
 };
+/* Ajuste fino da boca/expressões. Valores neutros = comportamento de sempre. Só o painel ?debug=1 (debug-marie.js) muda isto. */
+const TUNE={visOff:0,visSpeed:1,mouthH:1,mouthW:1,round:1,smile:1,brow:1,blink:1,head:1};
 const T=()=>S.t;
 
 /* ============ 7 · UM SÓ RELÓGIO (requestAnimationFrame + AudioContext.currentTime) ============ */
@@ -983,7 +985,7 @@ function behaviorUpdate(now,dt){
   if(Math.abs(g.tx)>1&&Math.random()<.5)blinkNow(); // pisca junto com mudança grande de olhar
  }
  g.x=lerp(g.x,g.tx,Math.min(1,dt*22));g.y=lerp(g.y,g.ty,Math.min(1,dt*22));
- if(now>S.blink.next&&S.blink.phase<0){blinkNow();S.blink.dbl=Math.random()<.15;S.blink.next=now+(S.state==='LISTENING'?rnd(2.5,5.5):rnd(2,4.5))}
+ if(now>S.blink.next&&S.blink.phase<0){blinkNow();S.blink.dbl=Math.random()<.15;S.blink.next=now+(S.state==='LISTENING'?rnd(2.5,5.5):rnd(2,4.5))*TUNE.blink}
  S.lean=lerp(S.lean,S.leanT,Math.min(1,dt*2.5));
  // sobrancelhas: empatia na hesitação, interesse ao ouvir, leve erguer ao pensar
  const hes=now-S.hesitation<2.2||(S.state==='LISTENING'&&(now-Math.max(S.lastVoice,S.lastSTT))*1000>silenceMs()*.6&&(S.finalTxt+S.interim).trim()&&/\b(and|but|the|a|to|my|because|so|um+|uh+)$/i.test((S.finalTxt+' '+S.interim).trim()));
@@ -1002,11 +1004,12 @@ function lidAmount(now){
 /* ============ 6 · BOCA (fila de visemas no mesmo relógio) ============ */
 function mouthUpdate(now,dt){
  let target=VIS.rest;
- while(S.visQ.length&&S.visQ[0].t+S.visQ[0].d<now)S.visQ.shift();
- const cur=S.visQ.find(v=>v.t<=now&&now<v.t+v.d); if(cur)target=VIS[cur.v]||VIS.rest; S.visName=cur?cur.v:(S.state==='THINKING'&&S.humUntil>now?'hum':'rest');
+ const nv=now+TUNE.visOff/1000;
+ while(S.visQ.length&&S.visQ[0].t+S.visQ[0].d<Math.min(now,nv))S.visQ.shift();
+ const cur=S.visQ.find(v=>v.t<=nv&&nv<v.t+v.d); if(cur)target=VIS[cur.v]||VIS.rest; S.visName=cur?cur.v:(S.state==='THINKING'&&S.humUntil>now?'hum':'rest');
  if(S.state==='THINKING'&&S.humUntil>now)target=VIS.hum;
- const k=Math.min(1,dt*28);const m=S.mouth;
- m.o=lerp(m.o,target.o,k);m.w=lerp(m.w,target.w,k);m.r=lerp(m.r,target.r||0,k);m.t=target.t;m.tg=target.tg;
+ const k=Math.min(1,dt*28*TUNE.visSpeed);const m=S.mouth;
+ m.o=lerp(m.o,target.o*TUNE.mouthH,k);m.w=lerp(m.w,6+(target.w-6)*TUNE.mouthW,k);m.r=lerp(m.r,(target.r||0)*TUNE.round,k);m.t=target.t;m.tg=target.tg;
 }
 function render(now){ if(R.f)return renderFrontal(now); if(R.o)return renderOfficial(now);
  const breath=Math.sin(now*2*Math.PI/4.2); // respiração
@@ -1025,11 +1028,11 @@ function render(now){ if(R.f)return renderFrontal(now); if(R.o)return renderOffi
  const lid=Math.max(lidAmount(now), S.state==='THINKING'?.25:0, nodA>2?.2:0);
  const ly=48+lid*7;R.lidL.setAttribute('y',ly-5+3.6);R.lidR.setAttribute('y',ly-5+3.6);
  // sobrancelhas: v = erguer; emp = pontas internas sobem (empatia)
- const bv=S.brow.v,be=S.brow.emp;
+ const bv=S.brow.v*TUNE.brow,be=S.brow.emp*TUNE.brow;
  R.browL.style.transform=`translateY(${-bv*1.4-be*.8}px) rotate(${be*-9}deg)`;
  R.browR.style.transform=`translateY(${-bv*1.4-be*.8}px) rotate(${be*9}deg)`;
- const bl=Math.max(0,S.smile-.5)*.8;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
- drawMouth(S.mouth,S.state==='SPEAKING'?S.smile*.4:S.smile);
+ const bl=Math.max(0,S.smile*TUNE.smile-.5)*.8;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
+ drawMouth(S.mouth,(S.state==='SPEAKING'?S.smile*.4:S.smile)*TUNE.smile);
 }
 /* rig oficial: mesmos sinais (aceno, olhar, piscar, sobrancelhas, sorriso, visemas), aplicados às camadas do SVG aprovado.
    Cabeça em coordenadas locais (scale 4.5): olho ≈5 un., boca ≈6,5 un. */
@@ -1071,7 +1074,7 @@ function renderFrontal(now){
  R.body.style.transform=`translateY(${Math.max(0,c.bodyY.x).toFixed(2)}px) scale(${c.lean.x.toFixed(4)}) skewX(${c.skew.x.toFixed(2)}deg)`;
  R.torso.style.transform=`scaleY(${(1+breath*.012).toFixed(4)})`;
  if(R.full){R.body.style.transform=`translateY(${(Math.max(0,c.bodyY.x)*.6).toFixed(2)}px) scale(${(1+(c.lean.x-1)*.55).toFixed(4)}) skewX(${(c.skew.x*.6).toFixed(2)}deg)`;renderArms(now,S.dt||.016,breath)}
- const rot=clamp(c.rot.x,-10,10),yaw=clamp(c.yaw.x,-1,1),pitch=clamp(c.pitch.x+nodA*1.05,-7,7);
+ const rot=clamp(c.rot.x*TUNE.head,-10,10),yaw=clamp(c.yaw.x*TUNE.head,-1,1),pitch=clamp((c.pitch.x+nodA*1.05)*TUNE.head,-7,7);
  const hx=clamp(c.hx.x+yaw*6,-12,12),hy=clamp(pitch*.9-breath*1.3,-8,9);
  R.head.style.transform=`translate(${hx.toFixed(2)}px,${hy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`;
  // paralaxe: rosto desloca mais na direção do giro/aceno; franja um pouco ao contrário
@@ -1082,13 +1085,16 @@ function renderFrontal(now){
  const lid=Math.min(1,Math.max(lidAmount(now), S.state==='THINKING'?.22:0, nodA>3?.2:0));
  R.lidL.setAttribute('y',(97+lid*12.8).toFixed(2));R.lidR.setAttribute('y',(97+lid*11.2).toFixed(2));
  R.lashL.setAttribute('transform',`translate(0 ${(lid*6.5).toFixed(2)})`);R.lashR.setAttribute('transform',`translate(0 ${(lid*6).toFixed(2)})`);
- const bv=Math.min(1.2,S.brow.v+MO.beatBrow*.5),be=S.brow.emp;
+ const bv=Math.min(1.2,(S.brow.v+MO.beatBrow*.5)*TUNE.brow),be=S.brow.emp*TUNE.brow;
  R.browL.setAttribute('transform',`translate(0 ${(-bv*3.2-be*1.6).toFixed(2)}) rotate(${(be*-8).toFixed(1)} 156 104)`);
  R.browR.setAttribute('transform',`translate(0 ${(-bv*3.2-be*1.6).toFixed(2)}) rotate(${(be*8).toFixed(1)} 206 104)`);
- const bl=Math.max(0,S.smile-.5)*.6;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
+ const sm=S.smile*TUNE.smile;
+ const bl=Math.max(0,sm-.5)*.6;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
  // boca: troca entre os visemas DESENHADOS do catálogo aprovado
  const VM={AA:'AA',E:'EE',I:'EE',S:'EE',O:'OO',U:'UU',WR:'UU',MBP:'MBP',FV:'FV',L:'L_TH_D',TH:'L_TH_D',hum:'MBP'};
- const vn=S.visName||'rest';setVis(VM[vn]||(S.smile>.8?'smile_closed':'sil'));
+ const vn=S.visName||'rest';setVis(VM[vn]||(sm>.8?'smile_closed':'sil'));
+ // força da boca (só quando o painel de ajuste muda): escala o visema desenhado a partir do centro
+ if(R.curVis&&(TUNE.mouthH!==1||TUNE.mouthW!==1||R.tuneOn)){R.tuneOn=TUNE.mouthH!==1||TUNE.mouthW!==1;const st=R.curVis.style;st.transformBox='fill-box';st.transformOrigin='50% 35%';st.transform=`scale(${TUNE.mouthW},${TUNE.mouthH})`}
 }
 function renderOfficial(now){
  const breath=Math.sin(now*2*Math.PI/4.2);
@@ -1107,11 +1113,11 @@ function renderOfficial(now){
  const lid=Math.min(1,Math.max(lidAmount(now), S.state==='THINKING'?.25:0, nodA>2?.2:0));
  R.lidL.setAttribute('y',19.4+lid*3.1);R.lidR.setAttribute('y',19.0+lid*2.4);
  R.lashL.setAttribute('transform',`translate(0 ${lid*2.5})`);R.lashR.setAttribute('transform',`translate(0 ${lid*1.95})`);
- const bv=Math.min(1.2,S.brow.v+MO.beatBrow*.5),be=S.brow.emp;
+ const bv=Math.min(1.2,(S.brow.v+MO.beatBrow*.5)*TUNE.brow),be=S.brow.emp*TUNE.brow;
  R.browL.setAttribute('transform',`translate(0 ${-bv*.6-be*.35}) rotate(${be*-7} 42.4 20.9)`);
  R.browR.setAttribute('transform',`translate(0 ${-bv*.6-be*.35}) rotate(${be*7} 52 19.9)`);
- const bl=Math.max(0,S.smile-.5)*.7;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
- drawMouthO(S.mouth,S.state==='SPEAKING'?S.smile*.4:S.smile);
+ const bl=Math.max(0,S.smile*TUNE.smile-.5)*.7;R.blL.setAttribute('opacity',bl);R.blR.setAttribute('opacity',bl);
+ drawMouthO(S.mouth,(S.state==='SPEAKING'?S.smile*.4:S.smile)*TUNE.smile);
 }
 function drawMouthO(m,smile){
  const cx=48.6,cy=33.1,op=Math.max(0,m.o)*.68,sx=(m.w/6)*.9+.1+smile*.05,sy=1+(m.r||0)*.12;
@@ -2576,4 +2582,6 @@ window.sophiaTest={EAR,earScore,earTok,EAR_SET,S,D,VIS,DG,CFG,
  top.prepend(b);
 })();
 </script>
+<script>/* painel de ajuste da Marie (Tweakpane local): só carrega com ?debug=1 */
+if(new URLSearchParams(location.search).get('debug')==='1'){const d=document.createElement('script');d.type='module';d.src='debug-marie.js';document.body.appendChild(d)}</script>
 </body></html>
