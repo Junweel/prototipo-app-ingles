@@ -35,6 +35,10 @@ jobs:
             --exclude '.cursor/' \
             --exclude 'tests/' \
             --exclude 'patch/' \
+            --exclude 'v3/' \
+            --exclude 'v4/' \
+            --exclude 'v5/' \
+            --exclude 'teste/' \
             --exclude '_site/'
           touch _site/.nojekyll
 

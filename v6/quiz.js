@@ -22,7 +22,7 @@ let answers={};
 let nome='';
 const audio=new Audio();
 audio.preload='none';
-function load(){try{const s=JSON.parse(localStorage.getItem('splaQuiz')||'null');if(s&&s.answers)answers=s.answers;if(s&&s.nome)nome=s.nome;if(typeof s?.qi==='number')qi=s.qi}catch(_){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('splaQuiz')||'null');if(s&&s.answers){answers=s.answers;const pt={'Tech':'Tecnologia','Finance':'Mercado financeiro','Supply Chain':'Logística e suprimentos','Sales':'Comercial','People':'RH','Legal':'Jurídico','Health':'Saúde','Engineering':'Engenharia'};if(pt[answers.area])answers.area=pt[answers.area]}if(s&&s.nome)nome=s.nome;if(typeof s?.qi==='number')qi=s.qi}catch(_){}}
 function persist(){try{localStorage.setItem('splaQuiz',JSON.stringify({answers,nome,qi,at:new Date().toISOString()}))}catch(_){}}
 function selected(id){const v=answers[id];return Array.isArray(v)?v:(v?[v]:[])}
 function valid(i){const q=Q[i],v=answers[q.id];if(q.type==='multi')return Array.isArray(v)&&v.length>0;return v!=null&&v!==''}

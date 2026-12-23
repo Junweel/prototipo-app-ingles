@@ -64,7 +64,7 @@ function setorCardHtml(){
   +'<div class="tiny muted">A especialização só troca o vocabulário e as cenas das suas sessões. Nível, cor e pontuação são os mesmos em todos os setores.</div></div>';
 }
 document.addEventListener('click',e=>{const c=e.target.closest('#v4-setor .chip');if(!c)return;setTimeout(()=>{try{
- if(c.dataset.setor){if(read('spla_setor')!==c.dataset.setor){localStorage.setItem('spla_setor',JSON.stringify(c.dataset.setor));localStorage.removeItem('spla_especializacoes')}paintProfile();return}
+ if(c.dataset.setor){if(setor()!==c.dataset.setor){localStorage.setItem('spla_setor',JSON.stringify(c.dataset.setor));localStorage.removeItem('spla_especializacoes')}paintProfile();return}
  localStorage.setItem('spla_especializacoes',JSON.stringify([...document.querySelectorAll('#v4-setor .v4-especs .chip.on')].map(x=>x.dataset.espec)))}catch(_){}},0)});
 function companyName(){
  const c=read('cartaoPaulista');
@@ -469,7 +469,7 @@ function paintGroups(){
  const sc=document.querySelector('#c-groups>.scroll');if(!sc||sc.querySelector('.v4-gcovers'))return;
  const seg=sc.querySelector('.cseg');
  const box=document.createElement('div');box.className='v4-gcovers';
- box.innerHTML=[{href:'#c-groups',logo:CO+'logo-nexa.png',name:'Nexa Logística',sub:'Grupo da empresa · 37 colegas'},{href:'#c-groups',logo:CO+'logo-orbitas.png',name:'Órbitas Tech',sub:'Tech · 638 colegas'},{href:'#leagues',logo:CO+'logo-atlasul.png',name:'Atlasul Bank',sub:'Liga de empresas'},{href:'#c-rooms',logo:CO+'logo-vertice.png',name:'Vértice Cloud',sub:'Salas de texto · Etapa 2'},{href:'#c-groups',logo:CO+'logo-calhau.png',name:'Calhau Indústria',sub:'Engineering · 221 colegas'}].map(g=>'<a class="cover" href="'+g.href+'"><img src="'+g.logo+'" alt=""><b>'+g.name+'</b><small>'+g.sub+'</small></a>').join('');
+ box.innerHTML=[{href:'#c-groups',logo:CO+'logo-nexa.png',name:'Nexa Logística',sub:'Grupo da empresa · 37 colegas'},{href:'#c-groups',logo:CO+'logo-orbitas.png',name:'Órbitas Tech',sub:'Tecnologia · 638 colegas'},{href:'#leagues',logo:CO+'logo-atlasul.png',name:'Atlasul Bank',sub:'Liga de empresas'},{href:'#c-rooms',logo:CO+'logo-vertice.png',name:'Vértice Cloud',sub:'Salas de texto · Etapa 2'},{href:'#c-groups',logo:CO+'logo-calhau.png',name:'Calhau Indústria',sub:'Engenharia · 221 colegas'}].map(g=>'<a class="cover" href="'+g.href+'"><img src="'+g.logo+'" alt=""><b>'+g.name+'</b><small>'+g.sub+'</small></a>').join('');
  if(seg)seg.after(box);else sc.prepend(box);
 }
 function commas(root){
