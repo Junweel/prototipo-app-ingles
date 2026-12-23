@@ -44,11 +44,13 @@ function nome(){const p=read('perfil'),c=read('cartaoPaulista');return (c&&c.nam
 function level(){const pm=read('perfil');if(pm&&pm.nivelMedido&&pm.nivelMedido.medido)return pm.nivelMedido.medido;if(typeof meLabel==='function')return meLabel();const p=read('perfil');return p&&p.fromQuiz?'A medir no teste':'A2+'}
 // Regra de setores (WR 01, 15/12 22:47): o crachá mostra o setor; a especialização é opcional e não aparece aqui.
 const SETORES=['Tech','Finance','Supply Chain','Sales','People','Marketing','Legal','Health','Engineering'];
-const SETOR_ANTIGO={'SAP':'Tech','TI e Cloud':'Tech','Finanças':'Finance','Bancos':'Finance','Mercado Financeiro':'Finance','Logística':'Supply Chain','Indústria':'Engineering','Saúde':'Health'};
+const SETOR_ANTIGO={'SAP':'Tech','TI e Cloud':'Tech','Finanças':'Finance','Bancos':'Finance','Mercado Financeiro':'Finance','Mercado financeiro':'Finance','Logística':'Supply Chain','Indústria':'Engineering','Saúde':'Health'};
 // Sem setor escolhido, fica vazio: nada de supor Tech (achado do Codex no PR #22).
 function setor(){const v=read('spla_setor');if(SETORES.includes(v))return v;const p=read('perfil'),a=p&&p.area;if(!a)return '';if(SETORES.includes(a))return a;return SETOR_ANTIGO[a]||''}
-const ESPECS={'Tech':['ERP & Sistemas (SAP, TOTVS, Oracle, Salesforce)','Software Dev','Data & AI','Cloud & Infra','Cybersecurity'],'Finance':['Banking','Insurance','Fintech','Investments'],'Supply Chain':['Logistics','Procurement','Operations'],'Sales':['B2B Sales','Retail','Customer Success'],'People':['Recruiting','Learning & Development','HR Business Partner'],'Marketing':['Digital','Brand','Growth'],'Legal':['Corporate','Compliance','Contracts'],'Health':['Hospitals','Pharma','Healthtech'],'Engineering':['Manufacturing','Construction','Energy']};
-function especs(){const v=read('spla_especializacoes'),list=ESPECS[setor()]||[];return Array.isArray(v)?v.filter(x=>list.includes(x)).slice(0,2):[]}
+const ESPECS={'Tech':['ERP & Systems (SAP, TOTVS, Oracle, Salesforce)','Software Dev','Data & AI','Cloud & Infra','Cybersecurity'],'Finance':['Banking','Insurance','Fintech','Investments'],'Supply Chain':['Logistics','Procurement','Operations'],'Sales':['B2B Sales','Retail','Customer Success'],'People':['Recruiting','Learning & Development','HR Business Partner'],'Marketing':['Digital','Brand','Growth'],'Legal':['Corporate','Compliance','Contracts'],'Health':['Hospitals','Pharma','Healthtech'],'Engineering':['Manufacturing','Construction','Energy']};
+// Nomes oficiais em inglês, também na tela (Joël, 23/12). Converte a grafia antiga salva no navegador.
+const ESPEC_ANTIGA={'ERP & Sistemas (SAP, TOTVS, Oracle, Salesforce)':'ERP & Systems (SAP, TOTVS, Oracle, Salesforce)'};
+function especs(){const v=read('spla_especializacoes'),list=ESPECS[setor()]||[];return Array.isArray(v)?v.map(x=>ESPEC_ANTIGA[x]||x).filter(x=>list.includes(x)).slice(0,2):[]}
 function setorCardHtml(){
  const s=setor(),list=ESPECS[s]||[],on=especs();
  return '<div class="card" id="v4-setor"><div class="row between"><b>Setor e especializações</b><span class="tag">troque quando quiser</span></div>'
@@ -58,7 +60,7 @@ function setorCardHtml(){
   +'<div class="tiny muted">A especialização só troca o vocabulário e as cenas das suas sessões. Nível, cor e pontuação são os mesmos em todos os setores.</div></div>';
 }
 document.addEventListener('click',e=>{const c=e.target.closest('#v4-setor .chip');if(!c)return;setTimeout(()=>{try{
- if(c.dataset.setor){if(read('spla_setor')!==c.dataset.setor){localStorage.setItem('spla_setor',JSON.stringify(c.dataset.setor));localStorage.removeItem('spla_especializacoes')}paintProfile();return}
+ if(c.dataset.setor){if(setor()!==c.dataset.setor){localStorage.setItem('spla_setor',JSON.stringify(c.dataset.setor));localStorage.removeItem('spla_especializacoes')}paintProfile();return}
  localStorage.setItem('spla_especializacoes',JSON.stringify([...document.querySelectorAll('#v4-setor .v4-especs .chip.on')].map(x=>x.textContent)))}catch(_){}},0)});
 function companyName(){
  const c=read('cartaoPaulista');
